@@ -586,39 +586,75 @@ distinct states in {{MBT_BOUNDED_SEQUENCESEXPLORED}} sequences.</p>
 
 <h2>4.4 Combinatorial testing</h2>
 <table>
-<caption>Table 4.9 Input factors of register()</caption>
-<thead><tr><th>Factor</th><th>Levels</th><th class="n">#</th></tr></thead>
+<caption>Table 4.9 Input factors of register(): valid levels go into the covering array, invalid levels into single-fault tests</caption>
+<thead><tr><th>Factor</th><th>Valid levels (covering array)</th><th>Invalid levels (single-fault tests)</th></tr></thead>
 <tbody>
-<tr><td>F1 Period</td><td>BEFORE_OPEN, OPEN, AFTER_CLOSE</td><td class="n">3</td></tr>
-<tr><td>F2 Hold</td><td>NONE, FINANCIAL, REGISTRAR, ADVISOR_NO_APPROVAL, ADVISOR_APPROVED</td><td class="n">5</td></tr>
-<tr><td>F3 Prerequisite</td><td>NONE_REQUIRED, MET, NOT_MET</td><td class="n">3</td></tr>
-<tr><td>F4 GPA band</td><td>NEW, PROBATION, NORMAL, HIGH, HONOR</td><td class="n">5</td></tr>
-<tr><td>F5 Load before</td><td>LOW (3 cr), NEAR_LIMIT (limit − 2 cr; the 3-cr target then exceeds)</td><td class="n">2</td></tr>
-<tr><td>F6 Time conflict</td><td>NO, YES</td><td class="n">2</td></tr>
-<tr><td>F7 Section state</td><td>SEATS, FULL_WL_OPEN, FULL_WL_FULL</td><td class="n">3</td></tr>
+<tr><td>F1 Period</td><td>OPEN</td><td>BEFORE_OPEN, AFTER_CLOSE</td></tr>
+<tr><td>F2 Hold</td><td>NONE, ADVISOR_APPROVED</td><td>FINANCIAL, REGISTRAR, ADVISOR_NO_APPROVAL</td></tr>
+<tr><td>F3 Prerequisite</td><td>NONE_REQUIRED, MET</td><td>NOT_MET</td></tr>
+<tr><td>F4 GPA band</td><td>NEW, PROBATION, NORMAL, HIGH, HONOR</td><td>&ndash;</td></tr>
+<tr><td>F5 Load before</td><td>LOW (3 cr), NEAR_LIMIT (limit − 2 cr; the 3-cr target then exceeds)</td><td>&ndash;</td></tr>
+<tr><td>F6 Time conflict</td><td>NO, YES</td><td>&ndash;</td></tr>
+<tr><td>F7 Section state</td><td>SEATS, FULL_WL_OPEN, FULL_WL_FULL</td><td>&ndash;</td></tr>
 </tbody></table>
-<p>Exhaustive testing needs 3·5·3·5·2·2·3 = <b>2,700</b> combinations. One combination is infeasible – a NEW student has
-no completed courses, so a prerequisite cannot be MET – which removes 180 combinations and 1 of the 222 level pairs
-(constraint, also written in the included PICT model). A deterministic AETG-style greedy generator (seed 4013)
-produced a covering array of <b>{{PAIRWISE_ROWS}} rows</b> (the theoretical minimum is 5 × 5 = 25, the product of the
-two largest factors). <code>PairwiseCoverageTest</code> proves that all 221 feasible pairs are covered, that no row
-violates the constraint and that the CSV is reproducible. <code>RegisterPairwiseTest</code> builds a fixture for each
-row and compares the SUT with an oracle that knows only the factor levels and the precedence of §2.2; all
-{{PAIRWISE_ROWS}} rows passed after incident INC-02 (a fixture defect) was fixed.</p>
+<p><b>First design and the masking problem (INC-12).</b> The first covering array used all 23 levels (3·5·3·5·2·2·3 =
+2,700 combinations, 221 feasible pairs) and had {{PAIRWISE_ROWS_BEFORE}} rows. It passed, but reviewing the oracle column
+showed that its outcomes were {{PAIRWISE_OUTCOMES_BEFORE}}: <b>all {{PAIRWISE_MASKED_EARLY_BEFORE}} rows</b> were rejected by
+one of the first three rules (BR-03 period, BR-05 hold, BR-09 prerequisite), {{PAIRWISE_CLOSED_BEFORE}} of them by the
+period rule alone. This is <i>input masking</i>: the rules are checked in a fixed order (§2.2) and the first failing
+rule decides the result, so an invalid value hides every other factor in its row. A pair such as
+(load = NEAR_LIMIT, section state = FULL_WL_OPEN) was present in the input, and counted as "covered", but was never
+evaluated. The array reached 100 % pair coverage on paper while no row tested TIME_CONFLICT, CREDIT_LIMIT_EXCEEDED,
+WAITLISTED or ENROLLED.</p>
+<p><b>Fix.</b> Negative values are handled the way PICT does with its <code>~</code> prefix (Microsoft, n.d.): the
+covering array uses only the valid levels of period, hold and prerequisite, and each of the 6 invalid levels is tested
+once, on its own, with every other factor at a valid base value (OPEN, NONE, NONE_REQUIRED, NORMAL, LOW, NO, SEATS).
+The valid model has 1·2·2·5·2·2·3 = <b>240</b> combinations. One combination is infeasible – a NEW student has no
+completed courses, so a prerequisite cannot be MET – which removes 24 combinations and 1 of the 119 level pairs. The
+same deterministic AETG-style greedy generator (seed 4013) now gives <b>{{PAIRWISE_ROWS}} rows</b> (the lower bound is
+5 × 3 = 15, the product of the two largest factors). <code>PairwiseCoverageTest</code> proves that all 118 feasible pairs
+are covered, that no row violates the constraint and that the CSV is reproducible; <code>RegisterPairwiseTest</code>
+compares the SUT with an oracle that knows only the factor levels and the precedence of §2.2.</p>
+<table class="small">
+<caption>Table 4.10 Single-fault tests for the invalid levels (TC-CMB-05)</caption>
+<thead><tr><th>#</th><th>Invalid value (all other factors at the base value)</th><th>Rule</th><th>Expected = actual</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>period = BEFORE_OPEN</td><td>BR-03</td><td>REGISTRATION_CLOSED</td></tr>
+<tr><td class="n">2</td><td>period = AFTER_CLOSE</td><td>BR-03</td><td>REGISTRATION_CLOSED</td></tr>
+<tr><td class="n">3</td><td>hold = FINANCIAL</td><td>BR-05</td><td>HOLD_ACTIVE</td></tr>
+<tr><td class="n">4</td><td>hold = REGISTRAR</td><td>BR-05</td><td>HOLD_ACTIVE</td></tr>
+<tr><td class="n">5</td><td>hold = ADVISOR_NO_APPROVAL</td><td>BR-05</td><td>HOLD_ACTIVE</td></tr>
+<tr><td class="n">6</td><td>prerequisite = NOT_MET</td><td>BR-09</td><td>PREREQUISITE_NOT_MET</td></tr>
+</tbody></table>
+<table>
+<caption>Table 4.11 Combinatorial design before and after the INC-12 fix</caption>
+<thead><tr><th></th><th class="n">Before</th><th class="n">After</th></tr></thead>
+<tbody>
+<tr><td>Combinations in the model</td><td class="n">2,700</td><td class="n">240 valid + 6 single-fault</td></tr>
+<tr><td>Feasible pairs to cover</td><td class="n">221</td><td class="n">118</td></tr>
+<tr><td>Pairwise rows</td><td class="n">{{PAIRWISE_ROWS_BEFORE}}</td><td class="n">{{PAIRWISE_ROWS}}</td></tr>
+<tr><td>Single-fault tests</td><td class="n">0</td><td class="n">6</td></tr>
+<tr><td>Rows decided by BR-03 / BR-05 / BR-09 (masked)</td><td class="n">{{PAIRWISE_MASKED_EARLY_BEFORE}} of {{PAIRWISE_ROWS_BEFORE}}</td><td class="n">{{PAIRWISE_MASKED_EARLY}} of {{PAIRWISE_ROWS}}</td></tr>
+<tr><td>Rows that reach BR-10 or later</td><td class="n">0</td><td class="n">{{PAIRWISE_ROWS}}</td></tr>
+<tr><td>Rows that reach BR-12 (section state decides)</td><td class="n">0</td><td class="n">{{PAIRWISE_REACH_BR12}}</td></tr>
+</tbody></table>
+<p>The pairwise rows and their oracle outcomes ({{PAIRWISE_OUTCOMES}}):</p>
 {{PAIRWISE_TABLE}}
+<p>The regression test TC-REG-INC-12 keeps the fix in place: it fails if a row of the CSV contains an invalid level, if
+any row is decided by BR-03, BR-05 or BR-09, or if a level of the full model is neither a valid level nor one of
+the single-fault values. All {{PAIRWISE_ROWS}} rows and the 6 single-fault tests pass.</p>
 <p><b>Why pairwise:</b> interaction failures are usually triggered by one or two factors (Kuhn et al., 2004), so
-{{PAIRWISE_ROWS}} tests (about 1 % of 2,700) cover all two-factor interactions. <b>Limitations:</b> three-way
-interactions are not guaranteed (INC-12). More important, the oracle outcomes of the array are
-{{PAIRWISE_OUTCOMES}}. Because the period check has the highest precedence, in {{PAIRWISE_CLOSED}} of the
-{{PAIRWISE_ROWS}} rows every other factor is <i>masked</i>: the pair is present in the input but has no effect on the
-result, and no row reaches the later outcomes (TIME_CONFLICT, CREDIT_LIMIT_EXCEEDED, WAITLISTED, ENROLLED). The pairwise
-suite therefore mainly checks the early rules and the fixture; the interaction of the later rules is covered by the
-precedence tables of DT-2 (all 45 pairs). A constrained array with the period fixed to OPEN would remove this masking
-(recommendation 6).</p>
+{{PAIRWISE_ROWS}} + 6 tests cover all two-factor interactions of the valid levels and every invalid level.
+<b>Remaining limitations.</b> (1) Three-way interactions are not guaranteed. (2) Inside the valid model, time conflict
+(BR-10) and the credit limit (BR-11) are also rejections and still mask the section state: it decides the outcome in
+only {{PAIRWISE_REACH_BR12}} of the {{PAIRWISE_ROWS}} rows ({{PAIRWISE_MASKED_LATE}} end in TIME_CONFLICT or
+CREDIT_LIMIT_EXCEEDED). These factors were kept with all their levels on purpose, because their interaction with the
+GPA band (which sets the credit limit) is what the array should test. The interaction of BR-10..BR-12 with each other
+is covered by the precedence tables of DT-2 (all 45 pairs) and by the model-based tests (INC-15).</p>
 
 <h2>4.5 Property-based testing</h2>
 <table>
-<caption>Table 4.10 Properties (jqwik 1.10.2)</caption>
+<caption>Table 4.12 Properties (jqwik 1.10.2)</caption>
 <thead><tr><th>ID</th><th>Property</th><th class="n">Tries</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>PBT-01</td><td>Random register/drop sequences on generated worlds keep INV-1..INV-7 (tag slow)</td><td class="n">200</td><td>passed</td></tr>
@@ -632,12 +668,49 @@ precedence tables of DT-2 (all 45 pairs). A constrained array with the period fi
 </tbody></table>
 
 <h2>4.6 Mutation testing</h2>
-{{MUTATION_SECTION}}
+{{MUTATION_SECTION}}<p>PIT 1.30.2 (JUnit 5 plugin 1.2.3) mutated the main classes with the <code>STRONGER</code> mutator
+group (conditional boundaries, negated and removed conditionals, math, return values, void method calls, switch) and ran
+the suite against every mutant. The PIT runs were done on the student's own computer, because the sandbox used for
+the rest of the work blocks the local socket PIT needs (INC-13). <b>Mutation score</b> = detected / generated;
+<b>test strength</b> = detected / (generated &minus; no coverage). The last column removes the mutants that were judged
+<i>equivalent</i> (no test can kill them because the program behaves the same), which gives the score against the
+mutants that can be killed at all.</p>
+<div class="cap">Table 4.13 PIT results (machine-read from <code>mutations.xml</code>)</div>
+{{MUTATION_TABLE}}
+<p><b>Analysis of the surviving mutants.</b> Each mutant that survived the first run was examined by hand and either
+judged <i>equivalent</i> (with the reason) or treated as a <i>test gap</i> and given a new test
+(<code>MutationGapTest</code>, TC-STR-BR-15..18). Before the new tests were committed, each of the 6 test-gap mutations
+was applied to the source by hand, one at a time, to confirm that the new test fails on it; the source was then
+restored. The verdicts are kept in <code>docs/results/pit-survivor-analysis.tsv</code>.</p>
+<div class="cap">Table 4.14 Surviving mutants of the first run: {{MUT_FIRST_EQUIVALENT}} equivalent, {{MUT_FIRST_GAPS}} test gaps</div>
+{{SURVIVORS_FIRST}}
+<p><b>The four conditional-boundary survivors and what they say about BVA.</b> Three of them are not BVA gaps. In
+<code>PrerequisiteChecker</code> (line 19) and <code>GpaCalculator</code> (line 25), changing
+<code>attempt &gt; previous</code> to <code>&gt;=</code> matters only when the same course has two records with the
+same attempt number, and since INC-05 that input is rejected (DV-08) before the loop runs. The on-point therefore cannot
+occur, and its neighbours (attempt <i>n</i> then <i>n</i>+1, in both orders) are tested. In
+<code>promoteFromWaitlist</code> (line 159), <code>enrolledCount &lt; capacity</code> is always true when it is evaluated:
+by INV-4 a non-empty waitlist means the section was full, so after a drop the count is exactly capacity &minus; 1.
+The fourth one, <b>line 164, is a real gap in boundary value analysis</b>. The credit-limit rule BR-11 is evaluated in
+two places: in <code>register()</code>, where BVA tested below, on and above the limit, and again in BR-17 when a
+waitlisted student is promoted. There only an interior value (0 + 3 credits, TC-MBT-06) and the value one above the limit
+(19 + 3 = 22 &gt; 21, TC-MBT-08) were tested, never the on-point 18 + 3 = 21 = limit. Changing <code>&gt;</code> to
+<code>&gt;=</code> would wrongly remove an eligible student from the waitlist, and no test noticed. The BVA had been
+designed per requirement rather than per place where the requirement is enforced. TC-STR-BR-15 adds the on-point
+(INC-14).</p>
+<p><b>The other test gaps</b> were oracle gaps: the lines were executed (100 % line coverage) but their result was never
+checked. TC-STR-BR-02/03/05/11 tested only the <code>null</code> default of the name, title, instructor and message,
+never that a given value is kept, and no test read the drop message that names the promoted student. The 4
+<code>SectionRoster</code> survivors are equivalent because no caller uses the returned boolean (it could be made
+<code>void</code>). This is the main lesson of the mutation analysis: coverage showed that every line ran, but only the
+mutants showed which results the tests actually checked.</p>
+<p>Surviving mutants of the second run:</p>
+{{MUTATION_SECOND_RUN}}
 
 <h2>4.7 Regression testing and CI</h2>
 <p>The Git history has the tags <code>v1.0-initial</code> (first full run) and <code>v1.1-after-vv</code> (after all
-fixes). Table 4.11 compares the two runs; the failing test cases of the first run are listed below the table.</p>
-<div class="cap">Table 4.11 First full run compared with the final run (surefire XML of both runs)</div>
+fixes). Table 4.15 compares the two runs; the failing test cases of the first run are listed below the table.</p>
+<div class="cap">Table 4.15 First full run compared with the final run (surefire XML of both runs)</div>
 {{REGRESSION_TABLE}}
 <p>Failures and errors of the first full run (v1.0-initial):</p>
 {{V10_FAILURES}}
@@ -649,19 +722,19 @@ demo on every push and pull request with Temurin 17, uploads the JaCoCo and sure
 that runs PIT on pushes to <code>main</code> or on demand.</p>
 
 <h2>4.8 Summary</h2>
-<div class="cap">Table 4.12 Test-case IDs and executions per technique (final run)</div>
+<div class="cap">Table 4.16 Test-case IDs and executions per technique (final run)</div>
 {{TECHNIQUE_TABLE}}
 <table>
-<caption>Table 4.13 Defects found per technique</caption>
+<caption>Table 4.17 Defects found per technique</caption>
 <thead><tr><th>Technique</th><th>Incidents found</th></tr></thead>
 <tbody>
 <tr><td>Property-based testing</td><td>INC-05 (SUT defect: GPA depended on input order)</td></tr>
-<tr><td>Combinatorial testing</td><td>INC-02 (fixture defect); INC-12 (masking found when reviewing the oracle column)</td></tr>
+<tr><td>Combinatorial testing</td><td>INC-02 (fixture defect); INC-12 (input masking, found when reviewing the oracle column; fixed); INC-15 (residual masking, accepted)</td></tr>
 <tr><td>Model-based testing</td><td>INC-01 (harness defect), INC-03 (wrong coverage expectation)</td></tr>
 <tr><td>Test-count review of the first run</td><td>INC-04 (property tests not executed)</td></tr>
 <tr><td>Structural analysis / validation review</td><td>INC-09, INC-10 (open question, infeasible branch)</td></tr>
 <tr><td>Static analysis</td><td>INC-11 (accepted finding)</td></tr>
-<tr><td>Mutation testing (attempted)</td><td>INC-13 (could not run in the generation environment)</td></tr>
+<tr><td>Mutation testing</td><td>INC-14 (6 test gaps, including a missing BVA on-point in the BR-17 credit re-check); INC-13 (environment)</td></tr>
 <tr><td>Functional (EP, BVA, DT) and acceptance tests</td><td>no failure – all passed in the first run</td></tr>
 </tbody></table>
 
@@ -678,6 +751,8 @@ that runs PIT on pushes to <code>main</code> or on demand.</p>
 <tr><td>INC-03</td><td>TC-MBT-22 / BR-12</td><td>All outcomes reached</td><td>SUT = model in all 6,000 steps, SECTION_FULL never reached</td><td>Minor (oracle)</td><td>4 students, 4 places: SECTION_FULL unreachable</td><td>78096e4 – assertion corrected; TC-REG-INC-03</td></tr>
 <tr><td>INC-04</td><td>TC-PBT-01..08</td><td>Property tests executed</td><td>0 executed – 5 classes silently skipped</td><td>Major (build config)</td><td>Surefire default includes do not match <code>*Properties</code></td><td>78096e4 – include pattern; TC-REG-INC-04</td></tr>
 <tr><td>INC-05</td><td>TC-PBT-08 / BR-18, BR-07, BR-09</td><td>GPA independent of transcript order</td><td>Same course and attempt twice (AA, BA): GPA 4.00 or 3.50 depending on order</td><td>Major (SUT / spec gap)</td><td>Ties of the attempt number were undefined; the first record silently won</td><td>f1ee1f0 – DV-08 rejects duplicate (course, attempt); TC-REG-INC-05a..c</td></tr>
+<tr><td>INC-12</td><td>TC-CMB-04 (26 rows) / BR-03..BR-12</td><td>Rows test the interactions of all factors</td><td>All passed, but every row was decided by BR-03, BR-05 or BR-09 (19 / 5 / 2)</td><td>Major (test design)</td><td>Input masking: invalid levels mixed into the covering array</td><td>c034bd2 – valid-levels array + 6 single-fault tests (§4.4); TC-REG-INC-12</td></tr>
+<tr><td>INC-14</td><td>First PIT run / BR-11, BR-17, §3.2–3.5</td><td>Non-equivalent mutants killed</td><td>6 non-equivalent survivors, incl. <code>&gt;</code> → <code>&gt;=</code> in the BR-17 credit re-check</td><td>Major (missing BVA on-point)</td><td>BVA designed per requirement, not per enforcement point; unchecked results of executed lines</td><td>c034bd2 – TC-STR-BR-15..18 (§4.6)</td></tr>
 </tbody></table>
 <h2>5.2 Unresolved incidents and known limitations</h2>
 <table class="small">
@@ -689,7 +764,7 @@ that runs PIT on pushes to <code>main</code> or on demand.</p>
 <tr><td>INC-09</td><td>Latest attempt counts, so CC followed by a retake with DC allows another registration.</td><td>Minor</td><td>Confirm the grade-replacement policy with the registrar.</td></tr>
 <tr><td>INC-10</td><td>Infeasible branch in the promotion loop guard (1 of 266 branches).</td><td>Minor</td><td>Keep as defensive guard or simplify the loop.</td></tr>
 <tr><td>INC-11</td><td>SpotBugs EI_EXPOSE_REP2 (stored injected repositories).</td><td>Minor</td><td>Accepted by design; exclude filter with justification if SpotBugs becomes a CI gate.</td></tr>
-<tr><td>INC-12</td><td>The pairwise array does not guarantee three-way interactions, and {{PAIRWISE_CLOSED}} of {{PAIRWISE_ROWS}} rows are masked by the period rule (Section 4.4).</td><td>Minor</td><td>Second array with period = OPEN; 3-way arrays for period × hold × section state.</td></tr>
+<tr><td>INC-15</td><td>Residual masking in the valid pairwise model: {{PAIRWISE_MASKED_LATE}} of {{PAIRWISE_ROWS}} rows end in TIME_CONFLICT or CREDIT_LIMIT_EXCEEDED, so section state decides only {{PAIRWISE_REACH_BR12}}; 3-way interactions not guaranteed (Section 4.4).</td><td>Minor</td><td>Second array with time conflict = NO and load = LOW; 3-way arrays with PICT or NIST ACTS.</td></tr>
 {{MUTATION_INCIDENTS}}
 </tbody></table>
 

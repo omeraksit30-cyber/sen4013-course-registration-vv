@@ -7,7 +7,7 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | TC-CMB-01 | BR-03,BR-05,BR-09,BR-10,BR-11,BR-12 | Combinatorial (pairwise) | `PairwiseCoverageTest#allPairsCovered` | PASSED (1/1) |
 | TC-CMB-02 | BR-09,BR-18 | Combinatorial (pairwise) | `PairwiseCoverageTest#constraintRespected` | PASSED (1/1) |
 | TC-CMB-03 | BR-01..BR-12 | Combinatorial (pairwise) | `PairwiseCoverageTest#sizeAndReproducibility` | PASSED (1/1) |
-| TC-CMB-04 | FR-01,FR-03,BR-03,BR-05,BR-09,BR-10,BR-11,BR-12,BR-19 | Combinatorial (pairwise) | `RegisterPairwiseTest#pairwiseRow` | PASSED (26/26) |
+| TC-CMB-04 | FR-01,FR-03,BR-03,BR-05,BR-09,BR-10,BR-11,BR-12,BR-19 | Combinatorial (pairwise) | `RegisterPairwiseTest#pairwiseRow` | PASSED (16/16) |
 | TC-FUN-UC-01 | FR-01,FR-05,FR-06,BR-19,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#honorStudentWithFullScholarship` | PASSED (1/1) |
 | TC-FUN-UC-02 | FR-01,BR-11,BR-19,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#probationStudentLimit` | PASSED (1/1) |
 | TC-FUN-UC-03 | FR-02,FR-03,FR-04,BR-12,BR-17,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#dropPromotesWaitlistedStudent` | PASSED (1/1) |
