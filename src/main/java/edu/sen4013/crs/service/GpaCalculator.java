@@ -2,6 +2,7 @@ package edu.sen4013.crs.service;
 
 import edu.sen4013.crs.domain.CompletedCourse;
 import edu.sen4013.crs.domain.Course;
+import edu.sen4013.crs.domain.Student;
 import edu.sen4013.crs.repository.CourseCatalog;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -17,6 +18,7 @@ import java.util.Optional;
 public final class GpaCalculator {
 
     public Optional<BigDecimal> calculate(List<CompletedCourse> completed, CourseCatalog catalog) {
+        Student.requireUniqueAttempts(completed);                                    // INC-05
         Map<String, CompletedCourse> latest = new LinkedHashMap<>();                 // def(latest)
         for (CompletedCourse attempt : completed) {
             CompletedCourse previous = latest.get(attempt.courseCode());             // use(latest)

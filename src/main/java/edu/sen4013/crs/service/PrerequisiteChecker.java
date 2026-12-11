@@ -12,6 +12,7 @@ public final class PrerequisiteChecker {
 
     /** Keeps, for every course code, the attempt with the highest attempt number. */
     public static Map<String, CompletedCourse> latestAttempts(List<CompletedCourse> completed) {
+        Student.requireUniqueAttempts(completed);                                    // INC-05
         Map<String, CompletedCourse> latest = new LinkedHashMap<>();
         for (CompletedCourse attempt : completed) {
             CompletedCourse previous = latest.get(attempt.courseCode());

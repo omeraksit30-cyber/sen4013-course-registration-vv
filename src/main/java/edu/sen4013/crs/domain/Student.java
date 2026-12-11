@@ -18,8 +18,23 @@ public record Student(String id, String fullName, int year, boolean active, Set<
         }
         holds = holds == null ? Set.of() : Set.copyOf(holds);
         completedCourses = completedCourses == null ? List.of() : List.copyOf(completedCourses);
+        requireUniqueAttempts(completedCourses);
         if (scholarshipPercent < 0 || scholarshipPercent > 100) {
             throw new IllegalArgumentException("scholarshipPercent must be in 0..100 but was " + scholarshipPercent);
+        }
+    }
+
+    /**
+     * DV-08 (INC-05): two records of the same course with the same attempt number are ambiguous – "the highest
+     * attempt counts" cannot choose between them – so they are rejected.
+     */
+    public static void requireUniqueAttempts(List<CompletedCourse> courses) {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (CompletedCourse c : courses) {
+            if (!seen.add(c.courseCode() + "#" + c.attempt())) {
+                throw new IllegalArgumentException(
+                        "duplicate attempt " + c.attempt() + " for course " + c.courseCode());
+            }
         }
     }
 

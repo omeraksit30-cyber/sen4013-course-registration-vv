@@ -54,6 +54,7 @@ class GpaProperties {
                         Arbitraries.integers().between(0, 5).map(i -> "C" + i),
                         Arbitraries.of(LetterGrade.class),
                         Arbitraries.integers().between(1, 3))
-                .as(CompletedCourse::new).list().ofMaxSize(12);
+                .as(CompletedCourse::new).list().ofMaxSize(12)
+                .uniqueElements(c -> c.courseCode() + "#" + c.attempt());   // valid transcripts only (DV-08, INC-05)
     }
 }
