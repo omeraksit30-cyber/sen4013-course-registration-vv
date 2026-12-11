@@ -67,7 +67,7 @@ docs/traceability-matrix.md      requirement -> test case -> result (generated)
 docs/results/                    generated summaries, logs of the real runs (runs/)
 docs/report/                     Project_Report.template.html -> Project_Report.html (generated)
 docs/presentation/               slides.html, speech_script.md, recording_checklist.md
-docs/ai-declaration/             AI_Declaration.html (supplied by the student, used unchanged)
+docs/ai-declaration/             AI_Declaration.html (wording set by the student; source of Appendix D and of the PDF)
 deliverables/                    the PDFs to submit
 .github/workflows/ci.yml         GitHub Actions: build + tests + coverage gate + demo; PIT job on main / on demand
 ```
@@ -90,16 +90,17 @@ cd course-registration-vv
 git config --unset core.worktree
 git status                      # must say: "On branch main, nothing to commit, working tree clean"
 # create an EMPTY repository on github.com (no README, no .gitignore), then:
-git remote add origin https://github.com/<your-user>/course-registration-vv.git
+git remote add origin https://github.com/KULLANICIADIN/sen4013-course-registration-vv.git
 git push -u origin main --tags
 ```
 
-Then open the **Actions** tab and check that the "CI" workflow is green. Put the repository URL in place of
-`<REPO_URL>` on the cover of `docs/report/Project_Report.template.html`, run `java scripts/Summarize.java` and
-`scripts/build-pdfs.sh` again.
+Then open the **Actions** tab and check that the "CI" workflow is green. The cover of the report links to
+https://github.com/KULLANICIADIN/sen4013-course-registration-vv; if the repository gets a different name, change it in `docs/report/Project_Report.template.html` and run
+`java scripts/Summarize.java` and `scripts/build-pdfs.sh` again.
 
 ## Use of AI tools
 
 Claude (Anthropic) was used for planning, the specification and the Part 1 tools review; Claude Code (Anthropic) was
-used to generate code and tests, run the analyses and draft the report and presentation. See the Student AI
+used to generate code and tests, run the build, the tests and JaCoCo, set up PIT and analyse its results, and draft the
+report and presentation. The two PIT runs were done by the student on the student's own computer. See the Student AI
 Declaration (Appendix D of the report, and `deliverables/SEN4013_AI_Declaration_Omer_Aksit_2104201.pdf`).
