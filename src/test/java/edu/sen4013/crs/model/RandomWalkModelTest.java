@@ -65,8 +65,10 @@ class RandomWalkModelTest {
             }
         }
         writeStats(outcomeCounts, promotions);
-        assertThat(outcomeCounts).containsKeys("ENROLLED", "WAITLISTED", "DROPPED", "SECTION_FULL",
-                "ALREADY_REGISTERED", "NOT_REGISTERED");
+        // 4 students and 2 + 2 places: SECTION_FULL is unreachable in this configuration (INC-03); it is covered by
+        // BoundedStateExplorationTest (3 students, 1 + 1 places) and the BVA/state-machine tests.
+        assertThat(outcomeCounts).containsKeys("ENROLLED", "WAITLISTED", "DROPPED", "ALREADY_REGISTERED",
+                "NOT_REGISTERED").doesNotContainKey("SECTION_FULL");
         assertThat(promotions).isPositive();
     }
 

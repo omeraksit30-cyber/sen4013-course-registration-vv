@@ -44,7 +44,9 @@ class RegisterPairwiseTest {
         boolean full = !"SEATS".equals(sectionState);
         w.section("TGT-01", "TGT", full ? 1 : 5, 1, TARGET_SLOT);
         w.course("CONF", 3).section("CONF-01", "CONF", 5, 0, TARGET_SLOT);
-        w.student(aStudent().id("OTHER1").build()).student(aStudent().id("OTHER2").build());
+        // occupants of the target section satisfy every rule (INC-02: they need the prerequisite too)
+        w.student(aStudent().id("OTHER1").withPassed("PRE", CC).build())
+                .student(aStudent().id("OTHER2").withPassed("PRE", CC).build());
 
         List<CompletedCourse> transcript = transcriptFor(w, gpaBand, prerequisite);
         w.student(aStudent().id("S").withTranscript(transcript).build());            // clean set-up version

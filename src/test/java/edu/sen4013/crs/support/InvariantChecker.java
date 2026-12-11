@@ -35,7 +35,7 @@ public final class InvariantChecker {
             }
             assertThat(new HashSet<>(enrolled)).as("no student twice in %s", section.id()).hasSize(enrolled.size());
             assertThat(enrolled).as("enrolled and waitlist are disjoint in %s", section.id())
-                    .doesNotContainAnyElementsOf(waitlist);
+                    .noneMatch(waitlist::contains);
             for (int i = 0; i < waitlist.size(); i++) {
                 assertThat(service.waitlistPosition(waitlist.get(i), section.id())).hasValue(i + 1);
             }
@@ -91,7 +91,7 @@ public final class InvariantChecker {
             assertThat(now.subList(0, kept.size())).as("INV-7 FIFO order kept in %s", entry.getKey())
                     .containsExactlyElementsOf(kept);
             assertThat(now.subList(kept.size(), now.size())).as("INV-7 new entries are appended in %s", entry.getKey())
-                    .doesNotContainAnyElementsOf(old);
+                    .noneMatch(old::contains);
         }
     }
 }
