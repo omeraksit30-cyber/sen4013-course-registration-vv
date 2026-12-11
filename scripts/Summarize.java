@@ -499,7 +499,7 @@ public class Summarize {
 
     static void demoOutput() throws IOException {
         Path demo = RESULTS.resolve("demo-output.txt");
-        VALUES.put("DEMO_OUTPUT", Files.exists(demo) ? esc(Files.readString(demo, StandardCharsets.UTF_8).stripTrailing())
+        FRAGMENTS.put("DEMO_OUTPUT", Files.exists(demo) ? esc(Files.readString(demo, StandardCharsets.UTF_8).stripTrailing())
                 : "(run `java -jar target/crs.jar demo` first)");
     }
 

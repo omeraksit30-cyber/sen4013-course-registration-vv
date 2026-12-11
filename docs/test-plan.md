@@ -30,7 +30,7 @@ Persistence, concurrency, performance, UI (none exist – see incidents INC-06, 
 | Static analysis | Bug patterns without execution | SpotBugs |
 
 ## 5. Pass/fail criteria
-All tests pass; JaCoCo line ≥ 90 %, branch ≥ 85 % (build fails otherwise); mutation score target ≥ 80 %.
+All tests pass; JaCoCo line ≥ 90 %, branch ≥ 85 % (build fails otherwise); mutation score target ≥ 80 %. Status at hand-in: all criteria met except the mutation target, which could not be measured because PIT could not run in the build environment (INC-13).
 
 ## 6. Suspension / resumption
 A failing test is triaged against the specification (code wrong or test wrong) and logged in `docs/incidents.md`.

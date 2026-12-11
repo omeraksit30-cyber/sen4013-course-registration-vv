@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEN4013 – V&amp;V of a Course Registration System – Ömer Akşit (2104201)</title>
+<!-- Self-contained: no external JS, CSS or fonts. Navigate with ← / → (or Space, PageUp/PageDown, Home/End). F = full screen. -->
+<style>
+:root { --ink: #12355b; --accent: #2b7a4b; --warn: #b3541e; --muted: #5b6b7b; --bg: #ffffff; --soft: #eef3f8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1d2733; font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; color: #1a1a1a; }
+.deck { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+.slide { display: none; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); background: var(--bg); position: relative;
+         padding: 4.2% 5.5% 4% 5.5%; overflow: hidden; font-size: min(2.35vw, 4.18vh); line-height: 1.3; }
+.slide.active { display: flex; flex-direction: column; }
+h1 { font-size: 2.05em; color: var(--ink); margin: 0 0 .45em; line-height: 1.12; }
+h2 { font-size: 1.55em; color: var(--ink); margin: 0 0 .5em; border-bottom: .09em solid var(--ink); padding-bottom: .2em; }
+p { margin: 0 0 .5em; }
+ul { margin: 0; padding-left: 1.1em; } li { margin: 0 0 .32em; }
+.big { font-size: 2.6em; font-weight: 700; color: var(--ink); line-height: 1; }
+.ok { color: var(--accent); font-weight: 700; } .warn { color: var(--warn); font-weight: 700; } .muted { color: var(--muted); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; flex: 1; min-height: 0; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; }
+.card { background: var(--soft); border-radius: .4em; padding: .55em .7em; }
+.card .big { font-size: 2.1em; }
+.card .lbl { font-size: .78em; color: var(--muted); margin-top: .2em; }
+table { border-collapse: collapse; width: 100%; font-size: .74em; }
+th, td { border: .06em solid #9aa8b6; padding: .28em .45em; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--ink); }
+code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
+.footer { position: absolute; left: 5.5%; right: 5.5%; bottom: 2.2%; font-size: .55em; color: var(--muted); display: flex; justify-content: space-between; }
+.title-slide { justify-content: center; }
+.title-slide .uni { color: var(--muted); font-size: .85em; letter-spacing: .08em; margin-bottom: 1.2em; }
+.title-slide .who { font-size: 1.25em; margin-top: 1.1em; }
+.title-slide .rule { width: 18%; height: .14em; background: var(--ink); margin: .3em 0 .6em; }
+.flow { display: flex; align-items: center; gap: .5em; font-size: .9em; margin: .3em 0 .5em; }
+.flow .card { text-align: center; flex: 1; }
+.arrow { font-size: 1.6em; color: var(--ink); }
+.note { font-size: .7em; color: var(--muted); margin-top: auto; }
+@media print { html, body { background: #fff; } .slide { display: flex !important; page-break-after: always; width: 297mm; height: 167mm; font-size: 15pt; } .deck { display: block; height: auto; } }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide title-slide active">
+  <div class="uni">BAHÇEŞEHİR UNIVERSITY · SEN4013 SOFTWARE VERIFICATION AND VALIDATION</div>
+  <h1>Verification and Validation of a<br>University Course Registration System</h1>
+  <div class="rule"></div>
+  <div class="who"><b>Ömer Akşit</b>, 2104201</div>
+  <div class="muted" style="margin-top:.4em">Instructor: Derya Bodur · 11 December 2026</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>The system under test (CRS)</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Java 17 library + command-line demo</li>
+        <li>Students <b>register</b> for and <b>drop</b> course sections</li>
+        <li>Capacity + <b>FIFO waitlist</b> with automatic promotion</li>
+        <li>GPA-based <b>credit limit</b> (15 / 21 / 24 / 27)</li>
+        <li><b>Tuition</b> with scholarship and a 500.00 fee</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p><b>12 register rules, checked in a fixed order</b></p>
+      <p class="muted" style="font-size:.8em">unknown student → unknown section → period closed → inactive → hold →
+      already registered → already passed → class standing → prerequisite → time conflict → credit limit → section full</p>
+      <p style="font-size:.8em">The <b>first failing rule</b> is returned. 7 invariants (INV-1..7) must hold after every step.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>V&amp;V strategy – what and why</h2>
+  <table>
+    <tr><th>Approach</th><th>Why it fits CRS</th></tr>
+    <tr><td>Equivalence partitioning, boundary values</td><td>many inclusive limits: dates, capacity, credits, GPA bands, tuition steps</td></tr>
+    <tr><td>Decision tables, MC/DC</td><td>hold policy F ∨ R ∨ (A ∧ ¬P); rule precedence</td></tr>
+    <tr><td>Coverage, data-flow</td><td>find untested code; GPA accumulators</td></tr>
+    <tr><td>Model-based testing</td><td>enrollment is a state machine with a waitlist</td></tr>
+    <tr><td>Pairwise</td><td>7 interacting input factors</td></tr>
+    <tr><td>Property-based</td><td>rules that must hold for <i>all</i> inputs</td></tr>
+    <tr><td>Mutation, regression + CI</td><td>are the assertions strong? do fixed bugs stay fixed?</td></tr>
+    <tr><td>Validation</td><td>9 stakeholder scenarios + 20-step demo</td></tr>
+  </table>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Functional testing – examples</h2>
+  <div class="cols">
+    <div>
+      <p><b>Boundary values: credit limit</b></p>
+      <table>
+        <tr><th>GPA</th><th>Limit</th></tr>
+        <tr><td>1.99</td><td>15</td></tr><tr><td>2.00</td><td>21</td></tr>
+        <tr><td>2.99</td><td>21</td></tr><tr><td>3.00</td><td>24</td></tr>
+        <tr><td>2.995 → rounds to 3.00</td><td>24</td></tr>
+      </table>
+      <p style="font-size:.75em;margin-top:.4em">For each standing: limit → <span class="ok">ENROLLED</span>, limit + 1 → <span class="warn">CREDIT_LIMIT_EXCEEDED</span></p>
+    </div>
+    <div>
+      <p><b>Decision table: holds</b> (16 rules, all run)</p>
+      <table>
+        <tr><th>F</th><th>R</th><th>A</th><th>P</th><th>Result</th></tr>
+        <tr><td>T</td><td>–</td><td>–</td><td>–</td><td>blocked</td></tr>
+        <tr><td>F</td><td>T</td><td>–</td><td>–</td><td>blocked</td></tr>
+        <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>blocked</td></tr>
+        <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>allowed</td></tr>
+        <tr><td>F</td><td>F</td><td>F</td><td>–</td><td>allowed</td></tr>
+      </table>
+      <p style="font-size:.75em;margin-top:.4em">+ all <b>45 pairs</b> of failing rules: the earlier rule always wins</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Structural testing</h2>
+  <div class="cols">
+    <div>
+      <div class="cols" style="grid-template-columns:1fr 1fr;gap:6%">
+        <div class="card"><div class="big">100.0%</div><div class="lbl">line coverage<br>(424 / 424)</div></div>
+        <div class="card"><div class="big">99.6%</div><div class="lbl">branch coverage<br>(265 / 266)</div></div>
+      </div>
+      <p style="margin-top:.7em;font-size:.85em">Before the 14 branch-gap tests: line 96.2%, branch 88.0%.</p>
+      <p style="font-size:.85em">The 1 missed branch is <b>infeasible</b> (a defensive loop guard).</p>
+    </div>
+    <div>
+      <p><b>MC/DC: blocked = F ∨ R ∨ (A ∧ ¬P)</b></p>
+      <table>
+        <tr><th>Test</th><th>F</th><th>R</th><th>A</th><th>P</th><th>Blocked</th></tr>
+        <tr><td>T1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>no</td></tr>
+        <tr><td>T2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>yes</td></tr>
+        <tr><td>T3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>yes</td></tr>
+        <tr><td>T4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>yes</td></tr>
+        <tr><td>T5</td><td>0</td><td>0</td><td>1</td><td>1</td><td>no</td></tr>
+      </table>
+      <p style="font-size:.72em;margin-top:.4em">5 tests (n + 1) instead of 16. Each condition changes the result alone.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Model-based testing</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <svg viewBox="0 0 520 300" style="width:100%;height:auto" font-family="Helvetica Neue, Arial, sans-serif" font-size="15">
+      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12355b"/></marker></defs>
+      <g fill="#eef3f8" stroke="#12355b" stroke-width="2">
+        <rect x="5" y="125" width="95" height="44" rx="22"/><rect x="185" y="30" width="135" height="44" rx="22"/>
+        <rect x="185" y="225" width="135" height="44" rx="22"/><rect x="395" y="30" width="120" height="44" rx="22"/>
+        <rect x="370" y="225" width="145" height="44" rx="22"/>
+      </g>
+      <g text-anchor="middle" font-weight="bold" fill="#12355b">
+        <text x="52" y="152">NONE</text><text x="252" y="57">ENROLLED</text><text x="252" y="252">WAITLISTED</text>
+        <text x="455" y="57">DROPPED</text><text x="442" y="252" font-size="13">REMOVED</text>
+      </g>
+      <g stroke="#12355b" stroke-width="1.8" fill="none" marker-end="url(#m)">
+        <path d="M95 135 L190 70"/><path d="M95 160 L190 230"/><path d="M320 46 L395 46"/><path d="M395 62 L320 62"/>
+        <path d="M245 225 L245 74"/><path d="M300 225 L420 74"/><path d="M320 247 L370 247"/><path d="M400 225 L290 74"/>
+      </g>
+    </svg>
+    <div>
+      <p><b>5 states, 13 transitions</b> – all covered <span class="ok">✓</span></p>
+      <p><b>Random walks</b> vs. a reference model:<br><span class="big" style="font-size:1.6em">6,000</span> steps, 370 promotions, <span class="ok">0 differences</span></p>
+      <p><b>Bounded exhaustive search</b> (depth 6):<br><span class="big" style="font-size:1.6em">55,986</span> sequences, 32 states, <span class="ok">0 invariant violations</span></p>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Combinatorial (pairwise) testing</h2>
+  <div class="flow">
+    <div class="card"><div class="big">2,700</div><div class="lbl">all combinations of 7 factors</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><div class="big">26</div><div class="lbl">pairwise test rows (seed 4013)</div></div>
+    <div class="arrow">=</div>
+    <div class="card"><div class="big">221 / 221</div><div class="lbl">value pairs covered</div></div>
+  </div>
+  <ul style="font-size:.85em">
+    <li>Factors: period, hold, prerequisite, GPA band, credit load, time conflict, section state</li>
+    <li>1 constraint: a new student cannot have a met prerequisite</li>
+    <li>Each row is checked against an independent oracle → <span class="ok">26 / 26 pass</span></li>
+    <li><span class="warn">Lesson:</span> 19 rows stop at "registration closed", so later rules are hidden (INC-12)</li>
+  </ul>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>Mutation testing, regression and CI</h2>
+  <div class="cols">
+    <div>
+      <p><b>Mutation testing (PIT)</b></p>
+      <p>Configured in <code>pom.xml</code> and in the CI job.</p>
+      <p class="warn">Not executed: the sandbox blocked the local socket that PIT needs (INC-13).</p>
+      <p style="font-size:.85em">So I report <b>no mutation score</b>. Next step: run it on a normal machine or in CI.</p>
+    </div>
+    <div>
+      <p><b>Regression: first run → final run</b></p>
+      <table>
+        <tr><th>Run</th><th>Tests</th><th>Failed / errors</th></tr>
+        <tr><td>v1.0-initial</td><td>306</td><td class="warn">9 / 2</td></tr>
+        <tr><td>v1.1-after-vv</td><td>335</td><td class="ok">0 / 0</td></tr>
+      </table>
+      <p style="font-size:.8em;margin-top:.5em">Every fixed incident has a regression test. GitHub Actions runs
+      <code>mvn clean verify</code> + coverage gate on every push.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>Incidents found</h2>
+  <div class="cols">
+    <div>
+      <p><b>Top 3 resolved</b></p>
+      <ul style="font-size:.85em">
+        <li><b>INC-05 – real defect</b> (found by a property): the same course and attempt twice gave GPA 4.00 or 3.50, depending on order. Fix: new rule DV-08.</li>
+        <li><b>INC-04</b>: 8 property tests were silently not run (build configuration).</li>
+        <li><b>INC-02</b>: pairwise test fixture was wrong (9 failures).</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Open (8)</b></p>
+      <ul style="font-size:.85em">
+        <li>INC-06 no concurrency control</li>
+        <li>INC-07, INC-09 questions for the registrar</li>
+        <li>INC-12 pairwise masking</li>
+        <li>INC-13 mutation testing not run</li>
+        <li>+ out-of-scope items, 1 infeasible branch, 1 SpotBugs finding</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>Recommendations and conclusion</h2>
+  <div class="cols">
+    <div>
+      <p><b>Recommendations</b></p>
+      <ol style="font-size:.85em;padding-left:1.1em;margin:0">
+        <li>Database with seat locking + concurrency tests</li>
+        <li>Run PIT, then keep it in CI with a threshold</li>
+        <li>Ask the registrar the open questions</li>
+        <li>Second pairwise array with period = OPEN</li>
+        <li>Load testing for registration day</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p><b>Conclusion</b></p>
+      <p><span class="big" style="font-size:1.5em">335 / 335</span> tests pass</p>
+      <p>100.0% lines · 99.6% branches</p>
+      <p>1 real defect found and fixed</p>
+      <p style="font-size:.8em">Lesson: properties find bugs that examples miss – and test code needs testing too.</p>
+    </div>
+  </div>
+  <p class="note">Thank you.</p>
+  <div class="footer"><span>Ömer Akşit · 2104201</span><span>10 / 10</span></div>
+</section>
+
+</div>
+<script>
+(function () {
+  var slides = document.querySelectorAll('.slide'), i = 0;
+  function show(n) { slides[i].classList.remove('active'); i = Math.max(0, Math.min(slides.length - 1, n)); slides[i].classList.add('active'); location.hash = i + 1; }
+  var h = parseInt(location.hash.slice(1), 10); if (h > 0) { show(h - 1); }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { show(0); } else if (e.key === 'End') { show(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) { document.documentElement.requestFullscreen(); } else { document.exitFullscreen(); } }
+  });
+  document.addEventListener('click', function (e) { show(e.clientX > window.innerWidth / 3 ? i + 1 : i - 1); });
+})();
+</script>
+</body>
+</html>
