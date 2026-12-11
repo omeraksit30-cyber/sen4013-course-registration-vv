@@ -90,12 +90,12 @@ cd course-registration-vv
 git config --unset core.worktree
 git status                      # must say: "On branch main, nothing to commit, working tree clean"
 # create an EMPTY repository on github.com (no README, no .gitignore), then:
-git remote add origin https://github.com/KULLANICIADIN/sen4013-course-registration-vv.git
+git remote add origin https://github.com/omeraksit30-cyber/sen4013-course-registration-vv.git
 git push -u origin main --tags
 ```
 
 Then open the **Actions** tab and check that the "CI" workflow is green. The cover of the report links to
-https://github.com/KULLANICIADIN/sen4013-course-registration-vv; if the repository gets a different name, change it in `docs/report/Project_Report.template.html` and run
+https://github.com/omeraksit30-cyber/sen4013-course-registration-vv; if the repository gets a different name, change it in `docs/report/Project_Report.template.html` and run
 `java scripts/Summarize.java` and `scripts/build-pdfs.sh` again.
 
 ## Use of AI tools
