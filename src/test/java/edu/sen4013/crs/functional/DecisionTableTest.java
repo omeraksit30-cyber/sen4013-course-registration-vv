@@ -35,7 +35,7 @@ class DecisionTableTest {
     // Collapsed rules: R1 F=T -> blocked | R2 F=F,R=T -> blocked | R3 F=F,R=F,A=T,P=F -> blocked
     //                  R4 F=F,R=F,A=T,P=T -> allowed | R5 F=F,R=F,A=F -> allowed (P don't care)
 
-    @ParameterizedTest(name = "{displayName} [{index}] F={0} R={1} A={2} P={3} -> blocked={4} ({5})")
+    @ParameterizedTest(name = "[{index}] F={0} R={1} A={2} P={3} -> blocked={4} ({5})")
     @CsvSource({
             "true,  true,  true,  true,  true,  R1",
             "true,  true,  true,  false, true,  R1",
@@ -58,7 +58,7 @@ class DecisionTableTest {
         assertThat(new HoldPolicy().isBlocked(studentWithHolds(f, r, a, p).build())).isEqualTo(blocked);
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] F={0} R={1} A={2} P={3} -> {4}")
+    @ParameterizedTest(name = "[{index}] F={0} R={1} A={2} P={3} -> {4}")
     @CsvSource({
             "true,  false, false, false, HOLD_ACTIVE",
             "false, true,  false, false, HOLD_ACTIVE",
@@ -135,7 +135,7 @@ class DecisionTableTest {
                 Arguments.of(EnumSet.complementOf(EnumSet.of(Fault.CLOSED)), RejectionReason.STUDENT_INACTIVE));
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} -> {1}")
+    @ParameterizedTest(name = "[{index}] {0} -> {1}")
     @MethodSource("namedPrecedenceRows")
     @DisplayName("TC-FUN-DT-04: named multi-fault precedence rows")
     void namedPrecedence(Set<Fault> faults, RejectionReason expected) {
@@ -153,14 +153,14 @@ class DecisionTableTest {
         return rows.stream();
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} + {1} -> {0}")
+    @ParameterizedTest(name = "[{index}] {0} + {1} -> {0}")
     @MethodSource("allFaultPairs")
     @DisplayName("TC-FUN-DT-05: every pair of failing rules returns the earlier rule (45 pairs)")
     void pairPrecedence(Fault earlier, Fault later) {
         assertThat(registerWith(EnumSet.of(earlier, later)).reason()).isEqualTo(earlier.reason);
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0}")
+    @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("singleFaults")
     @DisplayName("TC-FUN-DT-06: each fault alone gives its own reason (fixture sanity check)")
     void singleFault(Fault fault) {
@@ -251,7 +251,7 @@ class DecisionTableTest {
     // ================================================================= DT-3 tuition (BR-20)
     // credits {0, part-time, full-time} x scholarship {0, partial, 100}
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} cr, {1}% -> {2}")
+    @ParameterizedTest(name = "[{index}] {0} cr, {1}% -> {2}")
     @CsvSource({
             "0,  0,   0.00",
             "0,  40,  0.00",

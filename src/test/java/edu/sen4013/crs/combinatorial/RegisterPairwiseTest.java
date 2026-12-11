@@ -31,7 +31,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
 class RegisterPairwiseTest {
     private static final TimeSlot TARGET_SLOT = TimeSlot.of(DayOfWeek.MONDAY, "09:00", "10:50");
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0},{1},{2},{3},{4},{5},{6}")
+    @ParameterizedTest(name = "[{index}] {0},{1},{2},{3},{4},{5},{6}")
     @CsvFileSource(resources = "/combinatorial/register_pairwise.csv", numLinesToSkip = 1)
     @DisplayName("TC-CMB-04: pairwise row gives the oracle outcome")
     void pairwiseRow(String period, String hold, String prerequisite, String gpaBand, String load,

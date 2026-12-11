@@ -1,0 +1,560 @@
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Properties;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+
+/**
+ * Machine-derived results (spec §10). Run from the project root AFTER `mvn clean verify` (and PIT):
+ *
+ * <pre>  java scripts/Summarize.java</pre>
+ *
+ * Reads target/surefire-reports/TEST-*.xml, target/site/jacoco/jacoco.csv, target/pit-reports/mutations.xml,
+ * docs/results/runs/pit-before-mutations.xml, docs/results/runs/v1.0-surefire/*.xml and target/mbt/*.properties.
+ * Writes markdown + HTML tables to docs/results/ and, if docs/report/Project_Report.template.html exists,
+ * fills its {{KEY}} placeholders to produce docs/report/Project_Report.html.
+ */
+public class Summarize {
+    static final Path RESULTS = Path.of("docs", "results");
+    static final Map<String, String> VALUES = new LinkedHashMap<>();
+    static final Map<String, String> FRAGMENTS = new LinkedHashMap<>();
+    static final Pattern TC = Pattern.compile("^(TC-([A-Z]+(?:-(?!INC-)[A-Z]+)?)-(?:INC-)?[0-9]+[a-z]?)");
+
+    record Case(String id, String group, String name, String clazz, String status, double time) { }
+
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(RESULTS);
+        List<Case> cases = readSurefire(Path.of("target", "surefire-reports"));
+        if (cases.isEmpty()) {
+            throw new IllegalStateException("no surefire reports - run `mvn clean verify` first");
+        }
+        tests(cases);
+        regressionComparison(cases);
+        coverage();
+        mutation();
+        mbt();
+        pairwise();
+        Files.writeString(RESULTS.resolve("values.properties"), valuesAsProperties(), StandardCharsets.UTF_8);
+        fillTemplate();
+        System.out.println("Summaries written to " + RESULTS.toAbsolutePath());
+    }
+
+    // ---------------------------------------------------------------- surefire
+
+    static List<Case> readSurefire(Path dir) throws Exception {
+        List<Case> cases = new ArrayList<>();
+        if (!Files.isDirectory(dir)) {
+            return cases;
+        }
+        try (DirectoryStream<Path> files = Files.newDirectoryStream(dir, "TEST-*.xml")) {
+            for (Path file : files) {
+                Document doc = parse(file);
+                NodeList list = doc.getElementsByTagName("testcase");
+                for (int i = 0; i < list.getLength(); i++) {
+                    Element tc = (Element) list.item(i);
+                    String name = tc.getAttribute("name");
+                    String status = "PASSED";
+                    if (tc.getElementsByTagName("failure").getLength() > 0) {
+                        status = "FAILED";
+                    } else if (tc.getElementsByTagName("error").getLength() > 0) {
+                        status = "ERROR";
+                    } else if (tc.getElementsByTagName("skipped").getLength() > 0) {
+                        status = "SKIPPED";
+                    }
+                    Matcher m = TC.matcher(name);
+                    String id = m.find() ? m.group(1) : name;
+                    String group = m.find(0) ? m.group(2) : "OTHER";
+                    String clazz = file.getFileName().toString().replace("TEST-", "").replace(".xml", "");
+                    double time = tc.getAttribute("time").isEmpty() ? 0 : Double.parseDouble(tc.getAttribute("time"));
+                    cases.add(new Case(id, group, name, clazz, status, time));
+                }
+            }
+        }
+        cases.sort((a, b) -> a.clazz().equals(b.clazz()) ? a.name().compareTo(b.name()) : a.clazz().compareTo(b.clazz()));
+        return cases;
+    }
+
+    static final Map<String, String> TECHNIQUE = new LinkedHashMap<>();
+    static {
+        TECHNIQUE.put("FUN-EP", "Functional - equivalence partitioning");
+        TECHNIQUE.put("FUN-BVA", "Functional - boundary value analysis");
+        TECHNIQUE.put("FUN-DT", "Functional - decision tables");
+        TECHNIQUE.put("FUN-UC", "Validation - acceptance / use-case scenarios");
+        TECHNIQUE.put("STR-MCDC", "Structural - MC/DC");
+        TECHNIQUE.put("STR-DF", "Structural - data-flow (all-uses)");
+        TECHNIQUE.put("STR-BR", "Structural - branch-gap tests (after JaCoCo)");
+        TECHNIQUE.put("MBT", "Model-based testing (state machine, random walk, bounded exploration)");
+        TECHNIQUE.put("CMB", "Combinatorial (pairwise)");
+        TECHNIQUE.put("PBT", "Property-based testing (jqwik)");
+        TECHNIQUE.put("REG", "Regression (one per resolved incident)");
+    }
+
+    static void tests(List<Case> cases) throws IOException {
+        int passed = 0;
+        int failed = 0;
+        int errors = 0;
+        int skipped = 0;
+        Map<String, int[]> byGroup = new LinkedHashMap<>();
+        Map<String, java.util.Set<String>> idsByGroup = new LinkedHashMap<>();
+        TECHNIQUE.keySet().forEach(g -> {
+            byGroup.put(g, new int[3]);
+            idsByGroup.put(g, new java.util.TreeSet<>());
+        });
+        Map<String, int[]> byClass = new TreeMap<>();
+        for (Case c : cases) {
+            switch (c.status()) {
+                case "PASSED" -> passed++;
+                case "FAILED" -> failed++;
+                case "ERROR" -> errors++;
+                default -> skipped++;
+            }
+            int[] g = byGroup.computeIfAbsent(c.group(), k -> new int[3]);
+            idsByGroup.computeIfAbsent(c.group(), k -> new java.util.TreeSet<>()).add(c.id());
+            g[0]++;
+            if ("PASSED".equals(c.status())) {
+                g[1]++;
+            } else {
+                g[2]++;
+            }
+            int[] k = byClass.computeIfAbsent(c.clazz(), x -> new int[2]);
+            k[0]++;
+            if ("PASSED".equals(c.status())) {
+                k[1]++;
+            }
+        }
+        int distinctIds = idsByGroup.values().stream().mapToInt(java.util.Set::size).sum();
+        VALUES.put("TESTS_TOTAL", String.valueOf(cases.size()));
+        VALUES.put("TESTS_PASSED", String.valueOf(passed));
+        VALUES.put("TESTS_FAILED", String.valueOf(failed));
+        VALUES.put("TESTS_ERRORS", String.valueOf(errors));
+        VALUES.put("TESTS_SKIPPED", String.valueOf(skipped));
+        VALUES.put("TC_IDS", String.valueOf(distinctIds));
+        VALUES.put("TEST_CLASSES", String.valueOf(byClass.size()));
+
+        StringBuilder md = new StringBuilder("# Test execution summary (generated by scripts/Summarize.java)\n\n");
+        md.append("Executed test cases (JUnit/jqwik invocations): **").append(cases.size()).append("** - passed ")
+                .append(passed).append(", failed ").append(failed).append(", errors ").append(errors)
+                .append(", skipped ").append(skipped).append(". Distinct test-case IDs: ").append(distinctIds)
+                .append(". Test classes: ").append(byClass.size()).append(".\n\n");
+        md.append("| Technique | Group | Test-case IDs | Executions | Passed | Failed/Error |\n|---|---|---|---|---|---|\n");
+        StringBuilder html = new StringBuilder("<table><thead><tr><th>Technique</th><th>Group</th><th>Test-case IDs</th>"
+                + "<th>Executions</th><th>Passed</th><th>Failed / error</th></tr></thead><tbody>\n");
+        for (Map.Entry<String, int[]> e : byGroup.entrySet()) {
+            int[] v = e.getValue();
+            String label = TECHNIQUE.getOrDefault(e.getKey(), e.getKey());
+            int ids = idsByGroup.get(e.getKey()).size();
+            md.append("| ").append(label).append(" | TC-").append(e.getKey()).append(" | ").append(ids).append(" | ")
+                    .append(v[0]).append(" | ").append(v[1]).append(" | ").append(v[2]).append(" |\n");
+            html.append("<tr><td>").append(label).append("</td><td>TC-").append(e.getKey()).append("</td><td class=\"n\">")
+                    .append(ids).append("</td><td class=\"n\">").append(v[0]).append("</td><td class=\"n\">").append(v[1])
+                    .append("</td><td class=\"n\">").append(v[2]).append("</td></tr>\n");
+            VALUES.put("IDS_" + e.getKey().replace('-', '_'), String.valueOf(ids));
+            VALUES.put("RUNS_" + e.getKey().replace('-', '_'), String.valueOf(v[0]));
+        }
+        md.append("| **Total** | | **").append(distinctIds).append("** | **").append(cases.size()).append("** | **")
+                .append(passed).append("** | **").append(failed + errors).append("** |\n\n");
+        html.append("<tr class=\"total\"><td>Total</td><td></td><td class=\"n\">").append(distinctIds)
+                .append("</td><td class=\"n\">").append(cases.size()).append("</td><td class=\"n\">").append(passed)
+                .append("</td><td class=\"n\">").append(failed + errors).append("</td></tr></tbody></table>\n");
+        FRAGMENTS.put("TECHNIQUE_TABLE", html.toString());
+
+        md.append("## Per test class\n\n| Test class | Executions | Passed |\n|---|---|---|\n");
+        StringBuilder classHtml = new StringBuilder("<table><thead><tr><th>Test class</th><th>Executions</th>"
+                + "<th>Passed</th></tr></thead><tbody>\n");
+        byClass.forEach((k, v) -> {
+            md.append("| ").append(k).append(" | ").append(v[0]).append(" | ").append(v[1]).append(" |\n");
+            classHtml.append("<tr><td><code>").append(k.replace("edu.sen4013.crs.", "")).append("</code></td><td class=\"n\">")
+                    .append(v[0]).append("</td><td class=\"n\">").append(v[1]).append("</td></tr>\n");
+        });
+        classHtml.append("</tbody></table>\n");
+        FRAGMENTS.put("CLASS_TABLE", classHtml.toString());
+        Files.writeString(RESULTS.resolve("test-summary.md"), md.toString(), StandardCharsets.UTF_8);
+
+        StringBuilder list = new StringBuilder("# All executed test cases (from target/surefire-reports)\n\n"
+                + "| # | ID | Test case (display name, parameters) | Class | Result |\n|---|---|---|---|---|\n");
+        StringBuilder listHtml = new StringBuilder("<table class=\"small\"><thead><tr><th>#</th><th>ID</th>"
+                + "<th>Test case (display name and actual parameters)</th><th>Class</th><th>Result</th></tr></thead><tbody>\n");
+        int n = 0;
+        for (Case c : cases) {
+            n++;
+            String shortName = c.name().startsWith(c.id() + ": ") ? c.name().substring(c.id().length() + 2) : c.name();
+            String cls = c.clazz().substring(c.clazz().lastIndexOf('.') + 1);
+            list.append("| ").append(n).append(" | ").append(c.id()).append(" | ").append(shortName.replace("|", "\\|"))
+                    .append(" | ").append(cls).append(" | ").append(c.status()).append(" |\n");
+            listHtml.append("<tr><td class=\"n\">").append(n).append("</td><td>").append(c.id()).append("</td><td>")
+                    .append(esc(shortName)).append("</td><td>").append(cls).append("</td><td>").append(c.status())
+                    .append("</td></tr>\n");
+        }
+        listHtml.append("</tbody></table>\n");
+        FRAGMENTS.put("TEST_CASE_LIST", listHtml.toString());
+        Files.writeString(RESULTS.resolve("test-cases.md"), list.toString(), StandardCharsets.UTF_8);
+    }
+
+    /** v1.0-initial (first full run) vs. the current run. */
+    static void regressionComparison(List<Case> current) throws Exception {
+        List<Case> v10 = readSurefire(Path.of("docs", "results", "runs", "v1.0-surefire"));
+        if (v10.isEmpty()) {
+            return;
+        }
+        long v10Fail = v10.stream().filter(c -> !"PASSED".equals(c.status())).count();
+        long curFail = current.stream().filter(c -> !"PASSED".equals(c.status())).count();
+        VALUES.put("V10_TOTAL", String.valueOf(v10.size()));
+        VALUES.put("V10_FAILED", String.valueOf(v10.stream().filter(c -> "FAILED".equals(c.status())).count()));
+        VALUES.put("V10_ERRORS", String.valueOf(v10.stream().filter(c -> "ERROR".equals(c.status())).count()));
+        VALUES.put("V10_PASSED", String.valueOf(v10.size() - v10Fail));
+        StringBuilder html = new StringBuilder("<table><thead><tr><th>Run</th><th>Executions</th><th>Passed</th>"
+                + "<th>Failed / error</th></tr></thead><tbody>\n");
+        html.append("<tr><td>v1.0-initial (first full run)</td><td class=\"n\">").append(v10.size()).append("</td><td class=\"n\">")
+                .append(v10.size() - v10Fail).append("</td><td class=\"n\">").append(v10Fail).append("</td></tr>\n");
+        html.append("<tr><td>v1.1-after-vv (final run)</td><td class=\"n\">").append(current.size()).append("</td><td class=\"n\">")
+                .append(current.size() - curFail).append("</td><td class=\"n\">").append(curFail).append("</td></tr>\n");
+        html.append("</tbody></table>\n");
+        FRAGMENTS.put("REGRESSION_TABLE", html.toString());
+        StringBuilder failures = new StringBuilder("<ul>\n");
+        for (Case c : v10) {
+            if (!"PASSED".equals(c.status())) {
+                failures.append("<li>").append(c.status()).append(" - <code>")
+                        .append(c.clazz().substring(c.clazz().lastIndexOf('.') + 1)).append("</code> ")
+                        .append(esc(c.name())).append("</li>\n");
+            }
+        }
+        FRAGMENTS.put("V10_FAILURES", failures.append("</ul>\n").toString());
+    }
+
+    // ---------------------------------------------------------------- JaCoCo
+
+    static void coverage() throws IOException {
+        Path csv = Path.of("target", "site", "jacoco", "jacoco.csv");
+        if (!Files.exists(csv)) {
+            return;
+        }
+        Map<String, long[]> pkgs = new TreeMap<>();
+        Map<String, long[]> classes = new TreeMap<>();
+        long[] total = new long[6];
+        for (String line : Files.readAllLines(csv).subList(1, Files.readAllLines(csv).size())) {
+            String[] f = line.split(",");
+            long[] v = {Long.parseLong(f[3]), Long.parseLong(f[4]), Long.parseLong(f[5]), Long.parseLong(f[6]),
+                    Long.parseLong(f[7]), Long.parseLong(f[8])};   // instr missed/covered, branch m/c, line m/c
+            String pkg = f[1].replace("edu.sen4013.crs.", "");
+            long[] p = pkgs.computeIfAbsent(pkg, k -> new long[6]);
+            for (int i = 0; i < 6; i++) {
+                p[i] += v[i];
+                total[i] += v[i];
+            }
+            classes.put(pkg + "." + f[2], v);
+        }
+        VALUES.put("LINE_PCT", pct(total[5], total[4]));
+        VALUES.put("BRANCH_PCT", pct(total[3], total[2]));
+        VALUES.put("INSTR_PCT", pct(total[1], total[0]));
+        VALUES.put("LINES_COVERED", total[5] + " / " + (total[4] + total[5]));
+        VALUES.put("BRANCHES_COVERED", total[3] + " / " + (total[2] + total[3]));
+        StringBuilder md = new StringBuilder("# Coverage summary (JaCoCo, generated from target/site/jacoco/jacoco.csv)\n\n"
+                + "Main/demo excluded. Total: line " + VALUES.get("LINE_PCT") + "%, branch " + VALUES.get("BRANCH_PCT")
+                + "%, instruction " + VALUES.get("INSTR_PCT") + "%.\n\n| Package | Line % | Branch % | Instruction % | Lines (cov/total) | Branches (cov/total) |\n|---|---|---|---|---|---|\n");
+        StringBuilder html = new StringBuilder("<table><thead><tr><th>Package</th><th>Line %</th><th>Branch %</th>"
+                + "<th>Instruction %</th><th>Lines covered / total</th><th>Branches covered / total</th></tr></thead><tbody>\n");
+        pkgs.forEach((k, v) -> {
+            md.append("| ").append(k).append(" | ").append(pct(v[5], v[4])).append(" | ").append(pct(v[3], v[2]))
+                    .append(" | ").append(pct(v[1], v[0])).append(" | ").append(v[5]).append("/").append(v[4] + v[5])
+                    .append(" | ").append(v[3]).append("/").append(v[2] + v[3]).append(" |\n");
+            html.append("<tr><td>").append(k).append("</td><td class=\"n\">").append(pct(v[5], v[4])).append("</td><td class=\"n\">")
+                    .append(pct(v[3], v[2])).append("</td><td class=\"n\">").append(pct(v[1], v[0])).append("</td><td class=\"n\">")
+                    .append(v[5]).append(" / ").append(v[4] + v[5]).append("</td><td class=\"n\">").append(v[3]).append(" / ")
+                    .append(v[2] + v[3]).append("</td></tr>\n");
+        });
+        html.append("<tr class=\"total\"><td>Total</td><td class=\"n\">").append(VALUES.get("LINE_PCT")).append("</td><td class=\"n\">")
+                .append(VALUES.get("BRANCH_PCT")).append("</td><td class=\"n\">").append(VALUES.get("INSTR_PCT"))
+                .append("</td><td class=\"n\">").append(VALUES.get("LINES_COVERED")).append("</td><td class=\"n\">")
+                .append(VALUES.get("BRANCHES_COVERED")).append("</td></tr></tbody></table>\n");
+        FRAGMENTS.put("COVERAGE_TABLE", html.toString());
+        md.append("\n## Per class\n\n| Class | Line % | Branch % |\n|---|---|---|\n");
+        classes.forEach((k, v) -> md.append("| ").append(k).append(" | ").append(pct(v[5], v[4])).append(" | ")
+                .append(v[2] + v[3] == 0 ? "n/a" : pct(v[3], v[2])).append(" |\n"));
+        Path before = Path.of("docs", "results", "runs", "jacoco-before-branch-gap.csv");
+        if (Files.exists(before)) {
+            long[] b = new long[6];
+            List<String> lines = Files.readAllLines(before);
+            for (String line : lines.subList(1, lines.size())) {
+                String[] f = line.split(",");
+                for (int i = 0; i < 6; i++) {
+                    b[i] += Long.parseLong(f[3 + i]);
+                }
+            }
+            VALUES.put("LINE_PCT_BEFORE", pct(b[5], b[4]));
+            VALUES.put("BRANCH_PCT_BEFORE", pct(b[3], b[2]));
+            md.append("\nBefore the branch-gap tests (TC-STR-BR): line ").append(VALUES.get("LINE_PCT_BEFORE"))
+                    .append("%, branch ").append(VALUES.get("BRANCH_PCT_BEFORE")).append("%.\n");
+        }
+        Files.writeString(RESULTS.resolve("coverage-summary.md"), md.toString(), StandardCharsets.UTF_8);
+    }
+
+    // ---------------------------------------------------------------- PIT
+
+    record MutStats(int generated, int killed, int survived, int noCoverage, int timedOut, int other,
+                    Map<String, int[]> perClass, List<String[]> survivors) {
+        int detected() {
+            return killed + timedOut;
+        }
+
+        String score() {
+            return pct(detected(), generated - detected());
+        }
+
+        String strength() {
+            int covered = generated - noCoverage;
+            return pct(detected(), covered - detected());
+        }
+    }
+
+    static MutStats readPit(Path xml) throws Exception {
+        Document doc = parse(xml);
+        NodeList list = doc.getElementsByTagName("mutation");
+        int killed = 0;
+        int survived = 0;
+        int noCov = 0;
+        int timedOut = 0;
+        int other = 0;
+        Map<String, int[]> perClass = new TreeMap<>();
+        List<String[]> survivors = new ArrayList<>();
+        for (int i = 0; i < list.getLength(); i++) {
+            Element m = (Element) list.item(i);
+            String status = m.getAttribute("status");
+            String clazz = text(m, "mutatedClass").replace("edu.sen4013.crs.", "");
+            int[] c = perClass.computeIfAbsent(clazz, k -> new int[4]);  // generated, detected, survived, nocov
+            c[0]++;
+            switch (status) {
+                case "KILLED" -> { killed++; c[1]++; }
+                case "TIMED_OUT", "MEMORY_ERROR", "RUN_ERROR" -> { timedOut++; c[1]++; }
+                case "SURVIVED" -> {
+                    survived++;
+                    c[2]++;
+                    survivors.add(new String[] {clazz, text(m, "mutatedMethod"), text(m, "lineNumber"),
+                            text(m, "mutator").replace("org.pitest.mutationtest.engine.gregor.mutators.", ""),
+                            text(m, "description")});
+                }
+                case "NO_COVERAGE" -> { noCov++; c[3]++; }
+                default -> other++;
+            }
+        }
+        return new MutStats(list.getLength(), killed, survived, noCov, timedOut, other, perClass, survivors);
+    }
+
+    static void mutation() throws Exception {
+        Path after = Path.of("target", "pit-reports", "mutations.xml");
+        Path before = Path.of("docs", "results", "runs", "pit-before-mutations.xml");
+        if (!Files.exists(after)) {
+            System.out.println("No PIT report found (target/pit-reports/mutations.xml) - mutation summary skipped");
+            return;
+        }
+        MutStats a = readPit(after);
+        MutStats b = Files.exists(before) ? readPit(before) : null;
+        VALUES.put("MUT_GENERATED", String.valueOf(a.generated()));
+        VALUES.put("MUT_KILLED", String.valueOf(a.detected()));
+        VALUES.put("MUT_SURVIVED", String.valueOf(a.survived()));
+        VALUES.put("MUT_NOCOV", String.valueOf(a.noCoverage()));
+        VALUES.put("MUT_SCORE", a.score());
+        VALUES.put("MUT_STRENGTH", a.strength());
+        StringBuilder md = new StringBuilder("# Mutation testing summary (PIT, STRONGER mutators)\n\n"
+                + "Generated from target/pit-reports/mutations.xml. Score = detected / generated; "
+                + "test strength = detected / (generated - no coverage). Detected = KILLED + TIMED_OUT.\n\n"
+                + "| Run | Generated | Detected | Survived | No coverage | Mutation score | Test strength |\n|---|---|---|---|---|---|---|\n");
+        StringBuilder html = new StringBuilder("<table><thead><tr><th>Run</th><th>Generated</th><th>Detected (killed + timed out)</th>"
+                + "<th>Survived</th><th>No coverage</th><th>Mutation score</th><th>Test strength</th></tr></thead><tbody>\n");
+        if (b != null) {
+            VALUES.put("MUT_SCORE_BEFORE", b.score());
+            VALUES.put("MUT_STRENGTH_BEFORE", b.strength());
+            VALUES.put("MUT_GENERATED_BEFORE", String.valueOf(b.generated()));
+            VALUES.put("MUT_SURVIVED_BEFORE", String.valueOf(b.survived()));
+            VALUES.put("MUT_KILLED_BEFORE", String.valueOf(b.detected()));
+            VALUES.put("MUT_NOCOV_BEFORE", String.valueOf(b.noCoverage()));
+            row(md, html, "Before (first PIT run)", b);
+        }
+        row(md, html, b == null ? "Final" : "After (added tests)", a);
+        html.append("</tbody></table>\n");
+        FRAGMENTS.put("MUTATION_TABLE", html.toString());
+
+        md.append("\n## Per class (final run)\n\n| Class | Generated | Detected | Survived | No coverage | Score |\n|---|---|---|---|---|---|\n");
+        StringBuilder perClass = new StringBuilder("<table><thead><tr><th>Class</th><th>Generated</th><th>Detected</th>"
+                + "<th>Survived</th><th>No coverage</th><th>Score</th></tr></thead><tbody>\n");
+        a.perClass().forEach((k, v) -> {
+            md.append("| ").append(k).append(" | ").append(v[0]).append(" | ").append(v[1]).append(" | ").append(v[2])
+                    .append(" | ").append(v[3]).append(" | ").append(pct(v[1], v[0] - v[1])).append(" |\n");
+            perClass.append("<tr><td><code>").append(k).append("</code></td><td class=\"n\">").append(v[0])
+                    .append("</td><td class=\"n\">").append(v[1]).append("</td><td class=\"n\">").append(v[2])
+                    .append("</td><td class=\"n\">").append(v[3]).append("</td><td class=\"n\">")
+                    .append(pct(v[1], v[0] - v[1])).append("</td></tr>\n");
+        });
+        perClass.append("</tbody></table>\n");
+        FRAGMENTS.put("MUTATION_CLASS_TABLE", perClass.toString());
+        FRAGMENTS.put("SURVIVORS_AFTER", survivorTable(md, "Surviving mutants (final run)", a.survivors()));
+        if (b != null) {
+            FRAGMENTS.put("SURVIVORS_BEFORE", survivorTable(md, "Surviving mutants (before)", b.survivors()));
+        }
+        Files.writeString(RESULTS.resolve("mutation-summary.md"), md.toString(), StandardCharsets.UTF_8);
+    }
+
+    static String survivorTable(StringBuilder md, String title, List<String[]> survivors) {
+        md.append("\n## ").append(title).append("\n\n| Class | Method | Line | Mutator | Description |\n|---|---|---|---|---|\n");
+        StringBuilder html = new StringBuilder("<table class=\"small\"><thead><tr><th>Class</th><th>Method</th><th>Line</th>"
+                + "<th>Mutator</th><th>Description</th></tr></thead><tbody>\n");
+        for (String[] s : survivors) {
+            md.append("| ").append(String.join(" | ", s)).append(" |\n");
+            html.append("<tr><td><code>").append(s[0]).append("</code></td><td>").append(esc(s[1])).append("</td><td class=\"n\">")
+                    .append(s[2]).append("</td><td>").append(esc(s[3])).append("</td><td>").append(esc(s[4])).append("</td></tr>\n");
+        }
+        if (survivors.isEmpty()) {
+            html.append("<tr><td colspan=\"5\">none</td></tr>\n");
+        }
+        return html.append("</tbody></table>\n").toString();
+    }
+
+    static void row(StringBuilder md, StringBuilder html, String label, MutStats s) {
+        md.append("| ").append(label).append(" | ").append(s.generated()).append(" | ").append(s.detected()).append(" | ")
+                .append(s.survived()).append(" | ").append(s.noCoverage()).append(" | ").append(s.score()).append("% | ")
+                .append(s.strength()).append("% |\n");
+        html.append("<tr><td>").append(label).append("</td><td class=\"n\">").append(s.generated()).append("</td><td class=\"n\">")
+                .append(s.detected()).append("</td><td class=\"n\">").append(s.survived()).append("</td><td class=\"n\">")
+                .append(s.noCoverage()).append("</td><td class=\"n\">").append(s.score()).append("%</td><td class=\"n\">")
+                .append(s.strength()).append("%</td></tr>\n");
+    }
+
+    // ---------------------------------------------------------------- MBT + pairwise
+
+    static void mbt() throws IOException {
+        for (String name : List.of("random-walk-stats", "bounded-exploration-stats")) {
+            Path p = Path.of("target", "mbt", name + ".properties");
+            if (!Files.exists(p)) {
+                p = Path.of("docs", "results", "mbt", name + ".properties");
+            }
+            if (Files.exists(p)) {
+                Properties props = new Properties();
+                try (var in = Files.newInputStream(p)) {
+                    props.load(in);
+                }
+                Files.createDirectories(RESULTS.resolve("mbt"));
+                if (p.startsWith("target")) {
+                    Files.copy(p, RESULTS.resolve("mbt").resolve(name + ".properties"),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+                for (String key : props.stringPropertyNames()) {
+                    VALUES.put(("MBT_" + name.split("-")[0] + "_" + key).toUpperCase(Locale.ROOT).replace('.', '_'),
+                            props.getProperty(key));
+                }
+            }
+        }
+    }
+
+    static void pairwise() throws IOException {
+        Path csv = Path.of("src", "test", "resources", "combinatorial", "register_pairwise.csv");
+        if (!Files.exists(csv)) {
+            return;
+        }
+        List<String> lines = Files.readAllLines(csv).stream().filter(l -> !l.isBlank()).toList();
+        VALUES.put("PAIRWISE_ROWS", String.valueOf(lines.size() - 1));
+        StringBuilder html = new StringBuilder("<table class=\"small\"><thead><tr><th>#</th>");
+        for (String h : lines.get(0).split(",")) {
+            html.append("<th>").append(h).append("</th>");
+        }
+        html.append("<th>Oracle</th></tr></thead><tbody>\n");
+        for (int i = 1; i < lines.size(); i++) {
+            String[] f = lines.get(i).split(",");
+            html.append("<tr><td class=\"n\">").append(i).append("</td>");
+            for (String v : f) {
+                html.append("<td>").append(v).append("</td>");
+            }
+            html.append("<td><b>").append(oracle(f)).append("</b></td></tr>\n");
+        }
+        FRAGMENTS.put("PAIRWISE_TABLE", html.append("</tbody></table>\n").toString());
+    }
+
+    /** Same precedence rule as the test oracle (spec §4.2), duplicated here only for the report table. */
+    static String oracle(String[] f) {
+        if (!"OPEN".equals(f[0])) {
+            return "REGISTRATION_CLOSED";
+        }
+        if (List.of("FINANCIAL", "REGISTRAR", "ADVISOR_NO_APPROVAL").contains(f[1])) {
+            return "HOLD_ACTIVE";
+        }
+        if ("NOT_MET".equals(f[2])) {
+            return "PREREQUISITE_NOT_MET";
+        }
+        if ("YES".equals(f[5])) {
+            return "TIME_CONFLICT";
+        }
+        if ("NEAR_LIMIT".equals(f[4])) {
+            return "CREDIT_LIMIT_EXCEEDED";
+        }
+        return switch (f[6]) {
+            case "SEATS" -> "ENROLLED";
+            case "FULL_WL_OPEN" -> "WAITLISTED";
+            default -> "SECTION_FULL";
+        };
+    }
+
+    // ---------------------------------------------------------------- template
+
+    static void fillTemplate() throws IOException {
+        Path template = Path.of("docs", "report", "Project_Report.template.html");
+        if (!Files.exists(template)) {
+            return;
+        }
+        String html = Files.readString(template, StandardCharsets.UTF_8);
+        for (Map.Entry<String, String> e : FRAGMENTS.entrySet()) {
+            html = html.replace("{{" + e.getKey() + "}}", e.getValue());
+        }
+        for (Map.Entry<String, String> e : VALUES.entrySet()) {
+            html = html.replace("{{" + e.getKey() + "}}", e.getValue());
+        }
+        Matcher left = Pattern.compile("\\{\\{[A-Z0-9_]+}}").matcher(html);
+        List<String> missing = new ArrayList<>();
+        while (left.find()) {
+            missing.add(left.group());
+        }
+        if (!missing.isEmpty()) {
+            throw new IllegalStateException("unfilled placeholders in report template: " + missing);
+        }
+        Files.writeString(Path.of("docs", "report", "Project_Report.html"), html, StandardCharsets.UTF_8);
+        System.out.println("Report written: docs/report/Project_Report.html");
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    static String valuesAsProperties() {
+        StringBuilder sb = new StringBuilder("# Key numbers of the last run (generated by scripts/Summarize.java)\n");
+        VALUES.forEach((k, v) -> sb.append(k).append('=').append(v).append('\n'));
+        return sb.toString();
+    }
+
+    static Document parse(Path file) throws Exception {
+        DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
+        f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        return f.newDocumentBuilder().parse(file.toFile());
+    }
+
+    static String text(Element e, String tag) {
+        NodeList l = e.getElementsByTagName(tag);
+        return l.getLength() == 0 ? "" : l.item(0).getTextContent();
+    }
+
+    static String pct(long covered, long missed) {
+        long total = covered + missed;
+        return total == 0 ? "n/a" : String.format(Locale.ROOT, "%.1f", 100.0 * covered / total);
+    }
+
+    static String esc(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+}

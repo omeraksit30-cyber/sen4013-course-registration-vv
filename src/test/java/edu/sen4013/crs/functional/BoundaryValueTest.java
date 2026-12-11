@@ -50,7 +50,7 @@ class BoundaryValueTest {
                 Arguments.of("closeAt + 1 min", FixedClocks.CLOSE_AT.plusMinutes(1), Outcome.REJECTED));
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} -> {2}")
+    @ParameterizedTest(name = "[{index}] {0} -> {2}")
     @MethodSource("registrationWindow")
     @DisplayName("TC-FUN-BVA-01: registration window bounds are inclusive")
     void registrationWindow(String label, LocalDateTime now, Outcome expected) {
@@ -70,7 +70,7 @@ class BoundaryValueTest {
                 Arguments.of("dropDeadline + 1 min", FixedClocks.DROP_DEADLINE.plusMinutes(1), Outcome.REJECTED));
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} -> {2}")
+    @ParameterizedTest(name = "[{index}] {0} -> {2}")
     @MethodSource("dropWindow")
     @DisplayName("TC-FUN-BVA-02: drop window ends inclusively at dropDeadline")
     void dropWindow(String label, LocalDateTime dropTime, Outcome expected) {
@@ -164,7 +164,7 @@ class BoundaryValueTest {
 
     // ------------------------------------------------------------ GPA bands (BR-19)
 
-    @ParameterizedTest(name = "{displayName} [{index}] GPA {0} -> {1}")
+    @ParameterizedTest(name = "[{index}] GPA {0} -> {1}")
     @CsvSource({"1.99, 15", "2.00, 21", "2.99, 21", "3.00, 24", "3.49, 24", "3.50, 27", "0.00, 15", "4.00, 27"})
     @DisplayName("TC-FUN-BVA-11: CreditLimitPolicy band boundaries")
     void gpaBandsUnit(BigDecimal gpa, int expectedLimit) {
@@ -189,7 +189,7 @@ class BoundaryValueTest {
                 Arguments.of(BA, 10, BA, 0, "3.50", 27));
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] GPA {4} -> {5}")
+    @ParameterizedTest(name = "[{index}] GPA {4} -> {5}")
     @MethodSource("exactGpaTranscripts")
     @DisplayName("TC-FUN-BVA-13: end-to-end GPA band boundaries through RegistrationService")
     void gpaBandsEndToEnd(LetterGrade major, int majorCr, LetterGrade minor, int minorCr, String gpa, int limit) {
@@ -200,7 +200,7 @@ class BoundaryValueTest {
         assertThat(w.service().creditLimitOf("S1")).isEqualTo(limit);
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} -> {1}")
+    @ParameterizedTest(name = "[{index}] {0} -> {1}")
     @CsvSource({"2.995, 24", "2.994, 21", "1.995, 21", "1.994, 15", "3.495, 27", "3.494, 24"})
     @DisplayName("TC-FUN-BVA-14: GPA is rounded HALF_UP to 2 decimals before the band check")
     void roundingAcrossBand(BigDecimal unroundedGpa, int expectedLimit) {
@@ -219,7 +219,7 @@ class BoundaryValueTest {
 
     // ------------------------------------------------------------ time overlap (BR-10, DV-05)
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0}")
+    @ParameterizedTest(name = "[{index}] {0}")
     @CsvSource({
             "touching (end == other.start),   MONDAY, 09:00, 10:50, MONDAY,  10:50, 12:00, false",
             "1 minute overlap,                MONDAY, 09:00, 10:50, MONDAY,  10:49, 12:00, true",
@@ -262,14 +262,14 @@ class BoundaryValueTest {
 
     // ------------------------------------------------------------ tuition (BR-20)
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} cr -> {1}")
+    @ParameterizedTest(name = "[{index}] {0} cr -> {1}")
     @CsvSource({"0, 0.00", "1, 3000.00", "11, 28000.00", "12, 28500.00", "13, 28500.00"})
     @DisplayName("TC-FUN-BVA-19: tuition credit boundaries (0% scholarship)")
     void tuitionCredits(int credits, String expected) {
         assertThat(new TuitionCalculator().calculate(credits, 0)).isEqualByComparingTo(expected);
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0}% -> {1}")
+    @ParameterizedTest(name = "[{index}] {0}% -> {1}")
     @CsvSource({"0, 28500.00", "1, 28220.00", "99, 780.00", "100, 500.00"})
     @DisplayName("TC-FUN-BVA-20: tuition scholarship boundaries (12 credits)")
     void tuitionScholarship(int scholarship, String expected) {
@@ -289,7 +289,7 @@ class BoundaryValueTest {
         assertThatIllegalArgumentException().isThrownBy(() -> new TuitionCalculator().calculate(-1, 0));
     }
 
-    @ParameterizedTest(name = "{displayName} [{index}] {0} cr, {1}% -> {2}")
+    @ParameterizedTest(name = "[{index}] {0} cr, {1}% -> {2}")
     @CsvSource({"0, 0, 0.00", "3, 0, 8000.00", "11, 0, 28000.00", "12, 0, 28500.00", "12, 50, 14500.00",
             "12, 100, 500.00", "18, 25, 21500.00"})
     @DisplayName("TC-FUN-BVA-23: tuition oracle values from the specification")
