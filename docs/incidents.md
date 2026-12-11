@@ -1,0 +1,30 @@
+# Test Incident Log (IEEE 829-style)
+
+Every incident below is a **real** observation from running the test suite on 11 December 2026. No fault was
+inserted on purpose. Evidence: `docs/results/runs/` (Maven logs and the surefire XML of the first full run, tag
+`v1.0-initial`).
+
+First full run (`mvn clean verify`, tag `v1.0-initial`): **306 tests, 9 failures, 2 errors** (the jqwik property
+classes were not executed – see INC-04). After all fixes: see `docs/results/test-summary.md`.
+
+## Resolved incidents
+
+| ID | Date | Test case | Requirement | Expected | Actual | Severity | Root cause | Fix (commit) | Regression test | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| INC-01 | 2026-12-11 | TC-MBT-22 (random walk), TC-MBT-23 (bounded exploration) | INV-1..INV-7 | Invariant check passes when a waitlist is empty | `IllegalArgumentException: The iterable of values to look for should not be empty` from AssertJ (2 errors) | Minor (test harness) | `InvariantChecker` used AssertJ `doesNotContainAnyElementsOf(list)`, which rejects an empty argument | `78096e4` – use `noneMatch(list::contains)` | TC-REG-INC-01 | Resolved |
+| INC-02 | 2026-12-11 | TC-CMB-04 rows 3, 6, 10, 11, 13, 14, 18, 21, 26 | BR-09, BR-12 | Outcome from the specification oracle | Set-up step failed: the occupant student OTHER1 could not register (9 failures) | Minor (test fixture) | Fixture defect: students who fill the target section had no PRE course, so in rows where the target course needs a prerequisite they were rejected with PREREQUISITE_NOT_MET | `78096e4` – occupants pass PRE with CC | TC-REG-INC-02 | Resolved |
+| INC-03 | 2026-12-11 | TC-MBT-22 | BR-12 | Random walks reach every outcome including SECTION_FULL | SUT matched the reference model in all 6,000 steps, but SECTION_FULL never occurred | Minor (test oracle / coverage expectation) | With 4 students and 2 seats + 2 waitlist places SECTION_FULL is unreachable; the test's coverage assertion was wrong, not the SUT | `78096e4` – assertion corrected; SECTION_FULL covered by TC-MBT-03, TC-MBT-23, BVA-07/08 | TC-REG-INC-03 | Resolved |
+| INC-04 | 2026-12-11 | TC-PBT-01..08 | INV-1..7, BR-18, BR-20, DV-05 | Property tests are executed by `mvn verify` | 0 property tests executed – the 5 jqwik classes were silently skipped | Major (build configuration – silent loss of 8 test cases) | Surefire's default include patterns (`*Test`, `Test*`, `*Tests`, `*TestCase`) do not match `*Properties` class names | `78096e4` – `<include>**/*Properties.java</include>` in `pom.xml` | TC-REG-INC-04 | Resolved |
+| INC-05 | 2026-12-11 | TC-PBT-08 (permutation invariance of GPA) | BR-18, BR-07, BR-09 | Permuting the transcript does not change the GPA | Counterexample: two records of the same course with the same attempt number (AA and BA, attempt 1) → GPA 4.00 in one order and 3.50 in the other | Major (SUT defect / specification gap) | "Only the highest attempt counts" is undefined for ties; `GpaCalculator` and `PrerequisiteChecker` silently kept the first record, so the result depended on input order (also for prerequisite and ALREADY_PASSED decisions) | `f1ee1f0` – new rule DV-08: duplicate (course, attempt) records are rejected with `IllegalArgumentException` by `Student`, `GpaCalculator` and `PrerequisiteChecker.latestAttempts`; generator now produces valid transcripts only | TC-REG-INC-05a, 05b, 05c | Resolved |
+
+## Unresolved incidents and known limitations
+
+| ID | Observation | Severity | Status | Recommendation |
+|---|---|---|---|---|
+| INC-06 | **No concurrency control.** `RegistrationService` is not thread-safe; two simultaneous registrations for the last seat could both succeed (INV-1 violated). Not tested – the system under test is single-threaded by design. | Major | Unresolved (out of scope) | Add persistence with transactional seat locking (optimistic version or `SELECT … FOR UPDATE`) and a concurrency stress test; check the protocol with TLA+/TLC or Java PathFinder. |
+| INC-07 | **Waitlist promotion ignores holds and the active flag.** BR-17 re-checks only time conflict and credit limit; a student who got a FINANCIAL hold (or became inactive) after joining the waitlist is still promoted. This follows the specification, but stakeholders (finance, registrar) may not want it – a validation issue. | Minor | Unresolved (spec question) | Ask the registrar; if confirmed, add BR-04/BR-05 to the promotion re-check plus new transition tests. |
+| INC-08 | **No persistence, no corequisites, no OR-prerequisites.** Prerequisites are AND-only; state is lost when the JVM stops. | Minor | Unresolved (out of scope) | Model prerequisite expressions as a tree (AND/OR/co-req); add a repository implementation with a database and contract tests. |
+| INC-09 | **Grade-replacement semantics.** Because only the latest attempt counts, a student who passed with CC and later retook the course with DC may register again (TC-STR-BR-10). This follows the specification, but it is unusual academic policy. | Minor | Unresolved (spec question) | Confirm the policy with the registrar; possibly "best attempt" for ALREADY_PASSED. |
+| INC-10 | **Unreachable branch** `RegistrationService.promoteFromWaitlist` loop guard `enrolledCount < capacity`: after an ENROLLED drop this is always true and the method returns right after the first promotion, so its false branch cannot be reached (1 of 266 branches). | Minor (structural) | Accepted – defensive guard | Keep as a defensive guard (or simplify the loop); documented in the coverage analysis. |
+| INC-11 | **SpotBugs EI_EXPOSE_REP2** in the `RegistrationService` constructor (stores injected repositories). | Minor | Accepted – by design (dependency injection) | No change; add a SpotBugs exclude filter with this justification if SpotBugs becomes a CI gate. |
+| INC-12 | **Pairwise testing does not guarantee 3-way interactions.** 26 rows cover all 221 feasible level pairs, but not all triples. | Minor (test-design limitation) | Accepted | Use 3-way arrays (PICT `/o:3` or NIST ACTS) for the highest-risk factors (period × hold × section state). |

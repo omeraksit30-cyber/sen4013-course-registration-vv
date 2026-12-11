@@ -1,0 +1,148 @@
+# TC ID | requirement / rule IDs | technique | test class#method  (source for docs/traceability-matrix.md)
+TC-CMB-01|BR-03,BR-05,BR-09,BR-10,BR-11,BR-12|Combinatorial (pairwise)|PairwiseCoverageTest#allPairsCovered|every feasible pair of levels of every two factors appears in the CSV
+TC-CMB-02|BR-09,BR-18|Combinatorial (pairwise)|PairwiseCoverageTest#constraintRespected|no row contains the infeasible pair (prerequisite MET with a NEW student)
+TC-CMB-03|BR-01..BR-12|Combinatorial (pairwise)|PairwiseCoverageTest#sizeAndReproducibility|covering array is much smaller than the 2,700 exhaustive combinations and is reproducible
+TC-CMB-04|FR-01,FR-03,BR-03,BR-05,BR-09,BR-10,BR-11,BR-12,BR-19|Combinatorial (pairwise)|RegisterPairwiseTest#pairwiseRow|pairwise row gives the oracle outcome
+TC-FUN-UC-01|FR-01,FR-05,FR-06,BR-19,BR-20|Acceptance scenario|AcceptanceScenarioTest#honorStudentWithFullScholarship|honor student registers SEN4013 + SEN4999 without conflict and pays only the 500.00 fee
+TC-FUN-UC-02|FR-01,BR-11,BR-19,BR-20|Acceptance scenario|AcceptanceScenarioTest#probationStudentLimit|a probation student cannot exceed 15 credits
+TC-FUN-UC-03|FR-02,FR-03,FR-04,BR-12,BR-17,BR-20|Acceptance scenario|AcceptanceScenarioTest#dropPromotesWaitlistedStudent|when the enrolled student drops SEN4013-01, the first waitlisted student is enrolled automatically
+TC-FUN-UC-04|FR-01,BR-05|Acceptance scenario|AcceptanceScenarioTest#holds|a financial hold blocks registration, an approved advisor hold does not
+TC-FUN-UC-05|FR-01,BR-10|Acceptance scenario|AcceptanceScenarioTest#timeConflictAndAlternativeSection|a student cannot take two overlapping sections but can choose another section
+TC-FUN-UC-06|FR-01,FR-05,BR-08,BR-18,BR-20|Acceptance scenario|AcceptanceScenarioTest#newStudent|a first-year new student gets first-year courses only and a discounted tuition
+TC-FUN-UC-07|FR-01,BR-07,BR-09|Acceptance scenario|AcceptanceScenarioTest#retakesAndPrerequisites|failed or low-grade courses can be retaken, passed courses and missing prerequisites cannot
+TC-FUN-UC-08|FR-01..FR-04,FR-07,BR-01..BR-17|Acceptance scenario|AcceptanceScenarioTest#demoStory|the scripted CLI demo story produces the specified outcome for every step
+TC-FUN-UC-09|FR-07|Acceptance scenario|AcceptanceScenarioTest#cliRuns|the CLI prints the demo table and the help text (FR-07)
+TC-FUN-BVA-01|BR-03,DV-06|Boundary value analysis|BoundaryValueTest#registrationWindow|registration window bounds are inclusive
+TC-FUN-BVA-02|BR-15,DV-06|Boundary value analysis|BoundaryValueTest#dropWindow|drop window ends inclusively at dropDeadline
+TC-FUN-BVA-03|BR-15|Boundary value analysis|BoundaryValueTest#dropBeforeOpen|drop at openAt - 1 min gives DROP_PERIOD_CLOSED
+TC-FUN-BVA-04|BR-12,INV-1|Boundary value analysis|BoundaryValueTest#lastSeat|capacity - 1 enrolled -> next student is ENROLLED
+TC-FUN-BVA-05|FR-03,BR-12|Boundary value analysis|BoundaryValueTest#firstWaitlistPlace|exactly capacity enrolled -> next student is WAITLISTED at position 1
+TC-FUN-BVA-06|FR-03,BR-12,INV-2|Boundary value analysis|BoundaryValueTest#lastWaitlistPlace|waitlist at wl - 1 -> next student is WAITLISTED at position wl
+TC-FUN-BVA-07|BR-12|Boundary value analysis|BoundaryValueTest#waitlistFull|section and waitlist full -> SECTION_FULL
+TC-FUN-BVA-08|BR-12|Boundary value analysis|BoundaryValueTest#noWaitlist|waitlistCapacity = 0 and section full -> SECTION_FULL
+TC-FUN-BVA-09|BR-11,BR-19|Boundary value analysis|BoundaryValueTest#creditsAtLimit|enrolled + new credits = limit -> ENROLLED (each standing)
+TC-FUN-BVA-10|BR-11,BR-19|Boundary value analysis|BoundaryValueTest#creditsOverLimit|enrolled + new credits = limit + 1 -> CREDIT_LIMIT_EXCEEDED (each standing)
+TC-FUN-BVA-11|BR-19|Boundary value analysis|BoundaryValueTest#gpaBandsUnit|CreditLimitPolicy band boundaries
+TC-FUN-BVA-12|BR-18,BR-19|Boundary value analysis|BoundaryValueTest#noGpa|no GPA (new student) -> limit 21
+TC-FUN-BVA-13|BR-18,BR-19,FR-05|Boundary value analysis|BoundaryValueTest#gpaBandsEndToEnd|end-to-end GPA band boundaries through RegistrationService
+TC-FUN-BVA-14|BR-19|Boundary value analysis|BoundaryValueTest#roundingAcrossBand|GPA is rounded HALF_UP to 2 decimals before the band check
+TC-FUN-BVA-15|BR-18,BR-19|Boundary value analysis|BoundaryValueTest#roundingEndToEnd|end-to-end GPA 2.995 rounds to 3.00 and gives HIGH (24)
+TC-FUN-BVA-16|BR-10,DV-05|Boundary value analysis|BoundaryValueTest#overlapBoundaries|time slot overlap boundaries
+TC-FUN-BVA-17|BR-10,INV-5|Boundary value analysis|BoundaryValueTest#touchingSectionsEndToEnd|touching sections can both be ENROLLED; 1 minute overlap gives TIME_CONFLICT
+TC-FUN-BVA-18|BR-08|Boundary value analysis|BoundaryValueTest#minYearBoundary|year = minYear - 1 -> CLASS_STANDING_NOT_MET; year = minYear -> ENROLLED
+TC-FUN-BVA-19|BR-20|Boundary value analysis|BoundaryValueTest#tuitionCredits|tuition credit boundaries (0% scholarship)
+TC-FUN-BVA-20|BR-20|Boundary value analysis|BoundaryValueTest#tuitionScholarship|tuition scholarship boundaries (12 credits)
+TC-FUN-BVA-21|BR-20,DV-02|Boundary value analysis|BoundaryValueTest#tuitionInvalidScholarship|scholarship -1 and 101 are rejected by the tuition calculator
+TC-FUN-BVA-22|BR-20|Boundary value analysis|BoundaryValueTest#tuitionNegativeCredits|negative credits are rejected by the tuition calculator
+TC-FUN-BVA-23|BR-20,FR-06|Boundary value analysis|BoundaryValueTest#tuitionOracle|tuition oracle values from the specification
+TC-FUN-DT-01|BR-05|Decision table|DecisionTableTest#holdPolicyTable|hold policy decision table, all 16 condition combinations (unit)
+TC-FUN-DT-02|BR-05|Decision table|DecisionTableTest#holdPolicyEndToEnd|each collapsed hold rule R1..R5 through register()
+TC-FUN-DT-03|BR-05,FR-02|Decision table|DecisionTableTest#holdsDoNotBlockDrop|holds never block a drop
+TC-FUN-DT-04|BR-03..BR-12 (order)|Decision table|DecisionTableTest#namedPrecedence|named multi-fault precedence rows
+TC-FUN-DT-05|BR-03..BR-12 (order)|Decision table|DecisionTableTest#pairPrecedence|every pair of failing rules returns the earlier rule (45 pairs)
+TC-FUN-DT-06|BR-03..BR-12|Decision table|DecisionTableTest#singleFault|each fault alone gives its own reason (fixture sanity check)
+TC-FUN-DT-07|FR-01,BR-12|Decision table|DecisionTableTest#noFault|no fault -> ENROLLED (fixture sanity check)
+TC-FUN-DT-08|BR-01,BR-02,BR-03|Decision table|DecisionTableTest#identityPrecedence|unknown student wins over unknown section; unknown section wins over closed period
+TC-FUN-DT-09|BR-15,BR-16|Decision table|DecisionTableTest#dropPrecedence|drop precedence - closed drop period wins over NOT_REGISTERED
+TC-FUN-DT-10|BR-20|Decision table|DecisionTableTest#tuitionTable|tuition decision table credits x scholarship
+TC-FUN-DT-11|BR-20,FR-06|Decision table|DecisionTableTest#tuitionUsesEnrolledCreditsOnly|tuitionOf uses ENROLLED credits only (waitlisted credits are not billed)
+TC-FUN-EP-01|DV-01|Equivalence partitioning|EquivalencePartitioningTest#validYear|student year in valid class 1..4 is accepted
+TC-FUN-EP-02|DV-01|Equivalence partitioning|EquivalencePartitioningTest#yearTooLow|student year in invalid class <= 0 is rejected
+TC-FUN-EP-03|DV-01|Equivalence partitioning|EquivalencePartitioningTest#yearTooHigh|student year in invalid class >= 5 is rejected
+TC-FUN-EP-04|DV-02|Equivalence partitioning|EquivalencePartitioningTest#validScholarship|scholarship in valid class 0..100 is accepted
+TC-FUN-EP-05|DV-02|Equivalence partitioning|EquivalencePartitioningTest#negativeScholarship|scholarship in invalid class < 0 is rejected
+TC-FUN-EP-06|DV-02|Equivalence partitioning|EquivalencePartitioningTest#scholarshipAbove100|scholarship in invalid class > 100 is rejected
+TC-FUN-EP-07|DV-03|Equivalence partitioning|EquivalencePartitioningTest#validCredits|course credits in valid class 1..8 are accepted
+TC-FUN-EP-08|DV-03|Equivalence partitioning|EquivalencePartitioningTest#zeroCredits|course credits 0 are rejected
+TC-FUN-EP-09|DV-03|Equivalence partitioning|EquivalencePartitioningTest#tooManyCredits|course credits > 8 are rejected
+TC-FUN-EP-10|DV-03|Equivalence partitioning|EquivalencePartitioningTest#invalidMinYear|course minYear outside 1..4 is rejected
+TC-FUN-EP-11|DV-04|Equivalence partitioning|EquivalencePartitioningTest#validCapacity|section capacity >= 1 is accepted
+TC-FUN-EP-12|DV-04|Equivalence partitioning|EquivalencePartitioningTest#invalidCapacity|section capacity 0 or negative is rejected
+TC-FUN-EP-13|DV-04|Equivalence partitioning|EquivalencePartitioningTest#validWaitlistCapacity|waitlist capacity 0 or > 0 is accepted
+TC-FUN-EP-14|DV-04|Equivalence partitioning|EquivalencePartitioningTest#negativeWaitlistCapacity|negative waitlist capacity is rejected
+TC-FUN-EP-15|DV-04|Equivalence partitioning|EquivalencePartitioningTest#sectionWithoutSlots|a section without time slots is rejected
+TC-FUN-EP-16|DV-05|Equivalence partitioning|EquivalencePartitioningTest#validSlot|time slot with start < end is accepted
+TC-FUN-EP-17|DV-05|Equivalence partitioning|EquivalencePartitioningTest#emptySlot|time slot with start == end is rejected
+TC-FUN-EP-18|DV-05|Equivalence partitioning|EquivalencePartitioningTest#reversedSlot|time slot with start > end is rejected
+TC-FUN-EP-19|DV-06|Equivalence partitioning|EquivalencePartitioningTest#periodOpenAfterClose|registration period with openAt >= closeAt is rejected
+TC-FUN-EP-20|DV-06|Equivalence partitioning|EquivalencePartitioningTest#dropDeadlineBeforeClose|registration period with dropDeadline < closeAt is rejected
+TC-FUN-EP-21|DV-07|Equivalence partitioning|EquivalencePartitioningTest#attemptZero|completed course with attempt < 1 is rejected
+TC-FUN-EP-22|BR-09|Equivalence partitioning|EquivalencePartitioningTest#prerequisitePassingClass|prerequisite grade in passing class AA..DD allows registration
+TC-FUN-EP-23|BR-09|Equivalence partitioning|EquivalencePartitioningTest#prerequisiteFailingClass|prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET
+TC-FUN-EP-24|BR-07|Equivalence partitioning|EquivalencePartitioningTest#alreadyPassedClass|earlier grade CC or better gives ALREADY_PASSED
+TC-FUN-EP-25|BR-07|Equivalence partitioning|EquivalencePartitioningTest#retakeAllowedClass|earlier grade DC..FF allows a retake
+TC-FUN-EP-26|BR-01|Equivalence partitioning|EquivalencePartitioningTest#unknownStudentRegister|register with unknown student id gives UNKNOWN_STUDENT
+TC-FUN-EP-27|BR-02|Equivalence partitioning|EquivalencePartitioningTest#unknownSectionRegister|register with unknown section id gives UNKNOWN_SECTION
+TC-FUN-EP-28|BR-13|Equivalence partitioning|EquivalencePartitioningTest#unknownStudentDrop|drop with unknown student id gives UNKNOWN_STUDENT
+TC-FUN-EP-29|BR-14|Equivalence partitioning|EquivalencePartitioningTest#unknownSectionDrop|drop with unknown section id gives UNKNOWN_SECTION
+TC-FUN-EP-30|BR-04|Equivalence partitioning|EquivalencePartitioningTest#inactiveStudent|inactive student gives STUDENT_INACTIVE
+TC-FUN-EP-31|BR-05|Equivalence partitioning|EquivalencePartitioningTest#inactiveHoldIgnored|an inactive hold of any type is ignored
+TC-FUN-EP-32|BR-16|Equivalence partitioning|EquivalencePartitioningTest#dropNotRegistered|drop of a section the student never registered for gives NOT_REGISTERED
+TC-MBT-23|INV-1..INV-7,BR-12,BR-16,BR-17|Model-based|BoundedStateExplorationTest#exploreAllSequences|all action sequences up to depth 6 keep INV-1..7 (bounded exhaustive exploration)
+TC-MBT-22|INV-1..INV-7,FR-03,FR-04,BR-12,BR-17|Model-based|RandomWalkModelTest#randomWalks|200 seeded random walks x 30 steps agree with the reference model and keep INV-1..7
+TC-MBT-01|FR-01,BR-12|Model-based|StateMachineTransitionTest#t1|T1 NONE -register [seat free]-> ENROLLED
+TC-MBT-02|FR-03,BR-12|Model-based|StateMachineTransitionTest#t2|T2 NONE -register [full, waitlist space]-> WAITLISTED(1)
+TC-MBT-03|BR-12|Model-based|StateMachineTransitionTest#t3|T3 NONE -register [full, waitlist full]-> NONE / SECTION_FULL
+TC-MBT-04|FR-02,FR-04|Model-based|StateMachineTransitionTest#t4|T4 ENROLLED -drop-> DROPPED (and the waitlist head is promoted)
+TC-MBT-05|FR-02|Model-based|StateMachineTransitionTest#t5|T5 WAITLISTED -drop-> DROPPED (no promotion)
+TC-MBT-06|FR-04,BR-17|Model-based|StateMachineTransitionTest#t6|T6 WAITLISTED -seat freed [eligible]-> ENROLLED (promoted)
+TC-MBT-07|BR-17,BR-10|Model-based|StateMachineTransitionTest#t7Conflict|T7 WAITLISTED -seat freed [time conflict]-> REMOVED_FROM_WAITLIST
+TC-MBT-08|BR-17,BR-11|Model-based|StateMachineTransitionTest#t7OverLimit|T7 WAITLISTED -seat freed [over credit limit]-> REMOVED_FROM_WAITLIST
+TC-MBT-09|FR-01|Model-based|StateMachineTransitionTest#t8|T8 DROPPED -register [seat free]-> ENROLLED
+TC-MBT-10|BR-06|Model-based|StateMachineTransitionTest#t9|T9 ENROLLED -register-> ENROLLED / ALREADY_REGISTERED
+TC-MBT-11|BR-06|Model-based|StateMachineTransitionTest#t10|T10 WAITLISTED -register-> WAITLISTED / ALREADY_REGISTERED
+TC-MBT-12|BR-16|Model-based|StateMachineTransitionTest#t11|T11 NONE -drop-> NONE / NOT_REGISTERED
+TC-MBT-13|BR-16|Model-based|StateMachineTransitionTest#t12|T12 DROPPED -drop-> DROPPED / NOT_REGISTERED
+TC-MBT-14|FR-01|Model-based|StateMachineTransitionTest#t13|T13 REMOVED_FROM_WAITLIST -register [seat free]-> ENROLLED
+TC-MBT-15|FR-01..FR-04|Model-based|StateMachineTransitionTest#allStates|all-states - one path visits NONE, WAITLISTED, REMOVED_FROM_WAITLIST, ENROLLED, DROPPED
+TC-MBT-16|FR-03,FR-04|Model-based|StateMachineTransitionTest#pairT2T6|transition pair T2 -> T6 (waitlisted, then promoted)
+TC-MBT-17|BR-17|Model-based|StateMachineTransitionTest#pairT2T7|transition pair T2 -> T7 (waitlisted, then skipped)
+TC-MBT-18|FR-01,FR-02|Model-based|StateMachineTransitionTest#pairT4T8|transition pair T4 -> T8 (drop, then register again)
+TC-MBT-19|FR-04,BR-17|Model-based|StateMachineTransitionTest#pairT6T4|transition pair T6 -> T4 (promoted, then drop promotes the next one)
+TC-MBT-20|BR-16|Model-based|StateMachineTransitionTest#sneakPathDropRemoved|sneak path - drop in REMOVED_FROM_WAITLIST gives NOT_REGISTERED
+TC-MBT-21|BR-17,INV-7|Model-based|StateMachineTransitionTest#promotionSkipsIneligibleHead|promotion skips an ineligible head and promotes the next eligible candidate (FIFO)
+TC-PBT-07|BR-18|Property-based|GpaProperties#gpaInRange|GPA is empty only for an empty transcript and otherwise within [0.00, 4.00]
+TC-PBT-08|BR-18|Property-based|GpaProperties#permutationInvariant|permuting the transcript does not change the GPA
+TC-PBT-01|INV-1..INV-7|Property-based|InvariantProperties#invariantsAlwaysHold|random register/drop sequences on generated worlds always keep INV-1..INV-7
+TC-PBT-02|FR-01,FR-02,BR-17|Property-based|RegisterDropProperties#registerThenDropIsInvisibleToOthers|register then drop (inside the window) does not change other students' state
+TC-PBT-03|BR-10,DV-05|Property-based|TimeSlotProperties#overlapIsSymmetric|overlap is symmetric - a.overlaps(b) == b.overlaps(a)
+TC-PBT-04|BR-10,DV-05|Property-based|TimeSlotProperties#reflexiveAndDaySeparated|every slot overlaps itself; a slot never overlaps a slot on another day
+TC-PBT-05|BR-20|Property-based|TuitionProperties#monotonic|tuition is monotonic in credits for a fixed scholarship
+TC-PBT-06|BR-20|Property-based|TuitionProperties#bounds|tuition is >= 500.00 when credits > 0, never negative, never above 28,500.00
+TC-REG-INC-01|INV-1..INV-7 (INC-01)|Regression|IncidentRegressionTest#inc01EmptyRosters|invariant checker accepts a world with empty rosters and waitlists
+TC-REG-INC-02|BR-09 (INC-02)|Regression|IncidentRegressionTest#inc02OccupantNeedsPrerequisite|a section occupant needs the prerequisite to be a valid fixture
+TC-REG-INC-03|BR-12 (INC-03)|Regression|IncidentRegressionTest#inc03SectionFullUnreachable|with 4 students and 2 + 2 places SECTION_FULL cannot occur
+TC-REG-INC-04|test infrastructure (INC-04)|Regression|IncidentRegressionTest#inc04PropertiesIncluded|surefire includes *Properties so the jqwik property classes are executed
+TC-REG-INC-05a|DV-08 (INC-05)|Regression|IncidentRegressionTest#inc05StudentRejectsDuplicateAttempt|a student with two records of the same course and attempt is rejected
+TC-REG-INC-05b|BR-18,BR-09 (INC-05)|Regression|IncidentRegressionTest#inc05CalculatorsRejectDuplicateAttempt|GPA and prerequisite checks reject duplicate attempts instead of depending on order
+TC-REG-INC-05c|BR-18 (INC-05)|Regression|IncidentRegressionTest#inc05DistinctAttemptsOrderIndependent|distinct attempts are still accepted and the highest attempt counts in any order
+TC-STR-BR-01|FR-05|Branch coverage gap|BranchGapTest#repositoriesNullId|repositories - findById(null) branch returns empty; catalog findAll
+TC-STR-BR-02|DV-03|Branch coverage gap|BranchGapTest#courseConstructorBranches|Course constructor - null/blank code, null title and null prerequisites branches
+TC-STR-BR-03|DV-01|Branch coverage gap|BranchGapTest#studentConstructorBranches|Student constructor - null/blank id and null name/holds/transcript branches
+TC-STR-BR-04|BR-05|Branch coverage gap|BranchGapTest#studentCopyMethods|Student copy methods withHolds / withAdvisorApproval / withActive
+TC-STR-BR-05|DV-04|Branch coverage gap|BranchGapTest#sectionConstructorBranches|Section constructor - null/blank id and course, null slots, null instructor branches
+TC-STR-BR-06|BR-10|Branch coverage gap|BranchGapTest#sectionOverlapsSecondSlot|Section.overlaps - nested loop, overlap found only on the second slot
+TC-STR-BR-07|DV-07,FR-05|Branch coverage gap|BranchGapTest#smallBranches|CompletedCourse null/blank code; TimeSlot and Enrollment toString branches
+TC-STR-BR-08|BR-09|Branch coverage gap|BranchGapTest#latestAttemptPassesPrerequisite|PrerequisiteChecker.latestAttempts - retake passes a prerequisite that was failed before
+TC-STR-BR-09|BR-09|Branch coverage gap|BranchGapTest#latestAttemptFailsPrerequisite|PrerequisiteChecker.latestAttempts - a later failed attempt cancels an earlier pass
+TC-STR-BR-10|BR-07|Branch coverage gap|BranchGapTest#alreadyPassedUsesLatestAttempt|ALREADY_PASSED uses the latest attempt (CC then DC -> retake allowed; DC then CC -> passed)
+TC-STR-BR-11|FR-01,FR-02|Branch coverage gap|BranchGapTest#registrationResultValidation|RegistrationResult invariants - inconsistent outcome/reason/position combinations are rejected
+TC-STR-BR-12|FR-05|Branch coverage gap|BranchGapTest#serviceQueryBranches|RegistrationService queries - unknown ids, no history, not on the waitlist
+TC-STR-BR-13|BR-02 (data integrity)|Branch coverage gap|BranchGapTest#sectionWithUnknownCourse|RegistrationService.courseOf - a section whose course is missing is a data error
+TC-STR-BR-14|FR-03,FR-05|Branch coverage gap|BranchGapTest#enrollmentWaitlistPositionRenumbered|Enrollment.waitlistPosition - renumbered after a drop ahead; empty when ENROLLED
+TC-STR-DF-01|BR-18|Data-flow (all-uses)|GpaDataFlowTest#emptyTranscript|empty transcript - def(latest) reaches use in isEmpty() -> GPA empty
+TC-STR-DF-02|BR-18|Data-flow (all-uses)|GpaDataFlowTest#singleCourse|single course - previous == null, totals defined once and used in result
+TC-STR-DF-03|BR-18|Data-flow (all-uses)|GpaDataFlowTest#severalCourses|several courses - loop-carried defs of totalPoints/totalCredits (oracle 2.35)
+TC-STR-DF-04|BR-18|Data-flow (all-uses)|GpaDataFlowTest#retakeReplacesOlderAttempt|retake after original - previous != null and newer attempt replaces it (oracle 2.95)
+TC-STR-DF-05|BR-18|Data-flow (all-uses)|GpaDataFlowTest#retakeListedFirst|retake listed before the original - older attempt must not overwrite (oracle 2.95)
+TC-STR-DF-06|BR-18|Data-flow (all-uses)|GpaDataFlowTest#unknownCourse|course missing from the catalog - exception before totals are used
+TC-STR-DF-07|BR-18|Data-flow (all-uses)|GpaDataFlowTest#roundingHalfUp|use(result) - division is rounded HALF_UP to 2 decimals (2.025 -> 2.03)
+TC-STR-MCDC-01|BR-05|MC/DC|McdcTest#holdBaseline|hold T1 baseline F=0 R=0 A=0 P=0 -> not blocked
+TC-STR-MCDC-02|BR-05|MC/DC|McdcTest#holdFinancial|hold T2 F=1 R=0 A=0 P=0 -> blocked (F flips the outcome vs T1)
+TC-STR-MCDC-03|BR-05|MC/DC|McdcTest#holdRegistrar|hold T3 F=0 R=1 A=0 P=0 -> blocked (R flips the outcome vs T1)
+TC-STR-MCDC-04|BR-05|MC/DC|McdcTest#holdAdvisorWithoutApproval|hold T4 F=0 R=0 A=1 P=0 -> blocked (A flips the outcome vs T1)
+TC-STR-MCDC-05|BR-05|MC/DC|McdcTest#holdAdvisorWithApproval|hold T5 F=0 R=0 A=1 P=1 -> not blocked (P flips the outcome vs T4)
+TC-STR-MCDC-06|BR-10,DV-05|MC/DC|McdcTest#overlapAllTrue|overlap O1 sameDay=T s1<e2=T s2<e1=T -> overlap
+TC-STR-MCDC-07|BR-10,DV-05|MC/DC|McdcTest#overlapDifferentDay|overlap O2 sameDay=F s1<e2=T s2<e1=T -> no overlap (sameDay independent)
+TC-STR-MCDC-08|BR-10,DV-05|MC/DC|McdcTest#overlapStartsAfterOtherEnds|overlap O3 sameDay=T s1<e2=F s2<e1=T -> no overlap (s1<e2 independent)
+TC-STR-MCDC-09|BR-10,DV-05|MC/DC|McdcTest#overlapOtherStartsAfterEnd|overlap O4 sameDay=T s1<e2=T s2<e1=F -> no overlap (s2<e1 independent)
