@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.03" tests="56" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/test-classes:/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/classes:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter/5.14.5/junit-jupiter-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-api/5.14.5/junit-jupiter-api-5.14.5.jar:/Users/omeraksit/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/platform/junit-platform-commons/1.14.5/junit-platform-commons-1.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-params/5.14.5/junit-jupiter-params-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-engine/5.14.5/junit-jupiter-engine-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/platform/junit-platform-engine/1.14.5/junit-platform-engine-1.14.5.jar:/Users/omeraksit/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik/1.10.2/jqwik-1.10.2.jar:/Users/omeraksit/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-api/1.10.2/jqwik-api-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-web/1.10.2/jqwik-web-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-time/1.10.2/jqwik-time-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-engine/1.10.2/jqwik-engine-1.10.2.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="TR"/>
+    <property name="sun.boot.library.path" value="/Users/omeraksit/.local/opt/temurin-21/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/surefire/surefirebooter-20261211150202453_3.jar /Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/surefire 2026-12-11T15-02-02_137-jvmRun1 surefire-20261211150202453_1tmp surefire_0-20261211150202453_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/test-classes:/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/classes:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter/5.14.5/junit-jupiter-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-api/5.14.5/junit-jupiter-api-5.14.5.jar:/Users/omeraksit/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/platform/junit-platform-commons/1.14.5/junit-platform-commons-1.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-params/5.14.5/junit-jupiter-params-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/jupiter/junit-jupiter-engine/5.14.5/junit-jupiter-engine-5.14.5.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/org/junit/platform/junit-platform-engine/1.14.5/junit-platform-engine-1.14.5.jar:/Users/omeraksit/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik/1.10.2/jqwik-1.10.2.jar:/Users/omeraksit/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-api/1.10.2/jqwik-api-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-web/1.10.2/jqwik-web-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-time/1.10.2/jqwik-time-1.10.2.jar:/private/tmp/claude-501/s/902764405304/scratchpad/m2/net/jqwik/jqwik-engine/1.10.2/jqwik-engine-1.10.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/omeraksit"/>
+    <property name="user.language" value="tr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/Users/omeraksit/.local/opt/temurin-21/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv"/>
+    <property name="java.vm.compressedOopsMode" value="Non-zero disjoint base"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv/target/surefire/surefirebooter-20261211150202453_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.11+10-LTS"/>
+    <property name="java.net.preferIPv4Stack" value="true"/>
+    <property name="user.name" value="omeraksit"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="27.2.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-21.0.11+10"/>
+    <property name="localRepository" value="/private/tmp/claude-501/s/902764405304/scratchpad/m2"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/zm/spqdl8012c5316hrtkrnvr_m0000gn/T/"/>
+    <property name="java.version" value="21.0.11"/>
+    <property name="user.dir" value="/Users/omeraksit/Downloads/SEN4013ProjectOmerAksit/course-registration-vv"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="maven.repo.local.tail" value="/Users/omeraksit/.m2/repository"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/omeraksit/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.11+10-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="maven.repo.local" value="/private/tmp/claude-501/s/902764405304/scratchpad/m2"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="TC-FUN-EP-21: completed course with attempt &lt; 1 is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-31: an inactive hold of any type is ignored TC-FUN-EP-31: an inactive hold of any type is ignored [1] type=FINANCIAL" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-31: an inactive hold of any type is ignored TC-FUN-EP-31: an inactive hold of any type is ignored [2] type=REGISTRAR" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-31: an inactive hold of any type is ignored TC-FUN-EP-31: an inactive hold of any type is ignored [3] type=ADVISOR" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-17: time slot with start == end is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-12: section capacity 0 or negative is rejected TC-FUN-EP-12: section capacity 0 or negative is rejected [1] capacity=0" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-12: section capacity 0 or negative is rejected TC-FUN-EP-12: section capacity 0 or negative is rejected [2] capacity=-2" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED [1] grade=AA" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED [2] grade=BA" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED [3] grade=BB" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED [4] grade=CB" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED TC-FUN-EP-24: earlier grade CC or better gives ALREADY_PASSED [5] grade=CC" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-16: time slot with start &lt; end is accepted" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-01: student year in valid class 1..4 is accepted TC-FUN-EP-01: student year in valid class 1..4 is accepted [1] year=1" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-01: student year in valid class 1..4 is accepted TC-FUN-EP-01: student year in valid class 1..4 is accepted [2] year=2" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-01: student year in valid class 1..4 is accepted TC-FUN-EP-01: student year in valid class 1..4 is accepted [3] year=3" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-01: student year in valid class 1..4 is accepted TC-FUN-EP-01: student year in valid class 1..4 is accepted [4] year=4" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-20: registration period with dropDeadline &lt; closeAt is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-11: section capacity &gt;= 1 is accepted" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-14: negative waitlist capacity is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-09: course credits &gt; 8 are rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-19: registration period with openAt &gt;= closeAt is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [1] grade=AA" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [2] grade=BA" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [3] grade=BB" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [4] grade=CB" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [5] grade=CC" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [6] grade=DC" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration TC-FUN-EP-22: prerequisite grade in passing class AA..DD allows registration [7] grade=DD" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-26: register with unknown student id gives UNKNOWN_STUDENT" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-18: time slot with start &gt; end is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-23: prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET TC-FUN-EP-23: prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET [1] grade=FD" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-23: prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET TC-FUN-EP-23: prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET [2] grade=FF" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-29: drop with unknown section id gives UNKNOWN_SECTION" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-08: course credits 0 are rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-07: course credits in valid class 1..8 are accepted" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-25: earlier grade DC..FF allows a retake TC-FUN-EP-25: earlier grade DC..FF allows a retake [1] grade=DC" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-25: earlier grade DC..FF allows a retake TC-FUN-EP-25: earlier grade DC..FF allows a retake [2] grade=DD" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-25: earlier grade DC..FF allows a retake TC-FUN-EP-25: earlier grade DC..FF allows a retake [3] grade=FD" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-25: earlier grade DC..FF allows a retake TC-FUN-EP-25: earlier grade DC..FF allows a retake [4] grade=FF" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-06: scholarship in invalid class &gt; 100 is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-13: waitlist capacity 0 or &gt; 0 is accepted TC-FUN-EP-13: waitlist capacity 0 or &gt; 0 is accepted [1] wl=0" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-13: waitlist capacity 0 or &gt; 0 is accepted TC-FUN-EP-13: waitlist capacity 0 or &gt; 0 is accepted [2] wl=3" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-04: scholarship in valid class 0..100 is accepted" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-10: course minYear outside 1..4 is rejected TC-FUN-EP-10: course minYear outside 1..4 is rejected [1] minYear=0" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-10: course minYear outside 1..4 is rejected TC-FUN-EP-10: course minYear outside 1..4 is rejected [2] minYear=5" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-05: scholarship in invalid class &lt; 0 is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-30: inactive student gives STUDENT_INACTIVE" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-32: drop of a section the student never registered for gives NOT_REGISTERED" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-15: a section without time slots is rejected" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-27: register with unknown section id gives UNKNOWN_SECTION" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-03: student year in invalid class &gt;= 5 is rejected TC-FUN-EP-03: student year in invalid class &gt;= 5 is rejected [1] year=5" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.001"/>
+  <testcase name="TC-FUN-EP-03: student year in invalid class &gt;= 5 is rejected TC-FUN-EP-03: student year in invalid class &gt;= 5 is rejected [2] year=9" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-28: drop with unknown student id gives UNKNOWN_STUDENT" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-02: student year in invalid class &lt;= 0 is rejected TC-FUN-EP-02: student year in invalid class &lt;= 0 is rejected [1] year=0" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+  <testcase name="TC-FUN-EP-02: student year in invalid class &lt;= 0 is rejected TC-FUN-EP-02: student year in invalid class &lt;= 0 is rejected [2] year=-3" classname="edu.sen4013.crs.functional.EquivalencePartitioningTest" time="0.0"/>
+</testsuite>

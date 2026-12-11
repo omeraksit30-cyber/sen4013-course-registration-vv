@@ -1,0 +1,13 @@
+# PICT model of the register() input factors (spec §8.6).
+# NOTE: PICT was not installed on the build machine; register_pairwise.csv was produced by the project's own
+# deterministic generator (edu.sen4013.crs.support.PairwiseGenerator, seed 4013). This file lets anyone
+# cross-check the covering array with Microsoft PICT:  pict register.pict
+Period:       BEFORE_OPEN, OPEN, AFTER_CLOSE
+Hold:         NONE, FINANCIAL, REGISTRAR, ADVISOR_NO_APPROVAL, ADVISOR_APPROVED
+Prerequisite: NONE_REQUIRED, MET, NOT_MET
+GpaBand:      NEW, PROBATION, NORMAL, HIGH, HONOR
+Load:         LOW, NEAR_LIMIT
+TimeConflict: NO, YES
+SectionState: SEATS, FULL_WL_OPEN, FULL_WL_FULL
+
+IF [GpaBand] = "NEW" THEN [Prerequisite] <> "MET";
