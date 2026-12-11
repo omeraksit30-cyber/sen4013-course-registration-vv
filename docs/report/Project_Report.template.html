@@ -30,6 +30,10 @@ table.appx td, table.appx th { padding: 1pt 3pt; }
 table.appx th { font-size: 7.3pt; }
 table.appx td.id { white-space: nowrap; }
 table.appx code { font-size: 6.9pt; }
+td.nw { white-space: nowrap; }
+table.appx td:last-child { white-space: nowrap; }
+table.trace td:nth-child(3) { white-space: nowrap; }
+table.mut td:last-child { white-space: normal; }
 .cap { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: bold; font-size: 9.5pt; color: #12355b; margin-top: 6pt; break-after: avoid; }
 caption { caption-side: top; text-align: left; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: bold; font-size: 9.5pt; color: #12355b; padding-bottom: 3pt; }
 code, pre { font-family: Menlo, Consolas, "Liberation Mono", monospace; font-size: 8.8pt; }
@@ -163,8 +167,8 @@ run exists).</p>
 <b>Claude</b> (Anthropic, 2026a) was used for planning the system and the V&amp;V approach, for writing the project
 specification, and for the Part 1 tools review. <b>Claude Code</b> (Anthropic, 2026b), an AI coding agent, was used
 to generate the source code and the test code from that specification, to run the build, the tests and the
-analyses on my computer (JaCoCo and SpotBugs; the PIT run could not be completed in its environment, see Section 4.6),
-and to draft this report and the presentation. All results come
+analyses (JaCoCo and SpotBugs; PIT was run by me on my own computer, because Claude Code's sandbox blocks the
+local socket PIT needs, see Section 4.6), and to draft this report and the presentation. All results come
 from real executions; I reviewed the test design, the results and their analysis. The signed Student AI
 Declaration Form is in Appendix D.</p>
 
@@ -272,7 +276,8 @@ the right side that verifies it, and the tests were designed from the specificat
 <figcaption>Figure 1. V-model of the project: each specification level is checked by a matching test level.</figcaption>
 </figure>
 <p>The work was done in phases (setup → requirements and code → tests → first full run, tag <code>v1.0-initial</code> →
-defect fixing and adequacy improvement → tag <code>v1.1-after-vv</code>), with one Git commit per step, so the
+defect fixing and adequacy improvement → tag <code>v1.1-after-vv</code> → mutation analysis and the pairwise fix →
+tag <code>v1.2-after-pit</code>), with one Git commit per step, so the
 regression history in Section 4.7 can be reproduced.</p>
 
 <h2>2.4 Validation activities</h2>
@@ -354,7 +359,7 @@ techniques that measure how well those tests exercise and check the code. Table 
 <tr><td>MC/DC</td><td>The hold policy and the overlap check are compound boolean decisions. MC/DC proves that every condition matters, with n + 1 tests instead of 2ⁿ.</td></tr>
 <tr><td>Data-flow (all-uses)</td><td>The GPA computation is driven by accumulators and a "latest attempt" map whose definitions and uses are spread over two loops; all-uses targets exactly that.</td></tr>
 <tr><td>Model-based testing</td><td>Enrollment is a state machine with guarded transitions and a FIFO waitlist; all-states, all-transitions and transition-pair coverage plus random walks against a reference model test the life cycle systematically.</td></tr>
-<tr><td>Combinatorial (pairwise)</td><td>Seven input factors interact (2,700 combinations). Most failures involve one or two factors (Kuhn et al., 2004), so a pairwise covering array gives strong coverage at about 1% of the cost.</td></tr>
+<tr><td>Combinatorial (pairwise)</td><td>Seven input factors interact (2,700 combinations with the invalid levels, 240 with the valid ones). Most failures involve one or two factors (Kuhn et al., 2004), so a covering array of the valid levels plus one single-fault test per invalid level covers every pair at a small fraction of the cost without masking.</td></tr>
 <tr><td>Property-based testing</td><td>Invariants, symmetry of overlap, monotonic tuition and order-independence of the GPA must hold for <i>all</i> inputs; random generation with shrinking finds cases no one would write by hand.</td></tr>
 <tr><td>Mutation testing</td><td>Coverage only shows that code ran. Mutation score shows whether the assertions would notice a small fault, so it measures the adequacy of the test suite (Jia &amp; Harman, 2011).</td></tr>
 <tr><td>Regression testing + CI</td><td>Every fixed incident gets a permanent test; GitHub Actions runs the whole suite and the coverage gate on every push so that a fixed defect cannot come back unnoticed.</td></tr>
@@ -657,14 +662,14 @@ is covered by the precedence tables of DT-2 (all 45 pairs) and by the model-base
 <caption>Table 4.12 Properties (jqwik 1.10.2)</caption>
 <thead><tr><th>ID</th><th>Property</th><th class="n">Tries</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>PBT-01</td><td>Random register/drop sequences on generated worlds keep INV-1..INV-7 (tag slow)</td><td class="n">200</td><td>passed</td></tr>
-<tr><td>PBT-02</td><td>Register immediately followed by drop does not change any other student's state</td><td class="n">200</td><td>passed</td></tr>
-<tr><td>PBT-03</td><td>Overlap is symmetric: a.overlaps(b) = b.overlaps(a)</td><td class="n">1,000</td><td>passed</td></tr>
-<tr><td>PBT-04</td><td>Every slot overlaps itself and never overlaps a slot on another day</td><td class="n">300</td><td>passed</td></tr>
-<tr><td>PBT-05</td><td>Tuition is monotonic in credits for a fixed scholarship</td><td class="n">500</td><td>passed</td></tr>
-<tr><td>PBT-06</td><td>Tuition ≥ 500.00 when credits &gt; 0, never negative, never above 28,500.00, scale 2</td><td class="n">500</td><td>passed</td></tr>
-<tr><td>PBT-07</td><td>GPA is empty only for an empty transcript, otherwise within [0.00, 4.00]</td><td class="n">500</td><td>passed</td></tr>
-<tr><td>PBT-08</td><td>Permuting the transcript does not change the GPA</td><td class="n">500</td><td><b>failed in the first run → INC-05 (real defect)</b>; passed after the fix</td></tr>
+<tr><td class="nw">PBT-01</td><td>Random register/drop sequences on generated worlds keep INV-1..INV-7 (tag slow)</td><td class="n">200</td><td>passed</td></tr>
+<tr><td class="nw">PBT-02</td><td>Register immediately followed by drop does not change any other student's state</td><td class="n">200</td><td>passed</td></tr>
+<tr><td class="nw">PBT-03</td><td>Overlap is symmetric: a.overlaps(b) = b.overlaps(a)</td><td class="n">1,000</td><td>passed</td></tr>
+<tr><td class="nw">PBT-04</td><td>Every slot overlaps itself and never overlaps a slot on another day</td><td class="n">300</td><td>passed</td></tr>
+<tr><td class="nw">PBT-05</td><td>Tuition is monotonic in credits for a fixed scholarship</td><td class="n">500</td><td>passed</td></tr>
+<tr><td class="nw">PBT-06</td><td>Tuition ≥ 500.00 when credits &gt; 0, never negative, never above 28,500.00, scale 2</td><td class="n">500</td><td>passed</td></tr>
+<tr><td class="nw">PBT-07</td><td>GPA is empty only for an empty transcript, otherwise within [0.00, 4.00]</td><td class="n">500</td><td>passed</td></tr>
+<tr><td class="nw">PBT-08</td><td>Permuting the transcript does not change the GPA</td><td class="n">500</td><td><b>failed in the first run → INC-05 (real defect)</b>; passed after the fix</td></tr>
 </tbody></table>
 
 <h2>4.6 Mutation testing</h2>
@@ -704,28 +709,40 @@ never that a given value is kept, and no test read the drop message that names t
 <code>SectionRoster</code> survivors are equivalent because no caller uses the returned boolean (it could be made
 <code>void</code>). This is the main lesson of the mutation analysis: coverage showed that every line ran, but only the
 mutants showed which results the tests actually checked.</p>
-<p>Surviving mutants of the second run:</p>
+<p><b>Second run.</b> After TC-STR-BR-15..18 (and the INC-12 changes) PIT was run again with the same configuration.
+It generated the same {{MUT_GENERATED}} mutants; {{MUT_KILLED}} were detected and {{MUT_SURVIVED}} survived
+(mutation score {{MUT_SCORE_BEFORE}} % &rarr; {{MUT_SCORE}} %, test strength {{MUT_STRENGTH_BEFORE}} % &rarr;
+{{MUT_STRENGTH}} %). Each of the 6 former test-gap mutants was killed by the test written for it (the
+<code>killingTest</code> field of <code>mutations.xml</code>), and the {{MUT_SURVIVED}} survivors are exactly the
+{{MUT_FIRST_EQUIVALENT}} mutants judged equivalent after the first run, so the score without equivalent mutants is 100 %.
+This does not prove that the suite finds every fault: the result depends on the mutation operators, and the equivalence
+verdicts are manual judgements (they are argued in Table 4.14 and can be checked). PIT's own line coverage of the
+mutated classes is 407/408 because it runs the suite without the <code>slow</code>-tagged tests; JaCoCo, with all
+tests, reports {{LINE_PCT}} %. Both PIT reports are kept in <code>docs/results/runs/</code>
+(<code>pit-before-*</code>, <code>pit-after-*</code>).</p>
+<div class="cap">Table 4.15 Surviving mutants of the second run</div>
 {{MUTATION_SECOND_RUN}}
 
 <h2>4.7 Regression testing and CI</h2>
-<p>The Git history has the tags <code>v1.0-initial</code> (first full run) and <code>v1.1-after-vv</code> (after all
-fixes). Table 4.15 compares the two runs; the failing test cases of the first run are listed below the table.</p>
-<div class="cap">Table 4.15 First full run compared with the final run (surefire XML of both runs)</div>
+<p>The Git history has the tags <code>v1.0-initial</code> (first full run), <code>v1.1-after-vv</code> (after the
+incident fixes) and <code>v1.2-after-pit</code> (after the mutation analysis and the INC-12 fix). Table 4.16 compares
+the first and the final run; the failing test cases of the first run are listed below the table.</p>
+<div class="cap">Table 4.16 First full run compared with the final run (surefire XML of both runs)</div>
 {{REGRESSION_TABLE}}
 <p>Failures and errors of the first full run (v1.0-initial):</p>
 {{V10_FAILURES}}
 <p>Note that the v1.0 run had fewer executions because the jqwik property classes were silently not executed (INC-04);
-the final run includes them, the {{IDS_REG}} regression tests and the {{IDS_STR_BR}} branch-gap tests. Every resolved
-incident has a permanent test tagged <code>regression</code> (TC-REG-INC-01..05). The GitHub Actions workflow
+the final run includes them, the {{IDS_REG}} regression tests and the {{IDS_STR_BR}} branch-gap and mutation-gap tests. Every resolved
+defect in the tests or the code has a permanent regression test (TC-REG-INC-01..05 and TC-REG-INC-12, tagged <code>regression</code>; INC-14 is guarded by TC-STR-BR-15..18); INC-13 was an environment problem. The GitHub Actions workflow
 <code>.github/workflows/ci.yml</code> runs <code>mvn -B clean verify</code> (all tests plus the JaCoCo gate) and the CLI
 demo on every push and pull request with Temurin 17, uploads the JaCoCo and surefire reports, and has a second job
 that runs PIT on pushes to <code>main</code> or on demand.</p>
 
 <h2>4.8 Summary</h2>
-<div class="cap">Table 4.16 Test-case IDs and executions per technique (final run)</div>
+<div class="cap">Table 4.17 Test-case IDs and executions per technique (final run)</div>
 {{TECHNIQUE_TABLE}}
 <table>
-<caption>Table 4.17 Defects found per technique</caption>
+<caption>Table 4.18 Defects found per technique</caption>
 <thead><tr><th>Technique</th><th>Incidents found</th></tr></thead>
 <tbody>
 <tr><td>Property-based testing</td><td>INC-05 (SUT defect: GPA depended on input order)</td></tr>
@@ -734,7 +751,8 @@ that runs PIT on pushes to <code>main</code> or on demand.</p>
 <tr><td>Test-count review of the first run</td><td>INC-04 (property tests not executed)</td></tr>
 <tr><td>Structural analysis / validation review</td><td>INC-09, INC-10 (open question, infeasible branch)</td></tr>
 <tr><td>Static analysis</td><td>INC-11 (accepted finding)</td></tr>
-<tr><td>Mutation testing</td><td>INC-14 (6 test gaps, including a missing BVA on-point in the BR-17 credit re-check); INC-13 (environment)</td></tr>
+<tr><td>Mutation testing</td><td>INC-14 (6 test gaps, including a missing BVA on-point in the BR-17 credit re-check)</td></tr>
+<tr><td>Tool environment</td><td>INC-13 (PIT blocked in the AI agent's sandbox; run on the student's computer)</td></tr>
 <tr><td>Functional (EP, BVA, DT) and acceptance tests</td><td>no failure – all passed in the first run</td></tr>
 </tbody></table>
 
@@ -753,6 +771,7 @@ that runs PIT on pushes to <code>main</code> or on demand.</p>
 <tr><td>INC-05</td><td>TC-PBT-08 / BR-18, BR-07, BR-09</td><td>GPA independent of transcript order</td><td>Same course and attempt twice (AA, BA): GPA 4.00 or 3.50 depending on order</td><td>Major (SUT / spec gap)</td><td>Ties of the attempt number were undefined; the first record silently won</td><td>f1ee1f0 – DV-08 rejects duplicate (course, attempt); TC-REG-INC-05a..c</td></tr>
 <tr><td>INC-12</td><td>TC-CMB-04 (26 rows) / BR-03..BR-12</td><td>Rows test the interactions of all factors</td><td>All passed, but every row was decided by BR-03, BR-05 or BR-09 (19 / 5 / 2)</td><td>Major (test design)</td><td>Input masking: invalid levels mixed into the covering array</td><td>c034bd2 – valid-levels array + 6 single-fault tests (§4.4); TC-REG-INC-12</td></tr>
 <tr><td>INC-14</td><td>First PIT run / BR-11, BR-17, §3.2–3.5</td><td>Non-equivalent mutants killed</td><td>6 non-equivalent survivors, incl. <code>&gt;</code> → <code>&gt;=</code> in the BR-17 credit re-check</td><td>Major (missing BVA on-point)</td><td>BVA designed per requirement, not per enforcement point; unchecked results of executed lines</td><td>c034bd2 – TC-STR-BR-15..18 (§4.6)</td></tr>
+<tr><td>INC-13</td><td>PIT goal <code>mutationCoverage</code></td><td>Mutation analysis runs</td><td>"Operation not permitted" in PIT's coverage stage</td><td>Major (V&amp;V gap, environment)</td><td>The AI agent's sandbox blocks the local socket PIT uses to talk to its minion JVMs</td><td>Both PIT runs done on the student's computer (§4.6); reports archived in <code>docs/results/runs/</code></td></tr>
 </tbody></table>
 <h2>5.2 Unresolved incidents and known limitations</h2>
 <table class="small">
@@ -775,17 +794,17 @@ that runs PIT on pushes to <code>main</code> or on demand.</p>
 <li><b>Persistence with transactional seat locking</b> (INC-06). Registration day is a burst of concurrent requests for
 the last seats; add a database with optimistic locking and a concurrency stress test, and specify the
 seat/waitlist protocol in TLA+ and check it with TLC before implementing it.</li>
-<li><b>Complete mutation testing</b> (INC-13): run PIT outside the sandbox, analyse the surviving mutants, add tests and
-report the before/after score; then keep it in CI with a threshold (<code>mutationThreshold</code>) so the adequacy of
-the suite cannot silently decay.</li>
+<li><b>Keep mutation testing as a gate.</b> Run PIT in CI with a threshold (<code>mutationThreshold</code>, e.g. 95 %, just
+below the current {{MUT_SCORE}} %) and keep the equivalent-mutant verdicts under review, so the adequacy of the suite cannot
+silently decay; and apply BVA at every place where a rule is enforced, not only per requirement (INC-14).</li>
 <li><b>Clarify the open validation questions</b> (INC-07, INC-09) with the registrar and the finance office and turn
 the answers into new business rules and tests.</li>
 <li><b>REST API with contract tests</b> (e.g. REST Assured for the provider, consumer-driven contracts for a front end), so
 the rule precedence and the rejection reasons become a stable, tested interface.</li>
 <li><b>Richer prerequisite logic</b> (OR-prerequisites, corequisites) with new decision tables and MC/DC on the new
 compound conditions (INC-08).</li>
-<li><b>Better combinatorial design:</b> a second covering array with the period fixed to OPEN (and holds mostly NONE) so that
-the later rules are not masked, and three-way arrays for the highest-risk factors with PICT or NIST ACTS (INC-12).</li>
+<li><b>Stronger combinatorial design:</b> a further array with time conflict = NO and load = LOW so that the section state is
+not masked by BR-10/BR-11 (INC-15), and three-way arrays for the highest-risk factors with PICT or NIST ACTS.</li>
 <li><b>Performance and load testing</b> (JMeter, Gatling or k6) for registration-day load, with response-time
 requirements agreed with stakeholders.</li>
 <li><b>Accessibility and UI testing</b> (e.g. Playwright, automated accessibility checks) if a web interface is added.</li>
@@ -799,22 +818,23 @@ accepted only after they passed in a real run and their failures were analysed (
 <p>CRS was verified with a combination of black-box techniques (equivalence partitioning, boundary value analysis,
 decision tables), white-box techniques (statement/branch coverage, MC/DC, data-flow), model-based testing (state
 machine, random walks against a reference model, bounded exhaustive exploration), pairwise combinatorial testing,
-property-based testing, static analysis, and regression testing in CI; mutation testing was configured but could not be
-executed in the environment used (INC-13). It was validated with stakeholder scenarios and a scripted demo on realistic
+property-based testing, mutation testing, static analysis, and regression testing in CI. It was validated with stakeholder scenarios and a scripted demo on realistic
 data.</p>
 <div class="box">
 <b>Key numbers of the final run:</b> {{TESTS_TOTAL}} test executions from {{TC_IDS}} test-case IDs, {{TESTS_PASSED}} passed and
 {{TESTS_FAILED}} failed · line coverage {{LINE_PCT}} %, branch coverage {{BRANCH_PCT}} % (one infeasible branch) ·
 {{MUTATION_KEY_NUMBERS}} · {{MBT_BOUNDED_SEQUENCESEXPLORED}} action sequences explored exhaustively without an
-invariant violation · {{MBT_RANDOM_TOTALSTEPS}} random-walk steps equal to the reference model · {{PAIRWISE_ROWS}} pairwise rows instead of 2,700 combinations · 5 resolved incidents (1 real SUT defect, 4 test/build
-defects) and 8 documented open issues (INC-06..13).
+invariant violation · {{MBT_RANDOM_TOTALSTEPS}} random-walk steps equal to the reference model · {{PAIRWISE_ROWS}} pairwise rows + 6 single-fault tests without input masking · 8 resolved incidents (1 real SUT
+defect, 7 test-design, test-code, build or environment problems) and 7 documented open issues (INC-06..11, INC-15).
 </div>
 <p><b>Lessons learned.</b> (1) The most valuable defect was found by a <i>property</i>, not by an example: nobody wrote
 a test with two identical attempt numbers, but "the order of the transcript must not matter" exposed it at once.
-(2) Test code needs verification too – four of the five incidents were in fixtures, harness, oracle or build
+(2) Test code needs verification too – four of the first five incidents were in fixtures, harness, oracle or build
 configuration; a quiet one (INC-04) silently removed eight test cases, and only checking the test count revealed it.
-(3) High coverage was reached easily, but it does not show that the assertions are strong; that is why the
-missing mutation run (INC-13) is the most important gap to close. (4) Validation raised questions (holds during promotion, grade replacement) that no amount of verification
+(3) High coverage was reached easily, but it does not show that the assertions are strong: with 100 % line
+coverage, PIT still found 6 behaviour changes that no test noticed, one of them a missing boundary value (INC-14).
+(4) A test set can look complete and still test little: the first pairwise array covered every pair on paper, but
+input masking meant no row got past the first three rules (INC-12). (5) Validation raised questions (holds during promotion, grade replacement) that no amount of verification
 can answer – they need the stakeholders.</p>
 
 <!-- ============================================================ REFERENCES -->

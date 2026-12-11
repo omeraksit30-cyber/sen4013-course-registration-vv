@@ -216,7 +216,7 @@ public class Summarize {
                 + "Requirement mapping: `docs/traceability-source.txt`. Result column: executions of that test case in the "
                 + "last `mvn verify` run (surefire XML).\n\n"
                 + "| TC ID | Requirement / rule | Technique | Test class#method | Last result |\n|---|---|---|---|---|\n");
-        StringBuilder html = new StringBuilder("<table class=\"appx\"><thead><tr><th>TC ID</th><th>Requirement / rule</th>"
+        StringBuilder html = new StringBuilder("<table class=\"appx trace\"><thead><tr><th>TC ID</th><th>Requirement / rule</th>"
                 + "<th>Technique</th><th>Test class#method</th><th>Last result</th></tr></thead><tbody>\n");
         Map<String, java.util.Set<String>> covered = new TreeMap<>();
         int rows = 0;
@@ -238,6 +238,17 @@ public class Summarize {
             rows++;
         }
         html.append("</tbody></table>\n");
+        java.util.Set<String> traced = new java.util.HashSet<>();
+        for (String line : Files.readAllLines(source)) {
+            if (!line.startsWith("#") && !line.isBlank()) {
+                traced.add(line.split("\\|", 2)[0]);
+            }
+        }
+        java.util.Set<String> untraced = new java.util.TreeSet<>();
+        cases.stream().map(Case::id).filter(id -> id.startsWith("TC-") && !traced.contains(id)).forEach(untraced::add);
+        if (!untraced.isEmpty()) {
+            throw new IllegalStateException("test-case IDs missing from docs/traceability-source.txt: " + untraced);
+        }
         FRAGMENTS.put("TRACEABILITY_TABLE", html.toString());
         VALUES.put("TRACE_ROWS", String.valueOf(rows));
         md.append("\n## Requirement -> test cases\n\n| Requirement | # test cases |\n|---|---|\n");
@@ -261,19 +272,20 @@ public class Summarize {
                 + "<th>Failed / error</th></tr></thead><tbody>\n");
         html.append("<tr><td>v1.0-initial (first full run)</td><td class=\"n\">").append(v10.size()).append("</td><td class=\"n\">")
                 .append(v10.size() - v10Fail).append("</td><td class=\"n\">").append(v10Fail).append("</td></tr>\n");
-        html.append("<tr><td>v1.1-after-vv (final run)</td><td class=\"n\">").append(current.size()).append("</td><td class=\"n\">")
+        html.append("<tr><td>final run (v1.2-after-pit)</td><td class=\"n\">").append(current.size()).append("</td><td class=\"n\">")
                 .append(current.size() - curFail).append("</td><td class=\"n\">").append(curFail).append("</td></tr>\n");
         html.append("</tbody></table>\n");
         FRAGMENTS.put("REGRESSION_TABLE", html.toString());
-        StringBuilder failures = new StringBuilder("<ul>\n");
+        StringBuilder failures = new StringBuilder("<table class=\"appx\"><thead><tr><th>Status</th><th>Class</th>"
+                + "<th>Test case (display name and parameters)</th></tr></thead><tbody>\n");
         for (Case c : v10) {
             if (!"PASSED".equals(c.status())) {
-                failures.append("<li>").append(c.status()).append(" - <code>")
-                        .append(c.clazz().substring(c.clazz().lastIndexOf('.') + 1)).append("</code> ")
-                        .append(esc(undouble(c.name(), c.id()))).append("</li>\n");
+                failures.append("<tr><td>").append(c.status()).append("</td><td><code>")
+                        .append(c.clazz().substring(c.clazz().lastIndexOf('.') + 1)).append("</code></td><td>")
+                        .append(esc(undouble(c.name(), c.id()))).append("</td></tr>\n");
             }
         }
-        FRAGMENTS.put("V10_FAILURES", failures.append("</ul>\n").toString());
+        FRAGMENTS.put("V10_FAILURES", failures.append("</tbody></table>\n").toString());
     }
 
     // ---------------------------------------------------------------- JaCoCo
@@ -397,6 +409,10 @@ public class Summarize {
     static void mutation() throws Exception {
         Path after = Path.of("target", "pit-reports", "mutations.xml");
         Path before = Path.of("docs", "results", "runs", "pit-before-mutations.xml");
+        Path archivedAfter = Path.of("docs", "results", "runs", "pit-after-mutations.xml");
+        if (!Files.exists(after) && Files.exists(archivedAfter)) {
+            after = archivedAfter;
+        }
         if (!Files.exists(after) && Files.exists(before)) {
             System.out.println("target/pit-reports/mutations.xml missing - using the archived first run only");
             after = before;
@@ -437,7 +453,7 @@ public class Summarize {
                 + "|---|---|---|---|---|---|---|---|\n");
         StringBuilder html = new StringBuilder("<table><thead><tr><th>Run</th><th class=\"n\">Generated</th><th class=\"n\">Detected</th>"
                 + "<th class=\"n\">Survived</th><th class=\"n\">No coverage</th><th class=\"n\">Mutation score</th>"
-                + "<th class=\"n\">Test strength</th><th class=\"n\">Score without equivalent mutants</th></tr></thead><tbody>\n");
+                + "<th class=\"n\">Test strength</th><th class=\"n\">Score without equivalent</th></tr></thead><tbody>\n");
         if (b != null) {
             VALUES.put("MUT_SCORE_BEFORE", b.score());
             VALUES.put("MUT_STRENGTH_BEFORE", b.strength());
@@ -468,7 +484,7 @@ public class Summarize {
         FRAGMENTS.put("MUTATION_CLASS_TABLE", perClass.toString());
         FRAGMENTS.put("SURVIVORS_FIRST", analysedSurvivorTable(md, "Surviving mutants of the first run", first.survivors(), analysis));
         FRAGMENTS.put("MUTATION_SECOND_RUN", b != null
-                ? analysedSurvivorTable(md, "Surviving mutants of the second run", a.survivors(), analysis)
+                ? compactSurvivorTable(md, a.survivors(), b.survivors(), analysis)
                 : "<div class=\"box\"><b>Second run pending.</b> The tests added for the test gaps (TC-STR-BR-15..18) "
                         + "have not been measured by PIT yet.</div>\n");
         Files.writeString(RESULTS.resolve("mutation-summary.md"), md.toString(), StandardCharsets.UTF_8);
@@ -511,6 +527,39 @@ public class Summarize {
             }
         }
         return n;
+    }
+
+    /** Second-run survivors: one line each, pointing to the row of the first-run table that holds the reasoning. */
+    static String compactSurvivorTable(StringBuilder md, List<String[]> survivors, List<String[]> firstRun,
+                                       Map<String, String[]> analysis) {
+        md.append("\n## Surviving mutants of the second run\n\n| # | Class | Method | Line | Mutator | Verdict | First-run row |\n"
+                + "|---|---|---|---|---|---|---|\n");
+        StringBuilder html = new StringBuilder("<table class=\"appx mut\"><thead><tr><th>#</th><th>Class</th><th>Method</th>"
+                + "<th class=\"n\">Line</th><th>Mutator</th><th>Verdict</th><th>Reason: Table 4.14 row</th></tr></thead><tbody>\n");
+        int i = 0;
+        for (String[] s : survivors) {
+            String[] v = verdictOf(s, analysis);
+            String verdict = v == null ? "not analysed yet" : v[0];
+            int firstRow = 0;
+            for (int k = 0; k < firstRun.size(); k++) {
+                if (java.util.Arrays.equals(java.util.Arrays.copyOf(firstRun.get(k), 4), java.util.Arrays.copyOf(s, 4))) {
+                    firstRow = k + 1;
+                }
+            }
+            i++;
+            String ref = firstRow > 0 ? "#" + firstRow : "new survivor";
+            String clazz = s[0].substring(s[0].lastIndexOf('.') + 1);
+            String mutator = s[3].replace("Mutator", "").replace("RemoveConditional_", "RemoveConditional ");
+            md.append("| ").append(i).append(" | ").append(s[0]).append(" | ").append(s[1]).append(" | ").append(s[2])
+                    .append(" | ").append(s[3]).append(" | ").append(verdict).append(" | ").append(ref).append(" |\n");
+            html.append("<tr><td class=\"n\">").append(i).append("</td><td><code>").append(clazz).append("</code></td><td><code>")
+                    .append(esc(s[1])).append("</code></td><td class=\"n\">").append(s[2]).append("</td><td>").append(mutator)
+                    .append("</td><td><b>").append(verdict).append("</b></td><td>").append(ref).append("</td></tr>\n");
+        }
+        if (survivors.isEmpty()) {
+            html.append("<tr><td colspan=\"7\">none</td></tr>\n");
+        }
+        return html.append("</tbody></table>\n").toString();
     }
 
     static String analysedSurvivorTable(StringBuilder md, String title, List<String[]> survivors, Map<String, String[]> analysis) {
@@ -584,7 +633,7 @@ public class Summarize {
                 .append(s.detected()).append("</td><td class=\"n\">").append(s.survived()).append("</td><td class=\"n\">")
                 .append(s.noCoverage()).append("</td><td class=\"n\">").append(s.score()).append("%</td><td class=\"n\">")
                 .append(s.strength()).append("%</td><td class=\"n\">").append(adjusted).append("% (").append(equivalent)
-                .append(" equivalent excluded)</td></tr>\n");
+                .append(" eq.)</td></tr>\n");
     }
 
     // ---------------------------------------------------------------- MBT + pairwise

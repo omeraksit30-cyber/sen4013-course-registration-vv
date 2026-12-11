@@ -3,6 +3,7 @@ TC-CMB-01|BR-03,BR-05,BR-09,BR-10,BR-11,BR-12|Combinatorial (pairwise)|PairwiseC
 TC-CMB-02|BR-09,BR-18|Combinatorial (pairwise)|PairwiseCoverageTest#constraintRespected|no row contains the infeasible pair (prerequisite MET with a NEW student)
 TC-CMB-03|BR-01..BR-12|Combinatorial (pairwise)|PairwiseCoverageTest#sizeAndReproducibility|covering array is much smaller than the 2,700 exhaustive combinations and is reproducible
 TC-CMB-04|FR-01,FR-03,BR-03,BR-05,BR-09,BR-10,BR-11,BR-12,BR-19|Combinatorial (pairwise)|RegisterPairwiseTest#pairwiseRow|pairwise row gives the oracle outcome
+TC-CMB-05|BR-03,BR-05,BR-09 (INC-12)|Combinatorial (single-fault)|RegisterPairwiseTest#singleInvalidValue|single-fault test - one invalid value, all other factors valid
 TC-FUN-UC-01|FR-01,FR-05,FR-06,BR-19,BR-20|Acceptance scenario|AcceptanceScenarioTest#honorStudentWithFullScholarship|honor student registers SEN4013 + SEN4999 without conflict and pays only the 500.00 fee
 TC-FUN-UC-02|FR-01,BR-11,BR-19,BR-20|Acceptance scenario|AcceptanceScenarioTest#probationStudentLimit|a probation student cannot exceed 15 credits
 TC-FUN-UC-03|FR-02,FR-03,FR-04,BR-12,BR-17,BR-20|Acceptance scenario|AcceptanceScenarioTest#dropPromotesWaitlistedStudent|when the enrolled student drops SEN4013-01, the first waitlisted student is enrolled automatically
@@ -116,6 +117,7 @@ TC-REG-INC-04|test infrastructure (INC-04)|Regression|IncidentRegressionTest#inc
 TC-REG-INC-05a|DV-08 (INC-05)|Regression|IncidentRegressionTest#inc05StudentRejectsDuplicateAttempt|a student with two records of the same course and attempt is rejected
 TC-REG-INC-05b|BR-18,BR-09 (INC-05)|Regression|IncidentRegressionTest#inc05CalculatorsRejectDuplicateAttempt|GPA and prerequisite checks reject duplicate attempts instead of depending on order
 TC-REG-INC-05c|BR-18 (INC-05)|Regression|IncidentRegressionTest#inc05DistinctAttemptsOrderIndependent|distinct attempts are still accepted and the highest attempt counts in any order
+TC-REG-INC-12|BR-03,BR-05,BR-09 (INC-12)|Regression|IncidentRegressionTest#inc12NoInputMasking|no input masking - valid levels only in the covering array, every invalid level has a single-fault test
 TC-STR-BR-01|FR-05|Branch coverage gap|BranchGapTest#repositoriesNullId|repositories - findById(null) branch returns empty; catalog findAll
 TC-STR-BR-02|DV-03|Branch coverage gap|BranchGapTest#courseConstructorBranches|Course constructor - null/blank code, null title and null prerequisites branches
 TC-STR-BR-03|DV-01|Branch coverage gap|BranchGapTest#studentConstructorBranches|Student constructor - null/blank id and null name/holds/transcript branches
@@ -130,6 +132,10 @@ TC-STR-BR-11|FR-01,FR-02|Branch coverage gap|BranchGapTest#registrationResultVal
 TC-STR-BR-12|FR-05|Branch coverage gap|BranchGapTest#serviceQueryBranches|RegistrationService queries - unknown ids, no history, not on the waitlist
 TC-STR-BR-13|BR-02 (data integrity)|Branch coverage gap|BranchGapTest#sectionWithUnknownCourse|RegistrationService.courseOf - a section whose course is missing is a data error
 TC-STR-BR-14|FR-03,FR-05|Branch coverage gap|BranchGapTest#enrollmentWaitlistPositionRenumbered|Enrollment.waitlistPosition - renumbered after a drop ahead; empty when ENROLLED
+TC-STR-BR-15|BR-11,BR-17 (INC-14)|Mutation gap (BVA)|MutationGapTest#promotionOnPointOfCreditLimit|BR-17 promotion at exactly the credit limit is allowed
+TC-STR-BR-16|FR-04,BR-17 (INC-14)|Mutation gap|MutationGapTest#dropMessageNamesPromotedStudent|drop message names the promoted student
+TC-STR-BR-17|FR-01,FR-02 (INC-14)|Mutation gap|MutationGapTest#resultKeepsMessage|RegistrationResult keeps a non-null message
+TC-STR-BR-18|domain model spec §3.2,§3.4,§3.5 (INC-14)|Mutation gap|MutationGapTest#constructorsKeepGivenNames|constructors keep a given fullName / title / instructor
 TC-STR-DF-01|BR-18|Data-flow (all-uses)|GpaDataFlowTest#emptyTranscript|empty transcript - def(latest) reaches use in isEmpty() -> GPA empty
 TC-STR-DF-02|BR-18|Data-flow (all-uses)|GpaDataFlowTest#singleCourse|single course - previous == null, totals defined once and used in result
 TC-STR-DF-03|BR-18|Data-flow (all-uses)|GpaDataFlowTest#severalCourses|several courses - loop-carried defs of totalPoints/totalCredits (oracle 2.35)

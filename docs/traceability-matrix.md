@@ -8,6 +8,7 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | TC-CMB-02 | BR-09,BR-18 | Combinatorial (pairwise) | `PairwiseCoverageTest#constraintRespected` | PASSED (1/1) |
 | TC-CMB-03 | BR-01..BR-12 | Combinatorial (pairwise) | `PairwiseCoverageTest#sizeAndReproducibility` | PASSED (1/1) |
 | TC-CMB-04 | FR-01,FR-03,BR-03,BR-05,BR-09,BR-10,BR-11,BR-12,BR-19 | Combinatorial (pairwise) | `RegisterPairwiseTest#pairwiseRow` | PASSED (16/16) |
+| TC-CMB-05 | BR-03,BR-05,BR-09 (INC-12) | Combinatorial (single-fault) | `RegisterPairwiseTest#singleInvalidValue` | PASSED (6/6) |
 | TC-FUN-UC-01 | FR-01,FR-05,FR-06,BR-19,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#honorStudentWithFullScholarship` | PASSED (1/1) |
 | TC-FUN-UC-02 | FR-01,BR-11,BR-19,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#probationStudentLimit` | PASSED (1/1) |
 | TC-FUN-UC-03 | FR-02,FR-03,FR-04,BR-12,BR-17,BR-20 | Acceptance scenario | `AcceptanceScenarioTest#dropPromotesWaitlistedStudent` | PASSED (1/1) |
@@ -121,6 +122,7 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | TC-REG-INC-05a | DV-08 (INC-05) | Regression | `IncidentRegressionTest#inc05StudentRejectsDuplicateAttempt` | PASSED (1/1) |
 | TC-REG-INC-05b | BR-18,BR-09 (INC-05) | Regression | `IncidentRegressionTest#inc05CalculatorsRejectDuplicateAttempt` | PASSED (1/1) |
 | TC-REG-INC-05c | BR-18 (INC-05) | Regression | `IncidentRegressionTest#inc05DistinctAttemptsOrderIndependent` | PASSED (1/1) |
+| TC-REG-INC-12 | BR-03,BR-05,BR-09 (INC-12) | Regression | `IncidentRegressionTest#inc12NoInputMasking` | PASSED (1/1) |
 | TC-STR-BR-01 | FR-05 | Branch coverage gap | `BranchGapTest#repositoriesNullId` | PASSED (1/1) |
 | TC-STR-BR-02 | DV-03 | Branch coverage gap | `BranchGapTest#courseConstructorBranches` | PASSED (1/1) |
 | TC-STR-BR-03 | DV-01 | Branch coverage gap | `BranchGapTest#studentConstructorBranches` | PASSED (1/1) |
@@ -135,6 +137,10 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | TC-STR-BR-12 | FR-05 | Branch coverage gap | `BranchGapTest#serviceQueryBranches` | PASSED (1/1) |
 | TC-STR-BR-13 | BR-02 (data integrity) | Branch coverage gap | `BranchGapTest#sectionWithUnknownCourse` | PASSED (1/1) |
 | TC-STR-BR-14 | FR-03,FR-05 | Branch coverage gap | `BranchGapTest#enrollmentWaitlistPositionRenumbered` | PASSED (1/1) |
+| TC-STR-BR-15 | BR-11,BR-17 (INC-14) | Mutation gap (BVA) | `MutationGapTest#promotionOnPointOfCreditLimit` | PASSED (1/1) |
+| TC-STR-BR-16 | FR-04,BR-17 (INC-14) | Mutation gap | `MutationGapTest#dropMessageNamesPromotedStudent` | PASSED (1/1) |
+| TC-STR-BR-17 | FR-01,FR-02 (INC-14) | Mutation gap | `MutationGapTest#resultKeepsMessage` | PASSED (1/1) |
+| TC-STR-BR-18 | domain model spec §3.2,§3.4,§3.5 (INC-14) | Mutation gap | `MutationGapTest#constructorsKeepGivenNames` | PASSED (1/1) |
 | TC-STR-DF-01 | BR-18 | Data-flow (all-uses) | `GpaDataFlowTest#emptyTranscript` | PASSED (1/1) |
 | TC-STR-DF-02 | BR-18 | Data-flow (all-uses) | `GpaDataFlowTest#singleCourse` | PASSED (1/1) |
 | TC-STR-DF-03 | BR-18 | Data-flow (all-uses) | `GpaDataFlowTest#severalCourses` | PASSED (1/1) |
@@ -160,22 +166,22 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | BR-01..BR-12 | 1 |
 | BR-01..BR-17 | 1 |
 | BR-02 | 3 |
-| BR-03 | 4 |
+| BR-03 | 6 |
 | BR-03..BR-12 | 3 |
 | BR-04 | 1 |
-| BR-05 | 13 |
+| BR-05 | 15 |
 | BR-06 | 2 |
 | BR-07 | 4 |
 | BR-08 | 2 |
-| BR-09 | 10 |
+| BR-09 | 12 |
 | BR-10 | 13 |
-| BR-11 | 6 |
+| BR-11 | 7 |
 | BR-12 | 15 |
 | BR-13 | 1 |
 | BR-14 | 1 |
 | BR-15 | 3 |
 | BR-16 | 6 |
-| BR-17 | 10 |
+| BR-17 | 12 |
 | BR-18 | 16 |
 | BR-19 | 10 |
 | BR-20 | 13 |
@@ -187,11 +193,11 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | DV-06 | 4 |
 | DV-07 | 2 |
 | DV-08 | 1 |
-| FR-01 | 14 |
+| FR-01 | 15 |
 | FR-01..FR-04 | 2 |
-| FR-02 | 7 |
+| FR-02 | 8 |
 | FR-03 | 8 |
-| FR-04 | 6 |
+| FR-04 | 7 |
 | FR-05 | 7 |
 | FR-06 | 3 |
 | FR-07 | 2 |
@@ -200,4 +206,7 @@ Requirement mapping: `docs/traceability-source.txt`. Result column: executions o
 | INV-2 | 1 |
 | INV-5 | 1 |
 | INV-7 | 1 |
+| domain model spec §3.2 | 1 |
 | test infrastructure | 1 |
+| §3.4 | 1 |
+| §3.5 | 1 |

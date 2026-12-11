@@ -182,17 +182,16 @@ code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
 <section class="slide">
   <h2>Combinatorial (pairwise) testing</h2>
   <div class="flow">
-    <div class="card"><div class="big">2,700</div><div class="lbl">all combinations of 7 factors</div></div>
+    <div class="card"><div class="big">26 rows</div><div class="lbl">first array: all levels mixed<br><span class="warn">26 / 26 stopped by the first 3 rules</span></div></div>
     <div class="arrow">→</div>
-    <div class="card"><div class="big">26</div><div class="lbl">pairwise test rows (seed 4013)</div></div>
+    <div class="card"><div class="big">16 + 6</div><div class="lbl">valid-level rows + single-fault tests<br><span class="ok">0 rows masked</span></div></div>
     <div class="arrow">=</div>
-    <div class="card"><div class="big">221 / 221</div><div class="lbl">value pairs covered</div></div>
+    <div class="card"><div class="big">118 / 118</div><div class="lbl">valid value pairs covered</div></div>
   </div>
   <ul style="font-size:.85em">
     <li>Factors: period, hold, prerequisite, GPA band, credit load, time conflict, section state</li>
-    <li>1 constraint: a new student cannot have a met prerequisite</li>
-    <li>Each row is checked against an independent oracle → <span class="ok">26 / 26 pass</span></li>
-    <li><span class="warn">Lesson:</span> 19 rows stop at "registration closed", so later rules are hidden (INC-12)</li>
+    <li><span class="warn">Input masking (INC-12):</span> an invalid value (closed period, hold, missing prerequisite) is rejected first and hides the rest of the row</li>
+    <li>Fix: invalid values only in single-fault tests, one at a time → <span class="ok">22 / 22 pass</span></li>
   </ul>
   <div class="footer"><span>Ömer Akşit · 2104201</span><span>7 / 10</span></div>
 </section>
@@ -203,16 +202,20 @@ code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
   <div class="cols">
     <div>
       <p><b>Mutation testing (PIT)</b></p>
-      <p>Configured in <code>pom.xml</code> and in the CI job.</p>
-      <p class="warn">Not executed: the sandbox blocked the local socket that PIT needs (INC-13).</p>
-      <p style="font-size:.85em">So I report <b>no mutation score</b>. Next step: run it on a normal machine or in CI.</p>
+      <table>
+        <tr><th>Run</th><th>Killed</th><th>Score</th></tr>
+        <tr><td>1st</td><td>378 / 392</td><td>96%</td></tr>
+        <tr><td>2nd</td><td>384 / 392</td><td class="ok">98%</td></tr>
+      </table>
+      <p style="font-size:.8em;margin-top:.5em">14 survivors: 8 equivalent, 6 test gaps → 4 new tests.
+      Gap: no test at <b>exactly</b> the credit limit during waitlist promotion (INC-14).</p>
     </div>
     <div>
       <p><b>Regression: first run → final run</b></p>
       <table>
         <tr><th>Run</th><th>Tests</th><th>Failed / errors</th></tr>
         <tr><td>v1.0-initial</td><td>306</td><td class="warn">9 / 2</td></tr>
-        <tr><td>v1.1-after-vv</td><td>335</td><td class="ok">0 / 0</td></tr>
+        <tr><td>final</td><td>336</td><td class="ok">0 / 0</td></tr>
       </table>
       <p style="font-size:.8em;margin-top:.5em">Every fixed incident has a regression test. GitHub Actions runs
       <code>mvn clean verify</code> + coverage gate on every push.</p>
@@ -230,16 +233,15 @@ code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
       <ul style="font-size:.85em">
         <li><b>INC-05 – real defect</b> (found by a property): the same course and attempt twice gave GPA 4.00 or 3.50, depending on order. Fix: new rule DV-08.</li>
         <li><b>INC-04</b>: 8 property tests were silently not run (build configuration).</li>
-        <li><b>INC-02</b>: pairwise test fixture was wrong (9 failures).</li>
+        <li><b>INC-14</b>: mutation testing found a missing boundary test (credit limit at promotion).</li>
       </ul>
     </div>
     <div>
-      <p><b>Open (8)</b></p>
+      <p><b>Open (7)</b></p>
       <ul style="font-size:.85em">
         <li>INC-06 no concurrency control</li>
         <li>INC-07, INC-09 questions for the registrar</li>
-        <li>INC-12 pairwise masking</li>
-        <li>INC-13 mutation testing not run</li>
+        <li>INC-15 some pairwise rows still stop at time conflict / credit limit</li>
         <li>+ out-of-scope items, 1 infeasible branch, 1 SpotBugs finding</li>
       </ul>
     </div>
@@ -255,16 +257,16 @@ code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
       <p><b>Recommendations</b></p>
       <ol style="font-size:.85em;padding-left:1.1em;margin:0">
         <li>Database with seat locking + concurrency tests</li>
-        <li>Run PIT, then keep it in CI with a threshold</li>
+        <li>Keep PIT in CI with a threshold (e.g. 95%)</li>
         <li>Ask the registrar the open questions</li>
-        <li>Second pairwise array with period = OPEN</li>
+        <li>3-way arrays for the riskiest factors</li>
         <li>Load testing for registration day</li>
       </ol>
     </div>
     <div class="card">
       <p><b>Conclusion</b></p>
-      <p><span class="big" style="font-size:1.5em">335 / 335</span> tests pass</p>
-      <p>100.0% lines · 99.6% branches</p>
+      <p><span class="big" style="font-size:1.5em">336 / 336</span> tests pass</p>
+      <p>100.0% lines · 99.6% branches · 98% mutants killed</p>
       <p>1 real defect found and fixed</p>
       <p style="font-size:.8em">Lesson: properties find bugs that examples miss – and test code needs testing too.</p>
     </div>

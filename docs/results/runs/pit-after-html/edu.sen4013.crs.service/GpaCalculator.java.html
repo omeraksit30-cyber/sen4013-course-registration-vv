@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>GpaCalculator.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package edu.sen4013.crs.service;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import edu.sen4013.crs.domain.CompletedCourse;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import edu.sen4013.crs.domain.Course;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import edu.sen4013.crs.domain.Student;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import edu.sen4013.crs.repository.CourseCatalog;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.LinkedHashMap;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Map;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Optional;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * BR-18: GPA = sum(credits * points) / sum(credits) over the latest attempt of each course,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * rounded to 2 decimals (HALF_UP). Empty transcript gives {@link Optional#empty()}.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public final class GpaCalculator {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Optional&#60;BigDecimal&#62; calculate(List&#60;CompletedCourse&#62; completed, CourseCatalog catalog) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_21'/>
+21
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_21'>1</a>
+<span>
+1. calculate : removed call to edu/sen4013/crs/domain/Student::requireUniqueAttempts &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        Student.requireUniqueAttempts(completed);                                    // INC-05</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Map&#60;String, CompletedCourse&#62; latest = new LinkedHashMap&#60;&#62;();                 // def(latest)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (CompletedCourse attempt : completed) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            CompletedCourse previous = latest.get(attempt.courseCode());             // use(latest)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_25'/>
+25
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_25'>5</a>
+<span>
+1. calculate : changed conditional boundary &rarr; SURVIVED<br/>
+2. calculate : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. calculate : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+4. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+5. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            if (previous == null || attempt.attempt() &#62; previous.attempt()) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                latest.put(attempt.courseCode(), attempt);                          // def(latest)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_29'>2</a>
+<span>
+1. calculate : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+2. calculate : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (latest.isEmpty()) {                                                      // use(latest)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            return Optional.empty();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal totalPoints = BigDecimal.ZERO;                                    // def(totalPoints)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int totalCredits = 0;                                                        // def(totalCredits)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (CompletedCourse attempt : latest.values()) {                            // use(latest)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Course course = catalog.findByCode(attempt.courseCode())</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_36'/>
+36
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_36'>1</a>
+<span>
+1. lambda$calculate$0 : replaced return value with null for edu/sen4013/crs/service/GpaCalculator::lambda$calculate$0 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    .orElseThrow(() -&#62; new IllegalArgumentException(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                            &#34;transcript contains a course that is not in the catalog: &#34; + attempt.courseCode()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            BigDecimal credits = BigDecimal.valueOf(course.credits());</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            totalPoints = totalPoints.add(attempt.grade().points().multiply(credits)); // use+def(totalPoints)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_40'>1</a>
+<span>
+1. calculate : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            totalCredits += course.credits();                                          // use+def(totalCredits)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal result = totalPoints.divide(BigDecimal.valueOf(totalCredits), 2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_43'/>
+43
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_43'>1</a>
+<span>
+1. calculate : replaced return value with Optional.empty for edu/sen4013/crs/service/GpaCalculator::calculate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Optional.of(result);                                                  // use(result)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6200b644_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_21'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc05CalculatorsRejectDuplicateAttempt()]</span></span> removed call to edu/sen4013/crs/domain/Student::requireUniqueAttempts &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_25'>25</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_25'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:unknownCourse()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=edu.sen4013.crs.service.GpaCalculator,-method=calculate,-methodDesc=(Ljava/util/List;Ledu/sen4013/crs/repository/CourseCatalog;)Ljava/util/Optional;],-indexes=[41],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=edu.sen4013.crs.service.GpaCalculator,-method=calculate,-methodDesc=(Ljava/util/List;Ledu/sen4013/crs/repository/CourseCatalog;)Ljava/util/Optional;],-indexes=[41],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=edu.sen4013.crs.service.GpaCalculator,-method=calculate,-methodDesc=(Ljava/util/List;Ledu/sen4013/crs/repository/CourseCatalog;)Ljava/util/Optional;],-indexes=[41],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()]</li> <li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc05DistinctAttemptsOrderIndependent()]</li> <li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeReplacesOlderAttempt()]</li> <li>edu.sen4013.crs.property.GpaProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.GpaProperties]/[property:permutationInvariant(java.util.List, java.util.Random)]</li> <li>edu.sen4013.crs.structural.BranchGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.BranchGapTest]/[method:latestAttemptPassesPrerequisite()]</li> <li>edu.sen4013.crs.structural.BranchGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.BranchGapTest]/[method:alreadyPassedUsesLatestAttempt()]</li> <li>edu.sen4013.crs.property.GpaProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.GpaProperties]/[property:gpaInRange(java.util.List)]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc05DistinctAttemptsOrderIndependent()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:emptyTranscript()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:unknownCourse()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_36'>36</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_36'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>lambda$calculate$0<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:unknownCourse()]</span></span> replaced return value with null for edu/sen4013/crs/service/GpaCalculator::lambda$calculate$0 &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6200b644_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6200b644_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()]</span></span> replaced return value with Optional.empty for edu/sen4013/crs/service/GpaCalculator::calculate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:unknownCourse()] (0 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeListedFirst()] (0 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:retakeReplacesOlderAttempt()] (0 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:singleCourse()] (0 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:severalCourses()] (0 ms)</li><li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc05DistinctAttemptsOrderIndependent()] (0 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:roundingHalfUp()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:roundingEndToEnd()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:gpaBandsEndToEnd(edu.sen4013.crs.domain.LetterGrade, int, edu.sen4013.crs.domain.LetterGrade, int, java.lang.String, int)]/[test-template-invocation:#1] (1 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#10] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#13] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#12] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#19] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#20] (0 ms)</li><li>edu.sen4013.crs.property.GpaProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.GpaProperties]/[property:permutationInvariant(java.util.List, java.util.Random)] (18 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#32] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#31] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:retakeAllowedClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:retakeAllowedClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.structural.BranchGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.BranchGapTest]/[method:latestAttemptPassesPrerequisite()] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:retakeAllowedClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:prerequisitePassingClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:retakeAllowedClass(edu.sen4013.crs.domain.LetterGrade)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#15] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[method:noFault()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#9] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#11] (0 ms)</li><li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc02OccupantNeedsPrerequisite()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.structural.BranchGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.BranchGapTest]/[method:alreadyPassedUsesLatestAttempt()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#17] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:holds()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#22] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#37] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#39] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#42] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#26] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#10] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#33] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#18] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#40] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#25] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:retakesAndPrerequisites()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#24] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#35] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#27] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#30] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsAtLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#3] (4 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsOverLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#9] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#38] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsAtLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsOverLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#8] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsAtLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsOverLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsAtLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsOverLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#16] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#1] (1 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#8] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#34] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#41] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#15] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#45] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:timeConflictAndAlternativeSection()] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#16] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#44] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#29] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#28] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#9] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#23] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#9] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#8] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#8] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#12] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#43] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#13] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#11] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:honorStudentWithFullScholarship()] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#14] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#10] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:probationStudentLimit()] (1 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:promotionSkipsIneligibleHead()] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:singleInvalidValue(java.lang.String, java.lang.String)]/[test-template-invocation:#1] (9 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:dropPromotesWaitlistedStudent()] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:demoStory()] (2 ms)</li><li>edu.sen4013.crs.property.GpaProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.GpaProperties]/[property:gpaInRange(java.util.List)] (63 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:cliRuns()] (8 ms)</li><li>edu.sen4013.crs.property.RegisterDropProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.RegisterDropProperties]/[property:registerThenDropIsInvisibleToOthers(edu.sen4013.crs.property.SmallWorlds$WorldSpec, java.util.List, int, int)] (30 ms)</li><li>edu.sen4013.crs.structural.GpaDataFlowTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.GpaDataFlowTest]/[method:emptyTranscript()] (0 ms)</li><li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc05CalculatorsRejectDuplicateAttempt()] (0 ms)</li><li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc01EmptyRosters()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#14] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#21] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:namedPrecedence(java.util.Set, edu.sen4013.crs.service.RejectionReason)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:pairPrecedence(edu.sen4013.crs.functional.DecisionTableTest$Fault, edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#36] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:singleFault(edu.sen4013.crs.functional.DecisionTableTest$Fault)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:registrationWindow(java.lang.String, java.time.LocalDateTime, edu.sen4013.crs.service.Outcome)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:holdPolicyEndToEnd(boolean, boolean, boolean, boolean, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t1()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:registrationWindow(java.lang.String, java.time.LocalDateTime, edu.sen4013.crs.service.Outcome)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:minYearBoundary(int)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:lastSeat()] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:inactiveHoldIgnored(edu.sen4013.crs.domain.HoldType)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:minYearBoundary(int)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:inactiveHoldIgnored(edu.sen4013.crs.domain.HoldType)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:minYearBoundary(int)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.EquivalencePartitioningTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.EquivalencePartitioningTest]/[test-template:inactiveHoldIgnored(edu.sen4013.crs.domain.HoldType)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:dropWindow(java.lang.String, java.time.LocalDateTime, edu.sen4013.crs.service.Outcome)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:holdPolicyEndToEnd(boolean, boolean, boolean, boolean, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:firstWaitlistPlace()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:lastWaitlistPlace()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:noWaitlist()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t2()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t9()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t3()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:waitlistFull()] (0 ms)</li><li>edu.sen4013.crs.regression.IncidentRegressionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.regression.IncidentRegressionTest]/[method:inc03SectionFullUnreachable()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t10()] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[method:holdsDoNotBlockDrop()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:dropWindow(java.lang.String, java.time.LocalDateTime, edu.sen4013.crs.service.Outcome)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:dropWindow(java.lang.String, java.time.LocalDateTime, edu.sen4013.crs.service.Outcome)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsOverLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t12()] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:creditsAtLimit(edu.sen4013.crs.domain.AcademicStanding)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:touchingSectionsEndToEnd()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t5()] (0 ms)</li><li>edu.sen4013.crs.combinatorial.RegisterPairwiseTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.combinatorial.RegisterPairwiseTest]/[test-template:pairwiseRow(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:pairT4T8()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t8()] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:newStudent()] (1 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[method:tuitionUsesEnrolledCreditsOnly()] (0 ms)</li><li>edu.sen4013.crs.structural.MutationGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.MutationGapTest]/[method:dropMessageNamesPromotedStudent()] (0 ms)</li><li>edu.sen4013.crs.structural.BranchGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.BranchGapTest]/[method:enrollmentWaitlistPositionRenumbered()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:pairT6T4()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:pairT2T6()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t6()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t4()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:pairT2T7()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t13()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:sneakPathDropRemoved()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t7Conflict()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:t7OverLimit()] (0 ms)</li><li>edu.sen4013.crs.model.StateMachineTransitionTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.StateMachineTransitionTest]/[method:allStates()] (0 ms)</li><li>edu.sen4013.crs.structural.MutationGapTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.structural.MutationGapTest]/[method:promotionOnPointOfCreditLimit()] (0 ms)</li><li>edu.sen4013.crs.model.RandomWalkModelTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.model.RandomWalkModelTest]/[method:randomWalks()] (146 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

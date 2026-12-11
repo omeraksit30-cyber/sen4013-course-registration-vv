@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>TuitionCalculator.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package edu.sen4013.crs.service;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** BR-20: term tuition. The service fee is added after the scholarship discount. */</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public final class TuitionCalculator {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public static final BigDecimal PER_CREDIT = new BigDecimal(&#34;2500.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public static final BigDecimal FULL_TIME_FLAT = new BigDecimal(&#34;28000.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public static final BigDecimal SERVICE_FEE = new BigDecimal(&#34;500.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int FULL_TIME_CREDITS = 12;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final BigDecimal HUNDRED = new BigDecimal(&#34;100&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BigDecimal calculate(int credits, int scholarshipPercent) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_15'/>
+15
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_15'>3</a>
+<span>
+1. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+2. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+3. calculate : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (credits &#60; 0) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;credits must be &#62;= 0 but was &#34; + credits);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_18'/>
+18
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_18'>6</a>
+<span>
+1. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+2. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+3. calculate : changed conditional boundary &rarr; KILLED<br/>
+4. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+5. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+6. calculate : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (scholarshipPercent &#60; 0 || scholarshipPercent &#62; 100) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;scholarshipPercent must be in 0..100 but was &#34; + scholarshipPercent);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_21'/>
+21
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_21'>2</a>
+<span>
+1. calculate : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+2. calculate : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (credits == 0) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_22'/>
+22
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_22'>1</a>
+<span>
+1. calculate : replaced return value with null for edu/sen4013/crs/service/TuitionCalculator::calculate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return BigDecimal.ZERO.setScale(2);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_24'/>
+24
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_24'>3</a>
+<span>
+1. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+2. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+3. calculate : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        BigDecimal base = credits &#62;= FULL_TIME_CREDITS</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                ? FULL_TIME_FLAT</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                : PER_CREDIT.multiply(BigDecimal.valueOf(credits));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_27'>1</a>
+<span>
+1. calculate : Replaced long subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        BigDecimal discounted = base.multiply(BigDecimal.valueOf(100L - scholarshipPercent))</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                .divide(HUNDRED, 2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_29'>1</a>
+<span>
+1. calculate : replaced return value with null for edu/sen4013/crs/service/TuitionCalculator::calculate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return discounted.add(SERVICE_FEE).setScale(2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@22ae32ba_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_15'>15</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_15'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:tuitionNegativeCredits()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_18'>18</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_18'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionInvalidScholarship(int)]/[test-template-invocation:#1]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#3]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionInvalidScholarship(int)]/[test-template-invocation:#2]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_21'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#5]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_22'>22</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_22'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#2]</span></span> replaced return value with null for edu/sen4013/crs/service/TuitionCalculator::calculate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_24'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#3]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#5]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#4]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionScholarship(int, java.lang.String)]/[test-template-invocation:#4]</span></span> Replaced long subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@22ae32ba_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@22ae32ba_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#5]</span></span> replaced return value with null for edu/sen4013/crs/service/TuitionCalculator::calculate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#1] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionInvalidScholarship(int)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionCredits(int, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionScholarship(int, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionScholarship(int, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionScholarship(int, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#2] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionOracle(int, int, java.lang.String)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionInvalidScholarship(int)]/[test-template-invocation:#1] (1 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#9] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#8] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#7] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#6] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[test-template:tuitionTable(int, int, java.lang.String)]/[test-template-invocation:#4] (0 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[test-template:tuitionScholarship(int, java.lang.String)]/[test-template-invocation:#1] (4 ms)</li><li>edu.sen4013.crs.property.TuitionProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.TuitionProperties]/[property:bounds(int, int)] (7 ms)</li><li>edu.sen4013.crs.property.TuitionProperties.[engine:jqwik]/[class:edu.sen4013.crs.property.TuitionProperties]/[property:monotonic(int, int, int)] (10 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:newStudent()] (1 ms)</li><li>edu.sen4013.crs.functional.DecisionTableTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.DecisionTableTest]/[method:tuitionUsesEnrolledCreditsOnly()] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:honorStudentWithFullScholarship()] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:probationStudentLimit()] (1 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:dropPromotesWaitlistedStudent()] (0 ms)</li><li>edu.sen4013.crs.functional.AcceptanceScenarioTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.AcceptanceScenarioTest]/[method:cliRuns()] (8 ms)</li><li>edu.sen4013.crs.functional.BoundaryValueTest.[engine:junit-jupiter]/[class:edu.sen4013.crs.functional.BoundaryValueTest]/[method:tuitionNegativeCredits()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

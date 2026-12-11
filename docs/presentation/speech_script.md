@@ -71,29 +71,29 @@ This is the state machine of one enrollment. My tests cover all five states and 
 
 ## Slide 7 – Combinatorial testing (2:45–3:10)
 
-Combinatorial testing. Seven factors give two thousand seven hundred combinations. A pairwise array covers every pair of values with only twenty-six tests. All twenty-six passed. But I also learned something. Nineteen rows stop at the first rule, registration closed. So the later rules are hidden. I recorded this as an incident.
+Combinatorial testing. My first pairwise array had twenty-six rows, and all of them passed. But every row was stopped by one of the first three rules, for example registration closed. So the later rules were never tested. This is called input masking. Now the array uses only valid values, and each invalid value gets its own single test.
 
-> 🇹🇷 Kombinatoryal test. Yedi faktör 2.700 kombinasyon veriyor. İkili bir dizi, her değer çiftini sadece 26 testle kapsıyor. 26'sı da geçti. Ama bir şey de öğrendim. 19 satır ilk kuralda, "kayıt kapalı"da duruyor. Yani sonraki kurallar gizleniyor. Bunu bir olay (incident) olarak kaydettim.
+> 🇹🇷 Kombinatoryal test. İlk pairwise dizim 26 satırdı ve hepsi geçti. Ama her satır ilk üç kuraldan birinde duruyordu, örneğin "kayıt kapalı". Yani sonraki kurallar hiç test edilmedi. Buna girdi maskeleme (input masking) denir. Şimdi dizi sadece geçerli değerleri kullanıyor ve her geçersiz değer kendi tek testini alıyor.
 
-🔊 combinatorial /ˌkɒmbɪnəˈtɔːriəl/ kom-bi-nı-TO-ri-ıl · combinations /ˌkɒmbɪˈneɪʃənz/ kom-bi-NEY-shınz · incident /ˈɪnsɪdənt/ İN-si-dınt
+🔊 combinatorial /ˌkɒmbɪnəˈtɔːriəl/ kom-bi-nı-TO-ri-ıl · masking /ˈmɑːskɪŋ/ MAAS-king · invalid /ɪnˈvælɪd/ in-VE-lid
 
 **[→ next slide]**
 
 ## Slide 8 – Mutation, regression and CI (3:10–3:45)
 
-Mutation testing was configured with PIT. But it could not run in the AI agent's environment, because the sandbox blocked a local network socket. So I report no mutation score. This is the most important open task. For regression, my first full run had nine failures and two errors. In the final run, all three hundred thirty-five tests pass. GitHub Actions runs them on every push.
+Mutation testing. The AI agent's sandbox blocked PIT, so I ran it myself. The first run killed ninety-six percent of three hundred ninety-two mutants. Eight survivors were equivalent, but six were real test gaps, like a missing boundary test at exactly the credit limit. After four new tests, the second run killed ninety-eight percent. All three hundred thirty-six tests pass.
 
-> 🇹🇷 Mutasyon testi PIT ile yapılandırıldı. Ama yapay zekâ ajanının ortamında çalışamadı, çünkü sandbox yerel bir ağ soketini engelledi. Bu yüzden mutasyon skoru vermiyorum. Bu en önemli açık görev. Regresyon için: ilk tam çalıştırmada 9 hata (failure) ve 2 error vardı. Son çalıştırmada 335 testin hepsi geçiyor. GitHub Actions her push'ta onları çalıştırıyor.
+> 🇹🇷 Mutasyon testi. Yapay zekâ ajanının sandbox'ı PIT'i engelledi, bu yüzden onu kendim çalıştırdım. İlk çalıştırma 392 mutantın %96'sını öldürdü. Hayatta kalanlardan sekizi eşdeğerdi (equivalent), ama altısı gerçek test boşluklarıydı; örneğin tam kredi limitinde eksik bir sınır testi (bekleme listesinden yükseltmede). Dört yeni testten sonra ikinci çalıştırma %98'ini öldürdü. 336 testin hepsi geçiyor.
 
-🔊 mutation /mjuːˈteɪʃən/ myu-TEY-shın · configured /kənˈfɪɡjərd/ kın-Fİ-gyırd · environment /ɪnˈvaɪrənmənt/ in-VAY-rın-mınt · regression /rɪˈɡreʃən/ ri-GRE-shın · PIT = "pit" (one word)
+🔊 mutation /mjuːˈteɪʃən/ myu-TEY-shın · equivalent /ɪˈkwɪvələnt/ i-KWİ-vı-lınt · mutants /ˈmjuːtənts/ MYUU-tınts · 392 = "three hundred ninety-two" · 336 = "three hundred thirty-six" · PIT = "pit" (one word)
 
 **[→ next slide]**
 
 ## Slide 9 – Incidents (3:45–4:15)
 
-The most interesting incident was a real defect, found by a property test. If a student had the same course with the same attempt number twice, the GPA depended on the order of the list: 4.00 or 3.50. I fixed it with a new validation rule. The other four incidents were in my test code or build. Eight issues are still open.
+The most interesting incident was a real defect, found by a property test. If a student had the same course with the same attempt number twice, the GPA depended on the order of the list: 4.00 or 3.50. I fixed it with a new validation rule. Most other incidents were in my test design, test code or build. Seven issues are still open.
 
-> 🇹🇷 En ilginç olay, bir özellik testinin bulduğu gerçek bir hataydı. Bir öğrencinin aynı dersi aynı deneme numarasıyla iki kez varsa, ortalama listenin sırasına bağlıydı: 4.00 ya da 3.50. Yeni bir doğrulama kuralıyla düzelttim. Diğer dört olay test kodumda veya build ayarındaydı. Sekiz konu hâlâ açık.
+> 🇹🇷 En ilginç olay, bir özellik testinin bulduğu gerçek bir hataydı. Bir öğrencinin aynı dersi aynı deneme numarasıyla iki kez varsa, ortalama listenin sırasına bağlıydı: 4.00 ya da 3.50. Yeni bir doğrulama kuralıyla düzelttim. Diğer olayların çoğu test tasarımımda, test kodumda veya build ayarındaydı. Yedi konu hâlâ açık.
 
 🔊 defect /ˈdiːfekt/ Dİİ-fekt · attempt /əˈtempt/ ı-TEMPT · property /ˈprɒpərti/ PRO-pır-ti · 4.00 = "four point zero zero"
 
@@ -101,8 +101,9 @@ The most interesting incident was a real defect, found by a property test. If a 
 
 ## Slide 10 – Recommendations and conclusion (4:15–4:40)
 
-To finish, my recommendations. Add a database with seat locking and concurrency tests. Run mutation testing in CI. Ask the registrar two open questions. And use a second pairwise array. In conclusion, all 335 tests pass, coverage is very high, and I found and fixed one real defect. My main lesson is that test code also needs testing. Thank you for listening.
+My recommendations. Add a database with seat locking and concurrency tests. Keep mutation testing in CI with a threshold. Ask the registrar two open questions. And use three-way arrays for the riskiest factors. In conclusion, all 336 tests pass, and I found and fixed one real defect. My main lesson is that test code also needs testing. Thank you for listening.
 
-> 🇹🇷 Bitirirken önerilerim. Koltuk kilitlemeli bir veritabanı ve eşzamanlılık testleri ekleyin. Mutasyon testini CI'da çalıştırın. Öğrenci işlerine iki açık soruyu sorun. Ve ikinci bir pairwise dizi kullanın. Sonuç olarak 335 testin hepsi geçiyor, kapsam çok yüksek ve gerçek bir hatayı bulup düzelttim. Ana dersim: test kodunun da test edilmesi gerekiyor. Dinlediğiniz için teşekkürler.
+> 🇹🇷 Önerilerim. Koltuk kilitlemeli bir veritabanı ve eşzamanlılık testleri ekleyin. Mutasyon testini bir eşik değeriyle CI'da tutun. Öğrenci işlerine iki açık soruyu sorun. Ve en riskli faktörler için üçlü (three-way) diziler kullanın. Sonuç olarak 336 testin hepsi geçiyor ve gerçek bir hatayı bulup düzelttim. Ana dersim: test kodunun da test edilmesi gerekiyor. Dinlediğiniz için teşekkürler.
 
-🔊 recommendations /ˌrekəmenˈdeɪʃənz/ re-kı-men-DEY-shınz · registrar /ˈredʒɪstrɑːr/ RE-cis-trar · conclusion /kənˈkluːʒən/ kın-KLUU-jın · 335 = "three hundred thirty-five"
+🔊 recommendations /ˌrekəmenˈdeɪʃənz/ re-kı-men-DEY-shınz · threshold /ˈθreʃhoʊld/ THRESH-hould · registrar /ˈredʒɪstrɑːr/ RE-cis-trar · 336 = "three hundred thirty-six"
+

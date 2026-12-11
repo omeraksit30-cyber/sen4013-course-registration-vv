@@ -12,14 +12,14 @@ on this system.
 
 | Metric | Value |
 | --- | --- |
-| Test executions (JUnit 5 + jqwik, every parameterized row counted) | 335 – all passed |
-| Designed test-case IDs / test classes | 147 / 18 |
+| Test executions (JUnit 5 + jqwik, every parameterized row counted) | 336 – all passed |
+| Designed test-case IDs / test classes | 153 / 19 |
 | Line / branch coverage (JaCoCo) | 100.0 % (424/424) / 99.6 % (265/266) |
 | First full run (`v1.0-initial`) | 306 executions, 9 failures, 2 errors |
 | Model-based: random walks / bounded exploration | 6,000 steps equal to the reference model / 55,986 sequences without an invariant violation |
-| Pairwise | 26 rows instead of 2,700 combinations, all 221 pairs covered |
+| Pairwise | 16 rows over the valid levels (all 118 pairs) + 6 single-fault tests for the invalid levels (INC-12) |
 | Incidents | 5 resolved (1 real SUT defect, INC-05), 8 open (INC-06..13) |
-| Mutation testing (PIT) | configured, **not executed** where the project was built (sandbox blocked PIT's local socket, INC-13) |
+| Mutation testing (PIT 1.30.2) | 392 mutants: first run 378 killed (96 %), second run 384 killed (98 %); the 8 survivors are equivalent (`docs/results/pit-survivor-analysis.tsv`) |
 
 All numbers are generated from the real reports by `scripts/Summarize.java` into `docs/results/`.
 
@@ -43,14 +43,17 @@ scripts/run-all.sh                                 # verify, demo, PIT, SpotBugs
 
 Reports: `target/site/jacoco/index.html`, `target/surefire-reports/`, `target/pit-reports/index.html`.
 
-### Completing mutation testing (INC-13)
+### Mutation testing workflow
+
+PIT needs a local socket, which the AI agent's sandbox blocks (INC-13), so both runs were done on the student's
+computer. The two reports are archived in `docs/results/runs/pit-before-*` and `docs/results/runs/pit-after-*`.
 
 1. `mvn clean verify` then `mvn org.pitest:pitest-maven:mutationCoverage`
 2. Keep the first result: `cp target/pit-reports/mutations.xml docs/results/runs/pit-before-mutations.xml`
-3. Look at the surviving mutants in `target/pit-reports/index.html`; for each one decide "equivalent" or "test gap",
-   add tests for the gaps and record new incidents in `docs/incidents.md`.
-4. Run PIT again, then `java scripts/Summarize.java` and `scripts/build-pdfs.sh`. Section 4.6 of the report is then
-   filled with the measured before/after tables automatically.
+3. Classify every surviving mutant as "Equivalent" or "Test gap" in `docs/results/pit-survivor-analysis.tsv`
+   and add tests for the gaps.
+4. Run PIT again, then `java scripts/Summarize.java` and `scripts/build-pdfs.sh`. Section 4.6 of the report is
+   filled with the measured before/after tables and the verdicts automatically.
 
 ## Repository layout
 
@@ -73,6 +76,7 @@ deliverables/                    the PDFs to submit
 
 - `v1.0-initial` – first full run of the complete suite (306 executions, 9 failures, 2 errors; see `docs/incidents.md`)
 - `v1.1-after-vv` – after the incident fixes and the branch-gap tests (335 executions, all passed)
+- `v1.2-after-pit` – after the mutation analysis (TC-STR-BR-15..18) and the INC-12 pairwise fix (336 executions, all passed)
 
 ## Publishing to GitHub (for Ömer – not done automatically)
 

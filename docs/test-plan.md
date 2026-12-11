@@ -23,14 +23,14 @@ Persistence, concurrency, performance, UI (none exist – see incidents INC-06, 
 | MC/DC | Compound boolean decisions (hold policy, overlap) | `structural/McdcTest` |
 | Data-flow (all-uses) | Accumulators and latest-attempt map in the GPA calculation | `structural/GpaDataFlowTest` |
 | Model-based testing | Stateful enrollment life cycle and FIFO waitlist | `model/*` |
-| Combinatorial (pairwise) | 7 interacting input factors (2,700 combinations) | `combinatorial/*` |
+| Combinatorial (pairwise) | 7 interacting input factors (240 valid combinations + 6 invalid levels tested one at a time; INC-12) | `combinatorial/*` |
 | Property-based | Invariants that must hold for all inputs | `property/*` (jqwik) |
 | Mutation testing | Adequacy of the assertions | PIT |
 | Regression + CI | Keep fixed defects fixed | `regression/*`, `.github/workflows/ci.yml` |
 | Static analysis | Bug patterns without execution | SpotBugs |
 
 ## 5. Pass/fail criteria
-All tests pass; JaCoCo line ≥ 90 %, branch ≥ 85 % (build fails otherwise); mutation score target ≥ 80 %. Status at hand-in: all criteria met except the mutation target, which could not be measured because PIT could not run in the build environment (INC-13).
+All tests pass; JaCoCo line ≥ 90 %, branch ≥ 85 % (build fails otherwise); mutation score target ≥ 80 %. Status at hand-in: all criteria met – mutation score 98 % in the second PIT run (96 % in the first; INC-13, INC-14).
 
 ## 6. Suspension / resumption
 A failing test is triaged against the specification (code wrong or test wrong) and logged in `docs/incidents.md`.

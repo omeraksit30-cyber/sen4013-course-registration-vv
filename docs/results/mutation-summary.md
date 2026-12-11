@@ -4,7 +4,8 @@ Generated from docs/results/runs/pit-before-mutations.xml (first run) and target
 
 | Run | Generated | Detected | Survived | No coverage | Mutation score | Test strength | Score without equivalent |
 |---|---|---|---|---|---|---|---|
-| First run | 392 | 378 | 14 | 0 | 96.4% | 96.4% | 98.4% (8 equivalent) |
+| First run (before the new tests) | 392 | 378 | 14 | 0 | 96.4% | 96.4% | 98.4% (8 equivalent) |
+| Second run (after TC-STR-BR-15..18 and INC-12) | 392 | 384 | 8 | 0 | 98.0% | 98.0% | 100.0% (8 equivalent) |
 
 ## Per class (latest run)
 
@@ -12,21 +13,21 @@ Generated from docs/results/runs/pit-before-mutations.xml (first run) and target
 |---|---|---|---|---|---|
 | domain.AcademicStanding | 1 | 1 | 0 | 0 | 100.0 |
 | domain.CompletedCourse | 8 | 8 | 0 | 0 | 100.0 |
-| domain.Course | 20 | 19 | 1 | 0 | 95.0 |
+| domain.Course | 20 | 20 | 0 | 0 | 100.0 |
 | domain.Enrollment | 10 | 10 | 0 | 0 | 100.0 |
 | domain.EnrollmentStatus | 5 | 5 | 0 | 0 | 100.0 |
 | domain.Hold | 2 | 2 | 0 | 0 | 100.0 |
 | domain.LetterGrade | 9 | 9 | 0 | 0 | 100.0 |
 | domain.RegistrationPeriod | 14 | 14 | 0 | 0 | 100.0 |
-| domain.Section | 24 | 23 | 1 | 0 | 95.8 |
-| domain.Student | 34 | 33 | 1 | 0 | 97.1 |
+| domain.Section | 24 | 24 | 0 | 0 | 100.0 |
+| domain.Student | 34 | 34 | 0 | 0 | 100.0 |
 | domain.TimeSlot | 11 | 11 | 0 | 0 | 100.0 |
 | service.CreditLimitPolicy | 17 | 17 | 0 | 0 | 100.0 |
 | service.GpaCalculator | 11 | 10 | 1 | 0 | 90.9 |
 | service.HoldPolicy | 9 | 9 | 0 | 0 | 100.0 |
 | service.PrerequisiteChecker | 18 | 17 | 1 | 0 | 94.4 |
-| service.RegistrationResult | 24 | 23 | 1 | 0 | 95.8 |
-| service.RegistrationService | 139 | 135 | 4 | 0 | 97.1 |
+| service.RegistrationResult | 24 | 24 | 0 | 0 | 100.0 |
+| service.RegistrationService | 139 | 137 | 2 | 0 | 98.6 |
 | service.ScheduleConflictChecker | 4 | 4 | 0 | 0 | 100.0 |
 | service.SectionRoster | 15 | 11 | 4 | 0 | 73.3 |
 | service.TuitionCalculator | 17 | 17 | 0 | 0 | 100.0 |
@@ -49,3 +50,16 @@ Generated from docs/results/runs/pit-before-mutations.xml (first run) and target
 | 12 | service.SectionRoster | removeFromWaitlist | 34 | BooleanFalseReturnValsMutator | Equivalent | As above: return value never used. | none |
 | 13 | service.SectionRoster | removeFromWaitlist | 34 | BooleanTrueReturnValsMutator | Equivalent | As above: return value never used. | none |
 | 14 | service.GpaCalculator | calculate | 25 | ConditionalsBoundaryMutator | Equivalent | Same as PrerequisiteChecker:19: equal attempt numbers of one course are rejected by requireUniqueAttempts (line 21, DV-08) before the loop, so ">" and ">=" cannot be told apart. | none |
+
+## Surviving mutants of the second run
+
+| # | Class | Method | Line | Mutator | Verdict | First-run row |
+|---|---|---|---|---|---|---|
+| 1 | service.RegistrationService | promoteFromWaitlist | 159 | ConditionalsBoundaryMutator | Equivalent | #2 |
+| 2 | service.RegistrationService | promoteFromWaitlist | 159 | RemoveConditionalMutator_ORDER_IF | Equivalent | #4 |
+| 3 | service.PrerequisiteChecker | latestAttempts | 19 | ConditionalsBoundaryMutator | Equivalent | #9 |
+| 4 | service.SectionRoster | removeEnrolled | 30 | BooleanFalseReturnValsMutator | Equivalent | #10 |
+| 5 | service.SectionRoster | removeEnrolled | 30 | BooleanTrueReturnValsMutator | Equivalent | #11 |
+| 6 | service.SectionRoster | removeFromWaitlist | 34 | BooleanFalseReturnValsMutator | Equivalent | #12 |
+| 7 | service.SectionRoster | removeFromWaitlist | 34 | BooleanTrueReturnValsMutator | Equivalent | #13 |
+| 8 | service.GpaCalculator | calculate | 25 | ConditionalsBoundaryMutator | Equivalent | #14 |
