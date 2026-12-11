@@ -48,6 +48,7 @@ public class Summarize {
         mutation();
         mbt();
         pairwise();
+        demoOutput();
         Files.writeString(RESULTS.resolve("values.properties"), valuesAsProperties(), StandardCharsets.UTF_8);
         fillTemplate();
         System.out.println("Summaries written to " + RESULTS.toAbsolutePath());
@@ -186,16 +187,17 @@ public class Summarize {
 
         StringBuilder list = new StringBuilder("# All executed test cases (from target/surefire-reports)\n\n"
                 + "| # | ID | Test case (display name, parameters) | Class | Result |\n|---|---|---|---|---|\n");
-        StringBuilder listHtml = new StringBuilder("<table class=\"small\"><thead><tr><th>#</th><th>ID</th>"
+        StringBuilder listHtml = new StringBuilder("<table class=\"appx\"><thead><tr><th>#</th><th>ID</th>"
                 + "<th>Test case (display name and actual parameters)</th><th>Class</th><th>Result</th></tr></thead><tbody>\n");
         int n = 0;
         for (Case c : cases) {
             n++;
-            String shortName = c.name().startsWith(c.id() + ": ") ? c.name().substring(c.id().length() + 2) : c.name();
+            String shortName = (c.name().startsWith(c.id() + ": ") ? c.name().substring(c.id().length() + 2) : c.name())
+                    .replaceFirst("(\\S)\\[(\\d+)]", "$1 [$2]");
             String cls = c.clazz().substring(c.clazz().lastIndexOf('.') + 1);
             list.append("| ").append(n).append(" | ").append(c.id()).append(" | ").append(shortName.replace("|", "\\|"))
                     .append(" | ").append(cls).append(" | ").append(c.status()).append(" |\n");
-            listHtml.append("<tr><td class=\"n\">").append(n).append("</td><td>").append(c.id()).append("</td><td>")
+            listHtml.append("<tr><td class=\"n\">").append(n).append("</td><td class=\"id\">").append(c.id()).append("</td><td>")
                     .append(esc(shortName)).append("</td><td>").append(cls).append("</td><td>").append(c.status())
                     .append("</td></tr>\n");
         }
@@ -214,7 +216,7 @@ public class Summarize {
                 + "Requirement mapping: `docs/traceability-source.txt`. Result column: executions of that test case in the "
                 + "last `mvn verify` run (surefire XML).\n\n"
                 + "| TC ID | Requirement / rule | Technique | Test class#method | Last result |\n|---|---|---|---|---|\n");
-        StringBuilder html = new StringBuilder("<table class=\"small\"><thead><tr><th>TC ID</th><th>Requirement / rule</th>"
+        StringBuilder html = new StringBuilder("<table class=\"appx\"><thead><tr><th>TC ID</th><th>Requirement / rule</th>"
                 + "<th>Technique</th><th>Test class#method</th><th>Last result</th></tr></thead><tbody>\n");
         Map<String, java.util.Set<String>> covered = new TreeMap<>();
         int rows = 0;
@@ -228,7 +230,7 @@ public class Summarize {
             String result = total == 0 ? "NOT RUN" : (ok == total ? "PASSED" : "FAILED") + " (" + ok + "/" + total + ")";
             md.append("| ").append(f[0]).append(" | ").append(f[1]).append(" | ").append(f[2]).append(" | `")
                     .append(f[3]).append("` | ").append(result).append(" |\n");
-            html.append("<tr><td>").append(f[0]).append("</td><td>").append(esc(f[1])).append("</td><td>").append(f[2])
+            html.append("<tr><td class=\"id\">").append(f[0]).append("</td><td>").append(esc(f[1]).replace(",", ", ")).append("</td><td>").append(f[2])
                     .append("</td><td><code>").append(f[3]).append("</code></td><td>").append(result).append("</td></tr>\n");
             for (String r : f[1].split(",")) {
                 covered.computeIfAbsent(r.trim().replaceAll(" \\(.*\\)", ""), k -> new java.util.TreeSet<>()).add(f[0]);
@@ -268,7 +270,7 @@ public class Summarize {
             if (!"PASSED".equals(c.status())) {
                 failures.append("<li>").append(c.status()).append(" - <code>")
                         .append(c.clazz().substring(c.clazz().lastIndexOf('.') + 1)).append("</code> ")
-                        .append(esc(c.name())).append("</li>\n");
+                        .append(esc(undouble(c.name(), c.id()))).append("</li>\n");
             }
         }
         FRAGMENTS.put("V10_FAILURES", failures.append("</ul>\n").toString());
@@ -397,6 +399,13 @@ public class Summarize {
         Path before = Path.of("docs", "results", "runs", "pit-before-mutations.xml");
         if (!Files.exists(after)) {
             System.out.println("No PIT report found (target/pit-reports/mutations.xml) - mutation summary skipped");
+            FRAGMENTS.put("MUTATION_SECTION", MUTATION_NOT_RUN);
+            FRAGMENTS.put("MUTATION_INCIDENTS", "<tr><td>INC-13</td><td>PIT mutation testing is configured (pom.xml, CI job) but "
+                    + "could not be executed in the environment where this report was generated: the sandbox denies the local "
+                    + "socket that PIT uses to talk to its minion JVMs (\"Operation not permitted\"). No mutation score is reported.</td>"
+                    + "<td>Major (V&amp;V gap)</td><td>Run <code>mvn org.pitest:pitest-maven:mutationCoverage</code> on a normal machine "
+                    + "or in the CI job, analyse survivors, add tests, re-run.</td></tr>");
+            VALUES.put("MUTATION_KEY_NUMBERS", "mutation testing configured but <b>not executed</b> in this environment (INC-13)");
             return;
         }
         MutStats a = readPit(after);
@@ -444,6 +453,54 @@ public class Summarize {
             FRAGMENTS.put("SURVIVORS_BEFORE", survivorTable(md, "Surviving mutants (before)", b.survivors()));
         }
         Files.writeString(RESULTS.resolve("mutation-summary.md"), md.toString(), StandardCharsets.UTF_8);
+        StringBuilder sec = new StringBuilder("<p>PIT " + "1.30.2 mutated the main classes with the STRONGER mutator group and ran "
+                + "the suite (without the slow-tagged tests) against every mutant. Mutation score = detected / generated; test "
+                + "strength = detected / (generated &minus; no coverage).</p>\n");
+        sec.append(FRAGMENTS.get("MUTATION_TABLE"));
+        sec.append("<p>Per class (final run):</p>\n").append(perClass);
+        if (b != null) {
+            sec.append("<p>Surviving mutants of the first run:</p>\n").append(FRAGMENTS.get("SURVIVORS_BEFORE"));
+        }
+        sec.append("<p>Surviving mutants of the final run (each is analysed in <code>docs/incidents.md</code> as equivalent or "
+                + "as a remaining test gap):</p>\n").append(FRAGMENTS.get("SURVIVORS_AFTER"));
+        FRAGMENTS.put("MUTATION_SECTION", sec.toString());
+        FRAGMENTS.put("MUTATION_INCIDENTS", "");
+        VALUES.put("MUTATION_KEY_NUMBERS", "mutation score " + a.score() + " % (test strength " + a.strength() + " %)"
+                + (b != null ? ", up from " + b.score() + " %" : ""));
+    }
+
+    static final String MUTATION_NOT_RUN = """
+            <div class="box"><b>Status: configured, not executed.</b> No mutation score is reported in this document,
+            because no PIT run completed in the environment where the report was generated.</div>
+            <p><b>What was prepared.</b> <code>pom.xml</code> configures PIT 1.30.2 with the JUnit 5 plugin 1.2.3, the
+            <i>STRONGER</i> mutator group (conditionals boundary, negate conditionals, math, increments, return values,
+            void method calls, remove conditionals, switch mutations), target classes <code>edu.sen4013.crs.*</code> without
+            <code>Main</code> and the demo package, HTML and XML output, and the slow-tagged tests excluded so that every
+            mutant runs the fast suite. The GitHub Actions job <code>mutation-testing</code> runs the same goal on
+            <code>main</code> or on demand and uploads <code>target/pit-reports</code>.</p>
+            <p><b>What happened.</b> The goal <code>mvn org.pitest:pitest-maven:mutationCoverage</code> was started several
+            times. PIT first failed while writing a temporary JAR (fixed by pointing <code>java.io.tmpdir</code> to a writable
+            folder), then in its coverage stage with <code>Operation not permitted</code>: PIT starts separate "minion" JVMs
+            and talks to them through a local socket, and the sandbox in which the AI agent ran the build does not allow
+            binding a local port. This is a limitation of the execution environment, not of the SUT or of the tests; it is
+            logged as INC-13.</p>
+            <p><b>How to complete it.</b> Run the goal on a normal developer machine or let the CI job run; then
+            <code>java scripts/Summarize.java</code> reads <code>target/pit-reports/mutations.xml</code> and replaces this
+            section with the measured tables (score, test strength, per class, surviving mutants). The planned procedure is:
+            keep the first report as <code>docs/results/runs/pit-before-mutations.xml</code>, classify each surviving mutant
+            as equivalent or as a test gap, add tests for the gaps, and run PIT again to report the before/after scores.</p>
+            <p><b>What can be said without PIT.</b> Line and branch coverage are {{LINE_PCT}} % and {{BRANCH_PCT}} %, but coverage only shows
+            that code was executed, not that a fault would be noticed (Inozemtseva &amp; Holmes, 2014). The boundary tests
+            check both sides of every relational operator in the rules (e.g. limit and limit + 1 credits, closeAt and closeAt
+            + 1 minute), which is exactly what the conditionals-boundary mutator attacks, and almost all assertions compare
+            exact values (outcome, reason, position, BigDecimal amounts) rather than "not null". These are reasons to expect a
+            high score, <b>not a measurement</b>.</p>
+            """;
+
+    static void demoOutput() throws IOException {
+        Path demo = RESULTS.resolve("demo-output.txt");
+        VALUES.put("DEMO_OUTPUT", Files.exists(demo) ? esc(Files.readString(demo, StandardCharsets.UTF_8).stripTrailing())
+                : "(run `java -jar target/crs.jar demo` first)");
     }
 
     static String survivorTable(StringBuilder md, String title, List<String[]> survivors) {
@@ -509,8 +566,10 @@ public class Summarize {
             html.append("<th>").append(h).append("</th>");
         }
         html.append("<th>Oracle</th></tr></thead><tbody>\n");
+        Map<String, Integer> outcomes = new TreeMap<>();
         for (int i = 1; i < lines.size(); i++) {
             String[] f = lines.get(i).split(",");
+            outcomes.merge(oracle(f), 1, Integer::sum);
             html.append("<tr><td class=\"n\">").append(i).append("</td>");
             for (String v : f) {
                 html.append("<td>").append(v).append("</td>");
@@ -518,6 +577,11 @@ public class Summarize {
             html.append("<td><b>").append(oracle(f)).append("</b></td></tr>\n");
         }
         FRAGMENTS.put("PAIRWISE_TABLE", html.append("</tbody></table>\n").toString());
+        StringBuilder dist = new StringBuilder();
+        outcomes.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue())
+                .forEach(e -> dist.append(dist.length() == 0 ? "" : ", ").append(e.getKey()).append(' ').append(e.getValue()));
+        VALUES.put("PAIRWISE_OUTCOMES", dist.toString());
+        VALUES.put("PAIRWISE_CLOSED", String.valueOf(outcomes.getOrDefault("REGISTRATION_CLOSED", 0)));
     }
 
     /** Same precedence rule as the test oracle (spec §4.2), duplicated here only for the report table. */
@@ -592,6 +656,17 @@ public class Summarize {
     static String pct(long covered, long missed) {
         long total = covered + missed;
         return total == 0 ? "n/a" : String.format(Locale.ROOT, "%.1f", 100.0 * covered / total);
+    }
+
+    /** The v1.0 surefire XML repeated the display name before the parameters ("X X[3] args"); keep one copy. */
+    static String undouble(String name, String id) {
+        int second = name.indexOf(id, id.length());
+        if (second <= 0) {
+            return name;
+        }
+        String head = name.substring(0, second).trim();
+        String rest = name.substring(second);
+        return rest.startsWith(head) ? rest.replaceFirst("(\\S)\\[(\\d+)]", "$1 [$2]") : name;
     }
 
     static String esc(String s) {

@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEN4013 Project Report – Verification and Validation of a University Course Registration System – Ömer Akşit (2104201)</title>
+<!-- GENERATED FILE: edit Project_Report.template.html, then run `java scripts/Summarize.java` -->
+<style>
+@page { size: A4; margin: 2cm; @bottom-center { content: counter(page); font: 9pt "Helvetica Neue", Arial, sans-serif; color: #555; } }
+@page :first { @bottom-center { content: none; } }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 11pt; line-height: 1.42; color: #1a1a1a; margin: 0; }
+h1, h2, h3, h4, .sans { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; color: #12355b; }
+h1 { font-size: 19pt; border-bottom: 2px solid #12355b; padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; break-after: avoid; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; orphans: 3; widows: 3; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.6pt; line-height: 1.3; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 0.7pt solid #7a8794; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e6edf4; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9pt; }
+td.n, th.n { text-align: right; }
+tr.total td { font-weight: bold; background: #f3f6f9; }
+table.small { font-size: 8.2pt; }
+table.small td, table.small th { padding: 2pt 4pt; }
+table.small td:first-child { white-space: nowrap; }
+table.small code { font-size: 7.4pt; }
+table.appx { font-size: 7.3pt; line-height: 1.18; margin: 4pt 0; }
+table.appx td, table.appx th { padding: 1pt 3pt; }
+table.appx th { font-size: 7.3pt; }
+table.appx td.id { white-space: nowrap; }
+table.appx code { font-size: 6.9pt; }
+.cap { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: bold; font-size: 9.5pt; color: #12355b; margin-top: 6pt; break-after: avoid; }
+caption { caption-side: top; text-align: left; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: bold; font-size: 9.5pt; color: #12355b; padding-bottom: 3pt; }
+code, pre { font-family: Menlo, Consolas, "Liberation Mono", monospace; font-size: 8.8pt; }
+pre { background: #f4f6f8; border: 0.6pt solid #c8d0d8; padding: 6pt 8pt; white-space: pre-wrap; line-height: 1.25; break-inside: avoid; }
+pre.demo { font-size: 6.6pt; white-space: pre; overflow: hidden; }
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+figcaption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9pt; color: #333; margin-top: 4pt; }
+.box { border-left: 3pt solid #12355b; background: #f3f6f9; padding: 6pt 10pt; margin: 8pt 0; break-inside: avoid; }
+.ok { color: #1b6e2b; font-weight: bold; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+.cover { height: 25.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.cover .uni { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: bold; font-size: 15pt; color: #12355b; letter-spacing: .5pt; }
+.cover .fac { font-size: 11.5pt; color: #333; margin-top: 4pt; }
+.cover .course { font-size: 12.5pt; margin-top: 30pt; }
+.cover .kind { font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: 2pt; font-size: 11pt; color: #2b5b8a; margin-top: 46pt; }
+.cover .title { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 25pt; font-weight: bold; color: #12355b; line-height: 1.2; margin: 10pt 30pt 0; }
+.cover .rule { width: 6cm; height: 2pt; background: #12355b; margin: 18pt auto 0; }
+.cover table { width: auto; margin: 0 auto; font-size: 11.5pt; }
+.cover td { border: none; padding: 2pt 8pt; }
+.cover td.k { text-align: right; color: #555; }
+.toc ol { list-style: none; padding-left: 0; }
+.toc ol ol { padding-left: 18pt; font-size: 10pt; color: #333; }
+.toc li { margin: 3pt 0; }
+.toc a { color: inherit; text-decoration: none; }
+.chapter-intro { color: #333; }
+/* ---------- Appendix D: Student AI Declaration Form (styles of docs/ai-declaration/AI_Declaration.html) ---------- */
+.aid-page { break-before: page; break-inside: avoid; }
+.aid-page h1.appx { break-before: auto; }
+.aid { font-family: "Liberation Serif", "DejaVu Serif", "Times New Roman", serif; font-size: 10.6pt; line-height: 1.36; color: #1a1a1a; }
+.aid .head { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; text-align: center; color: #12355b; }
+.aid .head .u { font-weight: bold; font-size: 12.5pt; }
+.aid .head .c { font-size: 11pt; color: #333; margin-top: 3pt; }
+.aid h2.form { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; text-align: center; font-size: 16pt; color: #12355b; margin: 14pt 0 4pt; letter-spacing: 0.5pt; }
+.aid .sub { text-align: center; font-size: 10.5pt; color: #444; margin-bottom: 10pt; }
+.aid table { width: 100%; border-collapse: collapse; font-size: 10.6pt; line-height: 1.36; }
+.aid td { border: 0.8pt solid #6b7b8c; padding: 7pt 9pt; vertical-align: top; }
+.aid td.k { width: 30%; font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-weight: bold; background: #e9eff5; }
+.aid ul { margin: 0; padding-left: 16pt; } .aid li { margin-bottom: 4pt; }
+.aid .sig { font-family: "DejaVu Serif", serif; font-style: italic; font-size: 14pt; }
+.aid .note { font-size: 9.5pt; color: #444; margin-top: 12pt; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div>
+    <div class="uni">BAHÇEŞEHİR UNIVERSITY</div>
+    <div class="fac">Faculty of Engineering and Natural Sciences · Software Engineering</div>
+    <div class="course">SEN4013 Software Verification and Validation<br>Project Assignment – Fall 2026-2027</div>
+    <div class="kind">PROJECT REPORT · PARTS 2 AND 3</div>
+    <div class="title">Verification and Validation of a University Course Registration System</div>
+    <div class="rule"></div>
+  </div>
+  <div>
+    <table>
+      <tr><td class="k">Student</td><td><b>Ömer Akşit</b></td></tr>
+      <tr><td class="k">Student ID</td><td>2104201</td></tr>
+      <tr><td class="k">Instructor</td><td>Derya Bodur</td></tr>
+      <tr><td class="k">Submission date</td><td>11 December 2026</td></tr>
+      <tr><td class="k">Source code</td><td>&lt;REPO_URL&gt;</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ TOC -->
+<h1 id="toc">Table of Contents</h1>
+<nav class="toc">
+<ol>
+  <li><a href="#s1">1 Introduction</a>
+    <ol><li>1.1 Purpose · 1.2 Scope of this report · 1.3 Definitions and abbreviations · 1.4 Use of AI tools · 1.5 Document overview</li></ol></li>
+  <li><a href="#s2">2 Validation</a>
+    <ol><li>2.1 Objectives and scope of the software · 2.2 Requirements (FR, BR, DV, INV) · 2.3 Software life cycle (V-model) · 2.4 Validation activities</li></ol></li>
+  <li><a href="#s3">3 Verification</a>
+    <ol><li>3.1 Formal and static verification · 3.2 Testing strategy and justification of each approach · 3.3 Test environment and tools</li></ol></li>
+  <li><a href="#s4">4 Test Cases and Test Results</a>
+    <ol><li>4.1 Functional testing · 4.2 Structural testing · 4.3 Model-based testing · 4.4 Combinatorial testing · 4.5 Property-based testing · 4.6 Mutation testing · 4.7 Regression testing and CI · 4.8 Summary</li></ol></li>
+  <li><a href="#s5">5 Test Incidents</a>
+    <ol><li>5.1 Resolved incidents · 5.2 Unresolved incidents and known limitations</li></ol></li>
+  <li><a href="#s6">6 Recommendations</a></li>
+  <li><a href="#s7">7 Conclusion</a></li>
+  <li><a href="#refs">References</a></li>
+  <li><a href="#appA">Appendix A – Traceability Matrix</a></li>
+  <li><a href="#appB">Appendix B – Full Test Case List (from the surefire XML of the final run)</a></li>
+  <li><a href="#appC">Appendix C – CLI Demo Output</a></li>
+  <li><a href="#appD">Appendix D – Student AI Declaration Form</a></li>
+</ol>
+</nav>
+
+<!-- ============================================================ 1 -->
+<h1 id="s1">1 Introduction</h1>
+
+<h2>1.1 Purpose</h2>
+<p>This report documents the verification and validation (V&amp;V) of <b>CRS</b>, a course registration system written
+for this project in Java 17. Verification asks "are we building the product right?" – does the code satisfy its
+specification? Validation asks "are we building the right product?" – does the behaviour serve students, the
+registrar, advisors and the finance office (Pezzè &amp; Young, 2008)? The report explains which V&amp;V techniques
+were applied, why each one fits this system, how the test cases were designed, and what the real executions
+showed, including the defects that were found.</p>
+
+<h2>1.2 Scope of this report</h2>
+<p>The system under test (SUT) is the CRS library (packages <code>domain</code>, <code>service</code>,
+<code>repository</code>) and its command-line demo. It implements twenty business rules with a fixed precedence,
+an enrollment state machine with an automatically promoted FIFO waitlist, GPA-based credit limits and a tuition
+calculation. The report covers Part 2 (application of V&amp;V techniques) and Part 3 (this report) of the assignment.
+Part 1, the review of automated tools, is submitted as a separate document. <b>Every number in this report was
+produced by a real run</b> of the commands in Section 3.3 and was copied into the report by a program
+(<code>scripts/Summarize.java</code>) that reads the surefire and JaCoCo output files (and the PIT output, when a PIT
+run exists).</p>
+
+<h2>1.3 Definitions and abbreviations</h2>
+<table>
+<thead><tr><th style="width:22%">Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>SUT</td><td>System under test – here the CRS library and CLI.</td></tr>
+<tr><td>FR / BR / DV / INV</td><td>Functional requirement / business rule / domain validation rule / system invariant (Section 2.2).</td></tr>
+<tr><td>EP, BVA, DT</td><td>Equivalence partitioning, boundary value analysis, decision table.</td></tr>
+<tr><td>MC/DC</td><td>Modified condition/decision coverage: every condition is shown to independently change the decision outcome (Chilenski &amp; Miller, 1994).</td></tr>
+<tr><td>DU pair</td><td>Definition–use pair of a variable, the unit of data-flow testing (Rapps &amp; Weyuker, 1985).</td></tr>
+<tr><td>MBT</td><td>Model-based testing: tests derived from, and checked against, a behavioural model (Utting et al., 2012).</td></tr>
+<tr><td>Covering array (pairwise)</td><td>A test set in which every pair of values of every two factors appears at least once (Kuhn et al., 2004).</td></tr>
+<tr><td>PBT</td><td>Property-based testing: random inputs checked against general properties, with shrinking (Claessen &amp; Hughes, 2000).</td></tr>
+<tr><td>Mutant, mutation score</td><td>A small artificial change of the code; score = detected mutants / generated mutants (Jia &amp; Harman, 2011).</td></tr>
+<tr><td>Incident</td><td>A test outcome that differs from the expected result and needs analysis (IEEE, 2008).</td></tr>
+<tr><td>CI</td><td>Continuous integration – here GitHub Actions.</td></tr>
+</tbody></table>
+
+<h2>1.4 Use of AI tools</h2>
+<p>Two AI tools from Anthropic were used in this project, under the course policy of limited and conditional use.
+<b>Claude</b> (Anthropic, 2026a) was used for planning the system and the V&amp;V approach, for writing the project
+specification, and for the Part 1 tools review. <b>Claude Code</b> (Anthropic, 2026b), an AI coding agent, was used
+to generate the source code and the test code from that specification, to run the build, the tests and the
+analyses on my computer (JaCoCo and SpotBugs; the PIT run could not be completed in its environment, see Section 4.6),
+and to draft this report and the presentation. All results come
+from real executions; I reviewed the test design, the results and their analysis. The signed Student AI
+Declaration Form is in Appendix D.</p>
+
+<h2>1.5 Document overview</h2>
+<p>Chapter 2 describes the product and the validation activities. Chapter 3 describes the verification strategy,
+the formal and static checks and the tools. Chapter 4 presents the test cases and the measured results per
+technique. Chapter 5 lists the incidents, Chapter 6 gives recommendations and Chapter 7 concludes. The appendices
+contain the traceability matrix, the complete list of executed test cases, the demo output and the AI declaration.</p>
+
+<!-- ============================================================ 2 -->
+<h1 id="s2">2 Validation</h1>
+
+<h2>2.1 Objectives and scope of the software</h2>
+<p>CRS supports the term registration period of a (fictional) university. A student registers for and drops course
+sections. The system checks administrative holds, prerequisites, class standing, time conflicts and a GPA-based
+credit limit; it manages section capacity and a first-in-first-out waitlist with automatic promotion; and it
+calculates tuition with scholarships.</p>
+<table>
+<thead><tr><th style="width:20%">Stakeholder</th><th>Need that CRS must satisfy</th></tr></thead>
+<tbody>
+<tr><td>Students</td><td>Register quickly, get a clear reason for every rejection, keep a fair FIFO waitlist place, know their tuition.</td></tr>
+<tr><td>Registrar</td><td>Enforce the registration and drop windows, prerequisites, class standing and capacities without exceptions.</td></tr>
+<tr><td>Advisors</td><td>An advisor hold blocks registration until the advisor approves; probation students cannot overload.</td></tr>
+<tr><td>Finance office</td><td>Financial holds block registration; tuition is computed exactly (decimal arithmetic, defined rounding).</td></tr>
+</tbody></table>
+<p><b>Out of scope</b> (stated as known limitations in Chapter 5): persistence, a web or mobile user interface,
+concurrent access, corequisites and OR-prerequisites, payments.</p>
+
+<h2>2.2 Requirements</h2>
+<h3>Functional requirements</h3>
+<table>
+<thead><tr><th style="width:9%">ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-01</td><td>A student can register for a section (<code>register(studentId, sectionId)</code>).</td></tr>
+<tr><td>FR-02</td><td>A student can drop a section they are enrolled in or waitlisted for (<code>drop</code>).</td></tr>
+<tr><td>FR-03</td><td>A full section places the student on its waitlist while waitlist space exists.</td></tr>
+<tr><td>FR-04</td><td>When an enrolled student drops, the first eligible waitlisted student is promoted automatically (FIFO).</td></tr>
+<tr><td>FR-05</td><td>The system reports enrollments, enrolled credits, GPA, standing, credit limit and waitlist position.</td></tr>
+<tr><td>FR-06</td><td>The system calculates the term tuition of a student.</td></tr>
+<tr><td>FR-07</td><td>A CLI demo (<code>java -jar target/crs.jar demo</code>) runs a realistic scenario and prints each outcome.</td></tr>
+</tbody></table>
+
+<h3>Business rules of <code>register</code> – evaluated in this order; the first failing rule is returned</h3>
+<table>
+<thead><tr><th class="n" style="width:6%">#</th><th style="width:9%">Rule</th><th>Check</th><th style="width:27%">Rejection reason</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>BR-01</td><td>Student id exists</td><td>UNKNOWN_STUDENT</td></tr>
+<tr><td class="n">2</td><td>BR-02</td><td>Section id exists</td><td>UNKNOWN_SECTION</td></tr>
+<tr><td class="n">3</td><td>BR-03</td><td>openAt ≤ now ≤ closeAt (inclusive)</td><td>REGISTRATION_CLOSED</td></tr>
+<tr><td class="n">4</td><td>BR-04</td><td>Student is active</td><td>STUDENT_INACTIVE</td></tr>
+<tr><td class="n">5</td><td>BR-05</td><td>Hold policy: blocked = F ∨ R ∨ (A ∧ ¬approval)</td><td>HOLD_ACTIVE</td></tr>
+<tr><td class="n">6</td><td>BR-06</td><td>No ENROLLED/WAITLISTED entry in any section of the same course</td><td>ALREADY_REGISTERED</td></tr>
+<tr><td class="n">7</td><td>BR-07</td><td>Course not passed with CC or better (latest attempt)</td><td>ALREADY_PASSED</td></tr>
+<tr><td class="n">8</td><td>BR-08</td><td>student.year ≥ course.minYear</td><td>CLASS_STANDING_NOT_MET</td></tr>
+<tr><td class="n">9</td><td>BR-09</td><td>Every prerequisite passed with DD or better (latest attempt)</td><td>PREREQUISITE_NOT_MET</td></tr>
+<tr><td class="n">10</td><td>BR-10</td><td>No time overlap with an ENROLLED section (touching slots do not overlap)</td><td>TIME_CONFLICT</td></tr>
+<tr><td class="n">11</td><td>BR-11</td><td>enrolledCredits + credits ≤ creditLimit</td><td>CREDIT_LIMIT_EXCEEDED</td></tr>
+<tr><td class="n">12</td><td>BR-12</td><td>Seat free → ENROLLED; else waitlist space → WAITLISTED (1-based position); else reject</td><td>SECTION_FULL</td></tr>
+</tbody></table>
+
+<h3>Drop, promotion, GPA, credit limit and tuition</h3>
+<table>
+<thead><tr><th style="width:9%">Rule</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>BR-13..16</td><td>Drop checks in order: student exists (UNKNOWN_STUDENT), section exists (UNKNOWN_SECTION), openAt ≤ now ≤ dropDeadline (DROP_PERIOD_CLOSED), student is ENROLLED or WAITLISTED there (NOT_REGISTERED). Holds never block a drop.</td></tr>
+<tr><td>BR-17</td><td>Promotion after an ENROLLED drop: walk the waitlist FIFO, re-check BR-10 and BR-11 for each candidate; the first who passes is ENROLLED, failing candidates become REMOVED_FROM_WAITLIST.</td></tr>
+<tr><td>BR-18</td><td>GPA = Σ(credits × points) / Σ credits over the latest attempt of each course, BigDecimal, 2 decimals HALF_UP; no courses → no GPA (NEW_STUDENT).</td></tr>
+<tr><td>BR-19</td><td>Credit limit: NEW_STUDENT 21, PROBATION (&lt; 2.00) 15, NORMAL (2.00–2.99) 21, HIGH (3.00–3.49) 24, HONOR (≥ 3.50) 27. The GPA is rounded before it is compared (design decision: 2.995 → 3.00 → HIGH).</td></tr>
+<tr><td>BR-20</td><td>Tuition: 0 credits → 0.00; 1–11 credits → credits × 2,500.00; ≥ 12 → 28,000.00 flat; minus scholarship %; plus a 500.00 service fee that is not discounted.</td></tr>
+</tbody></table>
+
+<h3>Domain validation rules and invariants</h3>
+<p><b>DV-01..DV-08</b> reject invalid objects with <code>IllegalArgumentException</code>: year 1..4, scholarship 0..100,
+credits 1..8 and minYear 1..4, capacity ≥ 1 / waitlist ≥ 0 / at least one time slot, start &lt; end of a time slot,
+openAt &lt; closeAt ≤ dropDeadline, attempt ≥ 1, and – added after incident INC-05 – <b>no two records of the same
+course with the same attempt number (DV-08)</b>. The seven invariants <b>INV-1..INV-7</b> are formalised in Section 3.1.</p>
+
+<h2>2.3 Software life cycle</h2>
+<p>The project followed a compressed <b>V-model</b>: each development activity on the left side has a test level on
+the right side that verifies it, and the tests were designed from the specification before the results were known
+(black-box first). Figure 1 shows the mapping used in this project.</p>
+<figure>
+<svg width="600" height="253" viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" font-size="11">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12355b"/></marker></defs>
+  <g fill="#e6edf4" stroke="#12355b" stroke-width="1.2">
+    <rect x="10" y="15" width="200" height="46" rx="5"/><rect x="60" y="100" width="200" height="46" rx="5"/><rect x="215" y="195" width="210" height="46" rx="5"/>
+    <rect x="430" y="15" width="200" height="46" rx="5"/><rect x="380" y="100" width="200" height="46" rx="5"/>
+  </g>
+  <g text-anchor="middle" fill="#12355b">
+    <text x="110" y="34" font-weight="bold">Requirements</text><text x="110" y="50">FR-01..07, BR-01..20, INV-1..7</text>
+    <text x="160" y="119" font-weight="bold">Design</text><text x="160" y="135">domain model, state machine, policies</text>
+    <text x="320" y="214" font-weight="bold">Implementation</text><text x="320" y="230">Java 17 classes (domain, service)</text>
+    <text x="530" y="34" font-weight="bold">Acceptance / validation</text><text x="530" y="50">UC scenarios, CLI demo story</text>
+    <text x="480" y="119" font-weight="bold">Integration / model level</text><text x="480" y="135">MBT, DT precedence, pairwise, PBT</text>
+  </g>
+  <g stroke="#12355b" stroke-width="1.3" fill="none">
+    <path d="M110 61 L140 100" marker-end="url(#arr)"/><path d="M170 146 L250 195" marker-end="url(#arr)"/>
+    <path d="M390 195 L460 146" marker-end="url(#arr)"/><path d="M500 100 L520 61" marker-end="url(#arr)"/>
+  </g>
+  <g stroke="#2b5b8a" stroke-width="1" stroke-dasharray="5,4"><line x1="210" y1="38" x2="430" y2="38"/><line x1="260" y1="123" x2="380" y2="123"/></g>
+  <text x="320" y="31" text-anchor="middle" fill="#2b5b8a" font-size="10">validates</text>
+  <text x="320" y="116" text-anchor="middle" fill="#2b5b8a" font-size="10">verifies</text>
+  <text x="320" y="262" text-anchor="middle" fill="#2b5b8a" font-size="10">unit + structural tests (EP, BVA, MC/DC, data-flow, branch gaps), mutation testing, SpotBugs</text>
+</svg>
+<figcaption>Figure 1. V-model of the project: each specification level is checked by a matching test level.</figcaption>
+</figure>
+<p>The work was done in phases (setup → requirements and code → tests → first full run, tag <code>v1.0-initial</code> →
+defect fixing and adequacy improvement → tag <code>v1.1-after-vv</code>), with one Git commit per step, so the
+regression history in Section 4.7 can be reproduced.</p>
+
+<h2>2.4 Validation activities</h2>
+<p>Validation was done with <b>acceptance scenarios</b> (user stories of the stakeholders) executed on realistic seed
+data (8 fictional students, 8 courses, 9 sections), and with the scripted <b>CLI demo</b> whose output is in
+Appendix C. Each scenario is an automated test, so the validation evidence is repeatable.</p>
+<table>
+<thead><tr><th style="width:13%">ID</th><th>User story (stakeholder view)</th><th style="width:28%">Observed result</th></tr></thead>
+<tbody>
+<tr><td>TC-FUN-UC-01</td><td>As a 4th-year honor student with a 100% scholarship, I register for SEN4013 and SEN4999 without conflict and pay only the service fee.</td><td>Both ENROLLED, 5 credits, tuition 500.00 – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-02</td><td>As an advisor, I want a probation student to be unable to exceed 15 credits.</td><td>13 credits accepted, the next 4-credit course is CREDIT_LIMIT_EXCEEDED – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-03</td><td>When the enrolled student drops SEN4013-01, the first waitlisted student is enrolled automatically.</td><td>Mert promoted (history WAITLISTED → ENROLLED), tuition 4,250.00 – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-04</td><td>As the finance office, a financial hold must block registration; an approved advisor hold must not.</td><td>HOLD_ACTIVE / ENROLLED – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-05</td><td>A student cannot take two overlapping sections but can choose another section of the same course.</td><td>TIME_CONFLICT, then ENROLLED in MATH2001-02 – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-06</td><td>A first-year new student gets first-year courses only and a 25% discount.</td><td>CLASS_STANDING_NOT_MET, ENROLLED, 8,000.00 – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-07</td><td>Failed courses can be retaken; passed courses and missing prerequisites cannot.</td><td>ENROLLED / ALREADY_PASSED / PREREQUISITE_NOT_MET – <span class="ok">PASS</span></td></tr>
+<tr><td>TC-FUN-UC-08/09</td><td>The 20-step demo story gives the specified outcome at every step; the CLI prints the table and help text.</td><td>All 20 outcomes as specified – <span class="ok">PASS</span></td></tr>
+</tbody></table>
+<p>Validation also raised two <b>open questions for the stakeholders</b> that tests cannot answer: should promotion
+re-check holds added later (INC-07), and is "latest attempt counts" the intended grade policy (INC-09)?</p>
+
+<!-- ============================================================ 3 -->
+<h1 id="s3">3 Verification</h1>
+
+<h2>3.1 Formal and static verification</h2>
+<h3>Invariants as logical predicates</h3>
+<p>Let <i>S</i> be the set of sections, <i>E(s)</i> the enrolled list and <i>W(s)</i> the waitlist of section <i>s</i>,
+<i>A(p)</i> the active entries of student <i>p</i>, <i>Enr(p)</i> its ENROLLED sections, and <i>course(s)</i>,
+<i>slots(s)</i>, <i>cr(s)</i> the course, meeting times and credits of <i>s</i>. After every operation:</p>
+<table>
+<thead><tr><th style="width:9%">ID</th><th>Predicate</th></tr></thead>
+<tbody>
+<tr><td>INV-1</td><td>∀ s ∈ S : |E(s)| ≤ capacity(s)</td></tr>
+<tr><td>INV-2</td><td>∀ s ∈ S : |W(s)| ≤ waitlistCapacity(s)</td></tr>
+<tr><td>INV-3</td><td>∀ p, ∀ e₁ ≠ e₂ ∈ A(p) : course(e₁) ≠ course(e₂)</td></tr>
+<tr><td>INV-4</td><td>∀ s ∈ S : W(s) ≠ ∅ ⇒ |E(s)| = capacity(s)</td></tr>
+<tr><td>INV-5</td><td>∀ p, ∀ s₁ ≠ s₂ ∈ Enr(p) : ¬∃ a ∈ slots(s₁), b ∈ slots(s₂) : overlaps(a, b)</td></tr>
+<tr><td>INV-6</td><td>∀ p : Σ<sub>s ∈ Enr(p)</sub> cr(s) ≤ creditLimit(p)</td></tr>
+<tr><td>INV-7</td><td>∀ s, after every step: W'(s) = (W(s) restricted to the ids still in W'(s)) · (new ids appended at the end)</td></tr>
+</tbody></table>
+<p>The predicates are implemented once, in <code>support/InvariantChecker</code>, and are checked after every step by
+three different engines: seeded random walks, bounded exhaustive exploration and jqwik properties.</p>
+
+<h3>Bounded exhaustive state exploration (lightweight model checking)</h3>
+<p><code>BoundedStateExplorationTest</code> treats the SUT like an explicit-state model checker would treat a model:
+with 3 students and one section of capacity 1 and waitlist 1, the alphabet has 6 actions ({register, drop} ×
+3 students). <b>Every</b> action sequence of length 1 to 6 was executed –
+55986 sequences (46656 of maximal length, 6⁶),
+324726 operations in total – and in every reached state INV-1..INV-7 were checked and the
+SUT was compared with an independent reference model. 32 distinct abstract states were
+reached, and no violation was found. <b>Limits:</b> the result holds only for this small configuration and depth; it
+says nothing about larger sections, other rules (holds, prerequisites) or concurrency. A real model checker
+(TLA+/TLC, SPIN) would explore an abstract model symbolically and without a depth bound, but would not run the real
+code.</p>
+
+<h3>Property-based checking</h3>
+<p>jqwik generated random small worlds (2–4 students with different standings, 2–4 sections with random
+capacities, credits and partly overlapping slots) and random sequences of up to 40 operations. The invariants held in
+all 200 generated cases (TC-PBT-01). Section 4.5 lists all properties. One property (TC-PBT-08) found a real defect
+(INC-05).</p>
+
+<h3>Static analysis (SpotBugs)</h3>
+<p>SpotBugs 4.9.8 (effort <i>Max</i>, threshold <i>Medium</i>) analysed the bytecode of all main classes. It reported
+<b>one</b> finding, EI_EXPOSE_REP2 (medium priority) in the <code>RegistrationService</code> constructor, which stores the
+injected repositories. This is intentional dependency injection – the repositories are shared collaborators, not
+internal state – so the finding was classified as <i>accepted by design</i> (INC-11). There were no high-priority
+findings.</p>
+
+<h2>3.2 Testing strategy and justification of each approach</h2>
+<p>The strategy combines black-box techniques that derive test cases from the specification with white-box
+techniques that measure how well those tests exercise and check the code. Table 3.1 gives the reason for each choice.</p>
+<table>
+<caption>Table 3.1 Techniques and why they fit CRS</caption>
+<thead><tr><th style="width:20%">Technique</th><th>Why it fits this system</th></tr></thead>
+<tbody>
+<tr><td>Equivalence partitioning</td><td>Almost every input (year, scholarship, credits, capacity, time slot, grade, ids) splits into a few valid and invalid classes that the code treats the same way; one representative per class gives high value per test.</td></tr>
+<tr><td>Boundary value analysis</td><td>The rules are full of inclusive bounds: time windows, capacity and waitlist size, credit limits per standing, GPA bands, tuition steps at 0/11/12 credits. Off-by-one errors (&lt; vs ≤) are the most likely faults here.</td></tr>
+<tr><td>Decision tables</td><td>The hold policy combines four conditions; the register rules interact through a fixed precedence. Tables make every combination – and every pair of simultaneously failing rules – explicit.</td></tr>
+<tr><td>MC/DC</td><td>The hold policy and the overlap check are compound boolean decisions. MC/DC proves that every condition matters, with n + 1 tests instead of 2ⁿ.</td></tr>
+<tr><td>Data-flow (all-uses)</td><td>The GPA computation is driven by accumulators and a "latest attempt" map whose definitions and uses are spread over two loops; all-uses targets exactly that.</td></tr>
+<tr><td>Model-based testing</td><td>Enrollment is a state machine with guarded transitions and a FIFO waitlist; all-states, all-transitions and transition-pair coverage plus random walks against a reference model test the life cycle systematically.</td></tr>
+<tr><td>Combinatorial (pairwise)</td><td>Seven input factors interact (2,700 combinations). Most failures involve one or two factors (Kuhn et al., 2004), so a pairwise covering array gives strong coverage at about 1% of the cost.</td></tr>
+<tr><td>Property-based testing</td><td>Invariants, symmetry of overlap, monotonic tuition and order-independence of the GPA must hold for <i>all</i> inputs; random generation with shrinking finds cases no one would write by hand.</td></tr>
+<tr><td>Mutation testing</td><td>Coverage only shows that code ran. Mutation score shows whether the assertions would notice a small fault, so it measures the adequacy of the test suite (Jia &amp; Harman, 2011).</td></tr>
+<tr><td>Regression testing + CI</td><td>Every fixed incident gets a permanent test; GitHub Actions runs the whole suite and the coverage gate on every push so that a fixed defect cannot come back unnoticed.</td></tr>
+<tr><td>Static analysis</td><td>Cheap check for bug patterns that tests may not trigger.</td></tr>
+</tbody></table>
+<p><b>Oracles.</b> Expected values come from the specification: explicit values in parameterized tests (e.g. tuition
+28,220.00 for 12 credits and 1% scholarship), an independent reference model for MBT, a specification-level
+precedence oracle for the pairwise rows that never calls the SUT, and general properties for PBT.</p>
+
+<h2>3.3 Test environment and tools</h2>
+<table>
+<thead><tr><th style="width:26%">Item</th><th>Version / setting</th></tr></thead>
+<tbody>
+<tr><td>Operating system</td><td>macOS (Darwin 27.2); CI: GitHub Actions <code>ubuntu-latest</code></td></tr>
+<tr><td>JDK</td><td>Eclipse Temurin 21.0.11, compiling with <code>--release 17</code>; CI uses Temurin 17</td></tr>
+<tr><td>Build</td><td>Apache Maven 3.9.16, maven-surefire-plugin 3.5.6</td></tr>
+<tr><td>Test frameworks</td><td>JUnit Jupiter 5.14.5 (parameterized tests), AssertJ 3.27.7, jqwik 1.10.2</td></tr>
+<tr><td>Coverage</td><td>JaCoCo 0.8.16 – gate: line ≥ 90 %, branch ≥ 85 % (Main and demo excluded)</td></tr>
+<tr><td>Mutation</td><td>PIT 1.30.2 + pitest-junit5-plugin 1.2.3, mutators STRONGER, slow-tagged tests excluded</td></tr>
+<tr><td>Static analysis</td><td>SpotBugs 4.9.8 via spotbugs-maven-plugin 4.9.8.2</td></tr>
+<tr><td>Combinatorial</td><td>Own deterministic AETG-style generator (PICT was not installed; a PICT model file is included for cross-checking)</td></tr>
+<tr><td>Commands</td><td><code>mvn clean verify</code> · <code>mvn org.pitest:pitest-maven:mutationCoverage</code> · <code>java -jar target/crs.jar demo</code> · <code>java scripts/Summarize.java</code></td></tr>
+</tbody></table>
+
+<!-- ============================================================ 4 -->
+<h1 id="s4">4 Test Cases and Test Results</h1>
+<p class="chapter-intro">The final run executed <b>335 test cases</b> (JUnit and jqwik invocations, including
+every row of the parameterized tests) from 147 designed test-case IDs in 18 test classes:
+<b>335 passed, 0 failed, 0 errors, 0 skipped</b>. Every test
+method has a display name <code>TC-&lt;GROUP&gt;-&lt;NN&gt;</code> that links it to the traceability matrix (Appendix A).</p>
+
+<h2>4.1 Functional (black-box) testing</h2>
+<h3>Equivalence partitioning (32 test-case IDs, 56 executions)</h3>
+<table>
+<caption>Table 4.1 Equivalence classes and representatives</caption>
+<thead><tr><th>Input</th><th>Valid classes (representative)</th><th>Invalid classes (representative)</th><th style="width:14%">TC</th></tr></thead>
+<tbody>
+<tr><td>Student year</td><td>1..4 (1, 2, 3, 4)</td><td>≤ 0 (0, −3); ≥ 5 (5, 9)</td><td>EP-01..03</td></tr>
+<tr><td>Scholarship %</td><td>0..100 (50)</td><td>&lt; 0 (−5); &gt; 100 (150)</td><td>EP-04..06</td></tr>
+<tr><td>Course credits / minYear</td><td>1..8 (4)</td><td>0; &gt; 8 (12); minYear 0, 5</td><td>EP-07..10</td></tr>
+<tr><td>Capacity / waitlist</td><td>cap ≥ 1 (30); wl 0, &gt; 0 (3)</td><td>cap 0, −2; wl −1; no slots</td><td>EP-11..15</td></tr>
+<tr><td>Time slot</td><td>start &lt; end</td><td>start = end; start &gt; end</td><td>EP-16..18</td></tr>
+<tr><td>Period / attempt</td><td>–</td><td>openAt ≥ closeAt; dropDeadline &lt; closeAt; attempt 0</td><td>EP-19..21</td></tr>
+<tr><td>Prerequisite grade</td><td>AA..DD → passes</td><td>FD, FF → PREREQUISITE_NOT_MET</td><td>EP-22, 23</td></tr>
+<tr><td>Earlier grade of same course</td><td>DC..FF → retake allowed</td><td>AA..CC → ALREADY_PASSED</td><td>EP-24, 25</td></tr>
+<tr><td>Identity / status</td><td>known ids; inactive holds (ignored)</td><td>unknown student/section (register, drop); inactive student; drop when not registered</td><td>EP-26..32</td></tr>
+</tbody></table>
+
+<h3>Boundary value analysis (23 IDs, 74 executions)</h3>
+<table>
+<caption>Table 4.2 Boundaries and expected results (all executions passed)</caption>
+<thead><tr><th style="width:21%">Boundary</th><th>Values → expected result</th><th style="width:13%">TC</th></tr></thead>
+<tbody>
+<tr><td>Registration window</td><td>openAt − 1 min → REGISTRATION_CLOSED; openAt → ENROLLED; closeAt → ENROLLED; closeAt + 1 min → CLOSED</td><td>BVA-01</td></tr>
+<tr><td>Drop window</td><td>between closeAt and dropDeadline → DROPPED; dropDeadline → DROPPED; +1 min → DROP_PERIOD_CLOSED; openAt − 1 min → DROP_PERIOD_CLOSED</td><td>BVA-02, 03</td></tr>
+<tr><td>Capacity / waitlist (cap 3, wl 2)</td><td>cap − 1 enrolled → ENROLLED; cap enrolled → WAITLISTED #1; wl − 1 waiting → WAITLISTED #2; full → SECTION_FULL; wl = 0 and full → SECTION_FULL</td><td>BVA-04..08</td></tr>
+<tr><td>Credit limit, each of the 5 standings</td><td>enrolled + new = limit → ENROLLED; = limit + 1 → CREDIT_LIMIT_EXCEEDED</td><td>BVA-09, 10</td></tr>
+<tr><td>GPA bands (unit)</td><td>0.00 → 15, 1.99 → 15, 2.00 → 21, 2.99 → 21, 3.00 → 24, 3.49 → 24, 3.50 → 27, 4.00 → 27, none → 21</td><td>BVA-11, 12</td></tr>
+<tr><td>GPA bands (end-to-end)</td><td>transcripts built to give exactly 1.99 (159.5/80), 2.00, 2.99, 3.00, 3.49, 3.50 → limits 15, 21, 21, 24, 24, 27</td><td>BVA-13</td></tr>
+<tr><td>Rounding before the band check</td><td>2.995 → 24, 2.994 → 21, 1.995 → 21, 1.994 → 15, 3.495 → 27, 3.494 → 24; end-to-end 299.5/100 → GPA 3.00 → HIGH</td><td>BVA-14, 15</td></tr>
+<tr><td>Time overlap</td><td>touching (10:50/10:50) → no; 1 minute → yes; identical → yes; other day → no; inside → yes</td><td>BVA-16, 17</td></tr>
+<tr><td>minYear 2, 3, 4</td><td>year = minYear − 1 → CLASS_STANDING_NOT_MET; year = minYear → ENROLLED</td><td>BVA-18</td></tr>
+<tr><td>Tuition</td><td>credits 0, 1, 11, 12, 13 → 0.00, 3,000.00, 28,000.00, 28,500.00, 28,500.00; scholarship 0, 1, 99, 100 → 28,500.00, 28,220.00, 780.00, 500.00; −1, 101, −1 credits → IAE; all spec oracle values</td><td>BVA-19..23</td></tr>
+</tbody></table>
+
+<h3>Decision tables (11 IDs, 99 executions)</h3>
+<p><b>DT-1 Hold policy.</b> Conditions F (active financial hold), R (active registrar hold), A (active advisor hold),
+P (advisor approval). The full table has 2⁴ = 16 rules; all 16 were executed (TC-FUN-DT-01), and each collapsed rule
+was also executed through <code>register()</code> (TC-FUN-DT-02).</p>
+<table>
+<caption>Table 4.3 DT-1 collapsed hold-policy table ("–" = don't care)</caption>
+<thead><tr><th>Rule</th><th>F</th><th>R</th><th>A</th><th>P</th><th>Action</th><th>Rules of the full table</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>T</td><td>–</td><td>–</td><td>–</td><td>blocked (HOLD_ACTIVE)</td><td class="n">8</td></tr>
+<tr><td>R2</td><td>F</td><td>T</td><td>–</td><td>–</td><td>blocked</td><td class="n">4</td></tr>
+<tr><td>R3</td><td>F</td><td>F</td><td>T</td><td>F</td><td>blocked</td><td class="n">1</td></tr>
+<tr><td>R4</td><td>F</td><td>F</td><td>T</td><td>T</td><td>allowed</td><td class="n">1</td></tr>
+<tr><td>R5</td><td>F</td><td>F</td><td>F</td><td>–</td><td>allowed</td><td class="n">2</td></tr>
+<tr class="total"><td colspan="6">Total</td><td class="n">16</td></tr>
+</tbody></table>
+<p><b>DT-2 Register precedence.</b> A fixture can switch on any subset of the ten rule faults BR-03..BR-12
+independently. TC-FUN-DT-06 checks each fault alone; TC-FUN-DT-05 executes <b>all 45 pairs</b> of simultaneously
+failing rules and expects the earlier rule of §2.2 to win; TC-FUN-DT-04 adds named rows with three or more faults
+(e.g. inactive + hold + prerequisite → STUDENT_INACTIVE; all ten faults → REGISTRATION_CLOSED). Examples:
+closed + hold → REGISTRATION_CLOSED; hold + missing prerequisite → HOLD_ACTIVE; time conflict + credit exceeded →
+TIME_CONFLICT; credit exceeded + full section → CREDIT_LIMIT_EXCEEDED. All rows passed.</p>
+<table>
+<caption>Table 4.4 DT-3 Tuition (credits × scholarship), expected = actual</caption>
+<thead><tr><th>Credits \ scholarship</th><th class="n">0 %</th><th class="n">40 %</th><th class="n">100 %</th></tr></thead>
+<tbody>
+<tr><td>0 (no enrollment)</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr>
+<tr><td>6 (part-time: 6 × 2,500)</td><td class="n">15,500.00</td><td class="n">9,500.00</td><td class="n">500.00</td></tr>
+<tr><td>15 (full-time flat 28,000)</td><td class="n">28,500.00</td><td class="n">17,300.00</td><td class="n">500.00</td></tr>
+</tbody></table>
+
+<h2>4.2 Structural (white-box) testing</h2>
+<h3>Statement and branch coverage</h3>
+<p>JaCoCo measured the whole suite. After the first analysis the coverage was <b>line 96.2 %, branch
+88.0 %</b> (already above the gate). Every missed branch was then analysed: 14 tests
+(TC-STR-BR-01..14) were added, each documented with the branch it covers (null/blank constructor arguments, the
+latest-attempt logic used by prerequisite and ALREADY_PASSED checks, renumbering of waitlist positions, query
+methods with unknown ids, a section that refers to a missing course). Final coverage:</p>
+<table><thead><tr><th>Package</th><th>Line %</th><th>Branch %</th><th>Instruction %</th><th>Lines covered / total</th><th>Branches covered / total</th></tr></thead><tbody>
+<tr><td>domain</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">137 / 137</td><td class="n">106 / 106</td></tr>
+<tr><td>repository</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">18 / 18</td><td class="n">6 / 6</td></tr>
+<tr><td>service</td><td class="n">100.0</td><td class="n">99.4</td><td class="n">100.0</td><td class="n">269 / 269</td><td class="n">153 / 154</td></tr>
+<tr class="total"><td>Total</td><td class="n">100.0</td><td class="n">99.6</td><td class="n">100.0</td><td class="n">424 / 424</td><td class="n">265 / 266</td></tr></tbody></table>
+
+<p><b>Missed-branch analysis.</b> One branch out of 266 is not covered: the condition
+<code>roster.enrolledCount() &lt; section.capacity()</code> in the loop of <code>RegistrationService.promoteFromWaitlist</code>.
+Promotion is only called right after an enrolled student was removed, so the condition is always true when it is
+evaluated, and the method returns immediately after the first successful promotion. The false outcome is therefore
+<b>infeasible</b>; it is a defensive guard and is recorded as INC-10. Writing the branch-gap tests also found a real
+behaviour worth documenting: "latest attempt counts" means that a later worse grade can cancel an earlier pass
+(TC-STR-BR-09, TC-STR-BR-10; open question INC-09).</p>
+
+<h3>MC/DC</h3>
+<table>
+<caption>Table 4.5 MC/DC for HoldPolicy: F ∨ R ∨ (A ∧ ¬P)</caption>
+<thead><tr><th>Test</th><th>F</th><th>R</th><th>A</th><th>P</th><th>Blocked</th><th>Independence pair shown</th></tr></thead>
+<tbody>
+<tr><td>T1 (MCDC-01)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>false</td><td>baseline</td></tr>
+<tr><td>T2 (MCDC-02)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>true</td><td>F: T1–T2</td></tr>
+<tr><td>T3 (MCDC-03)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>true</td><td>R: T1–T3</td></tr>
+<tr><td>T4 (MCDC-04)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>true</td><td>A: T1–T4</td></tr>
+<tr><td>T5 (MCDC-05)</td><td>0</td><td>0</td><td>1</td><td>1</td><td>false</td><td>P: T4–T5</td></tr>
+</tbody></table>
+<table>
+<caption>Table 4.6 MC/DC for TimeSlot.overlaps: sameDay ∧ s1 &lt; e2 ∧ s2 &lt; e1</caption>
+<thead><tr><th>Test</th><th>Slots</th><th>sameDay</th><th>s1 &lt; e2</th><th>s2 &lt; e1</th><th>Overlap</th><th>Pair</th></tr></thead>
+<tbody>
+<tr><td>O1 (MCDC-06)</td><td>MON 09:00–10:00 / MON 09:30–10:30</td><td>T</td><td>T</td><td>T</td><td>true</td><td>baseline</td></tr>
+<tr><td>O2 (MCDC-07)</td><td>MON 09:00–10:00 / TUE 09:30–10:30</td><td>F</td><td>T</td><td>T</td><td>false</td><td>sameDay: O1–O2</td></tr>
+<tr><td>O3 (MCDC-08)</td><td>MON 10:30–11:00 / MON 09:30–10:30</td><td>T</td><td>F</td><td>T</td><td>false</td><td>s1 &lt; e2: O1–O3</td></tr>
+<tr><td>O4 (MCDC-09)</td><td>MON 09:00–10:00 / MON 10:00–11:00</td><td>T</td><td>T</td><td>F</td><td>false</td><td>s2 &lt; e1: O1–O4</td></tr>
+</tbody></table>
+
+<h3>Data-flow testing (all-uses) of GpaCalculator.calculate</h3>
+<table>
+<caption>Table 4.7 Definition–use pairs (line numbers of GpaCalculator.java) and covering tests</caption>
+<thead><tr><th>Variable</th><th>Definition (line)</th><th>Use (line)</th><th>Covered by</th></tr></thead>
+<tbody>
+<tr><td>latest</td><td>22 (new map)</td><td>24 get, 29 isEmpty, 34 values</td><td>DF-01 (empty → 29 true), DF-02 (24, 29 false, 34)</td></tr>
+<tr><td>latest</td><td>26 (put, previous == null)</td><td>24 next iteration, 29, 34</td><td>DF-03 (several courses)</td></tr>
+<tr><td>latest</td><td>26 (put, newer attempt replaces)</td><td>24, 34</td><td>DF-04 (retake after original)</td></tr>
+<tr><td>previous</td><td>24</td><td>25 (null / attempt comparison true / false)</td><td>DF-02 (null), DF-04 (true), DF-05 (false: older attempt listed later)</td></tr>
+<tr><td>totalPoints</td><td>32 (ZERO)</td><td>39 (first iteration)</td><td>DF-02</td></tr>
+<tr><td>totalPoints</td><td>39 (loop)</td><td>39 (next iteration), 42 (divide)</td><td>DF-03, DF-04, DF-05, DF-07</td></tr>
+<tr><td>totalCredits</td><td>33 (0)</td><td>40 (first iteration)</td><td>DF-02</td></tr>
+<tr><td>totalCredits</td><td>40 (loop)</td><td>40 (next iteration), 42</td><td>DF-03, DF-07</td></tr>
+<tr><td>course</td><td>35 (lookup)</td><td>38, 40 – or exception if missing</td><td>DF-02; DF-06 (missing course)</td></tr>
+<tr><td>result</td><td>42 (divide, HALF_UP)</td><td>43 return</td><td>DF-02..05; DF-07 (2.025 → 2.03)</td></tr>
+</tbody></table>
+<p>All 7 data-flow tests passed, including the specification oracles 2.35 and 2.95 (retake of PHYS1001).</p>
+
+<h2>4.3 Model-based testing</h2>
+<p>The behaviour of one (student, section) pair is modelled as the state machine in Figure 2. NONE means "no entry".</p>
+<figure>
+<svg width="660" height="430" viewBox="0 0 660 430" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12355b"/></marker></defs>
+  <g fill="#e6edf4" stroke="#12355b" stroke-width="1.4">
+    <rect x="10" y="190" width="120" height="44" rx="22"/>
+    <rect x="260" y="80" width="140" height="44" rx="22"/>
+    <rect x="260" y="320" width="140" height="44" rx="22"/>
+    <rect x="510" y="80" width="140" height="44" rx="22"/>
+    <rect x="470" y="320" width="180" height="44" rx="22"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" fill="#12355b" font-size="11">
+    <text x="70" y="216">NONE</text><text x="330" y="106">ENROLLED</text><text x="330" y="346">WAITLISTED</text>
+    <text x="580" y="106">DROPPED</text><text x="560" y="346">REMOVED_FROM_WAITLIST</text>
+  </g>
+  <g stroke="#12355b" stroke-width="1.2" fill="none" marker-end="url(#a2)">
+    <path d="M118 198 L268 118"/>
+    <path d="M118 226 L268 326"/>
+    <path d="M45 190 C 30 140, 110 140, 95 190"/>
+    <path d="M400 94 L510 94"/>
+    <path d="M510 112 L400 112"/>
+    <path d="M305 80 C 290 30, 370 30, 355 80"/>
+    <path d="M318 320 L318 124"/>
+    <path d="M395 326 L545 124"/>
+    <path d="M400 350 L470 350"/>
+    <path d="M305 364 C 290 414, 370 414, 355 364"/>
+    <path d="M555 80 C 540 30, 620 30, 605 80"/>
+    <path d="M490 320 L372 124"/>
+  </g>
+  <g fill="#12355b" font-size="9.8" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">
+    <text x="150" y="158">T1 register [seat free]</text>
+    <text x="120" y="292">T2 register [full, wl space]</text>
+    <text x="8" y="128">T3 register [all full] / T11 drop</text>
+    <text x="408" y="88">T4 drop (+ promotion)</text>
+    <text x="414" y="128">T8 register [seat free]</text>
+    <text x="290" y="28">T9 register / ALREADY_REG.</text>
+    <text x="230" y="240">T6 promoted</text>
+    <text x="482" y="182">T5 drop</text>
+    <text x="398" y="378">T7 skipped</text>
+    <text x="268" y="425">T10 register / ALREADY_REG.</text>
+    <text x="520" y="28">T12 drop / NOT_REGISTERED</text>
+    <text x="455" y="232">T13 register</text>
+  </g>
+</svg>
+<figcaption>Figure 2. State machine of one (student, section) pair. Self-loops are rejected requests that do not change the state.</figcaption>
+</figure>
+<table>
+<caption>Table 4.8 Transitions, coverage and tests (all passed)</caption>
+<thead><tr><th>ID</th><th>From</th><th>Event [guard]</th><th>To</th><th>Result</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>NONE</td><td>register [seat free, rules pass]</td><td>ENROLLED</td><td>ENROLLED</td><td>MBT-01</td></tr>
+<tr><td>T2</td><td>NONE</td><td>register [full, wl space]</td><td>WAITLISTED</td><td>WAITLISTED(1)</td><td>MBT-02</td></tr>
+<tr><td>T3</td><td>NONE</td><td>register [full, wl full]</td><td>NONE</td><td>SECTION_FULL</td><td>MBT-03</td></tr>
+<tr><td>T4</td><td>ENROLLED</td><td>drop</td><td>DROPPED</td><td>DROPPED + promotion</td><td>MBT-04</td></tr>
+<tr><td>T5</td><td>WAITLISTED</td><td>drop</td><td>DROPPED</td><td>DROPPED</td><td>MBT-05</td></tr>
+<tr><td>T6</td><td>WAITLISTED</td><td>seat freed [eligible]</td><td>ENROLLED</td><td>promoted</td><td>MBT-06</td></tr>
+<tr><td>T7</td><td>WAITLISTED</td><td>seat freed [conflict / over limit]</td><td>REMOVED_FROM_WAITLIST</td><td>skipped</td><td>MBT-07, MBT-08</td></tr>
+<tr><td>T8</td><td>DROPPED</td><td>register [seat free]</td><td>ENROLLED</td><td>ENROLLED</td><td>MBT-09</td></tr>
+<tr><td>T9</td><td>ENROLLED</td><td>register</td><td>ENROLLED</td><td>ALREADY_REGISTERED</td><td>MBT-10</td></tr>
+<tr><td>T10</td><td>WAITLISTED</td><td>register</td><td>WAITLISTED</td><td>ALREADY_REGISTERED</td><td>MBT-11</td></tr>
+<tr><td>T11</td><td>NONE</td><td>drop</td><td>NONE</td><td>NOT_REGISTERED</td><td>MBT-12</td></tr>
+<tr><td>T12</td><td>DROPPED</td><td>drop</td><td>DROPPED</td><td>NOT_REGISTERED</td><td>MBT-13</td></tr>
+<tr><td>T13</td><td>REMOVED_FROM_WAITLIST</td><td>register [seat free]</td><td>ENROLLED</td><td>ENROLLED</td><td>MBT-14</td></tr>
+</tbody></table>
+<p><b>Coverage achieved:</b> all 5 states (one path visits every state, MBT-15), all 13 transitions (100 %
+all-transitions), 4 transition pairs (T2→T6, T2→T7, T4→T8, T6→T4; MBT-16..19), a sneak path (drop in
+REMOVED_FROM_WAITLIST → NOT_REGISTERED, MBT-20) and FIFO promotion that skips an ineligible head (MBT-21).</p>
+<p><b>Random walks against a reference model (TC-MBT-22).</b> <code>support/ReferenceModel</code> is an independent
+implementation of the capacity and FIFO rules only (two lists). 200 walks × 30
+steps with fixed seeds 1..200 = 6000 random register/drop steps (4 students, capacity 2,
+waitlist 2). After every step the outcome, reason, waitlist position, promoted student, enrolled list and waitlist
+of the SUT were equal to the model, and INV-1..INV-7 held. Observed outcomes: ENROLLED 1060,
+WAITLISTED 670, DROPPED 1337 (with 370
+automatic promotions), ALREADY_REGISTERED 1273, NOT_REGISTERED
+1660. SECTION_FULL is unreachable in this configuration (4 students, 4 places;
+INC-03) and is covered by the bounded exploration in Section 3.1, which reached 32
+distinct states in 55986 sequences.</p>
+
+<h2>4.4 Combinatorial testing</h2>
+<table>
+<caption>Table 4.9 Input factors of register()</caption>
+<thead><tr><th>Factor</th><th>Levels</th><th class="n">#</th></tr></thead>
+<tbody>
+<tr><td>F1 Period</td><td>BEFORE_OPEN, OPEN, AFTER_CLOSE</td><td class="n">3</td></tr>
+<tr><td>F2 Hold</td><td>NONE, FINANCIAL, REGISTRAR, ADVISOR_NO_APPROVAL, ADVISOR_APPROVED</td><td class="n">5</td></tr>
+<tr><td>F3 Prerequisite</td><td>NONE_REQUIRED, MET, NOT_MET</td><td class="n">3</td></tr>
+<tr><td>F4 GPA band</td><td>NEW, PROBATION, NORMAL, HIGH, HONOR</td><td class="n">5</td></tr>
+<tr><td>F5 Load before</td><td>LOW (3 cr), NEAR_LIMIT (limit − 2 cr; the 3-cr target then exceeds)</td><td class="n">2</td></tr>
+<tr><td>F6 Time conflict</td><td>NO, YES</td><td class="n">2</td></tr>
+<tr><td>F7 Section state</td><td>SEATS, FULL_WL_OPEN, FULL_WL_FULL</td><td class="n">3</td></tr>
+</tbody></table>
+<p>Exhaustive testing needs 3·5·3·5·2·2·3 = <b>2,700</b> combinations. One combination is infeasible – a NEW student has
+no completed courses, so a prerequisite cannot be MET – which removes 180 combinations and 1 of the 222 level pairs
+(constraint, also written in the included PICT model). A deterministic AETG-style greedy generator (seed 4013)
+produced a covering array of <b>26 rows</b> (the theoretical minimum is 5 × 5 = 25, the product of the
+two largest factors). <code>PairwiseCoverageTest</code> proves that all 221 feasible pairs are covered, that no row
+violates the constraint and that the CSV is reproducible. <code>RegisterPairwiseTest</code> builds a fixture for each
+row and compares the SUT with an oracle that knows only the factor levels and the precedence of §2.2; all
+26 rows passed after incident INC-02 (a fixture defect) was fixed.</p>
+<table class="small"><thead><tr><th>#</th><th>period</th><th>hold</th><th>prerequisite</th><th>gpaBand</th><th>load</th><th>timeConflict</th><th>sectionState</th><th>Oracle</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>OPEN</td><td>FINANCIAL</td><td>NONE_REQUIRED</td><td>NEW</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>HOLD_ACTIVE</b></td></tr>
+<tr><td class="n">2</td><td>BEFORE_OPEN</td><td>REGISTRAR</td><td>NOT_MET</td><td>NORMAL</td><td>LOW</td><td>YES</td><td>SEATS</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">3</td><td>AFTER_CLOSE</td><td>FINANCIAL</td><td>MET</td><td>PROBATION</td><td>LOW</td><td>NO</td><td>FULL_WL_FULL</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">4</td><td>AFTER_CLOSE</td><td>NONE</td><td>NOT_MET</td><td>HIGH</td><td>NEAR_LIMIT</td><td>NO</td><td>SEATS</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">5</td><td>BEFORE_OPEN</td><td>ADVISOR_NO_APPROVAL</td><td>NONE_REQUIRED</td><td>HONOR</td><td>LOW</td><td>NO</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">6</td><td>BEFORE_OPEN</td><td>ADVISOR_APPROVED</td><td>MET</td><td>HIGH</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_FULL</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">7</td><td>OPEN</td><td>ADVISOR_APPROVED</td><td>NOT_MET</td><td>NEW</td><td>LOW</td><td>NO</td><td>SEATS</td><td><b>PREREQUISITE_NOT_MET</b></td></tr>
+<tr><td class="n">8</td><td>OPEN</td><td>REGISTRAR</td><td>NONE_REQUIRED</td><td>NORMAL</td><td>NEAR_LIMIT</td><td>NO</td><td>FULL_WL_FULL</td><td><b>HOLD_ACTIVE</b></td></tr>
+<tr><td class="n">9</td><td>OPEN</td><td>ADVISOR_NO_APPROVAL</td><td>MET</td><td>PROBATION</td><td>NEAR_LIMIT</td><td>YES</td><td>SEATS</td><td><b>HOLD_ACTIVE</b></td></tr>
+<tr><td class="n">10</td><td>AFTER_CLOSE</td><td>REGISTRAR</td><td>MET</td><td>HONOR</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">11</td><td>BEFORE_OPEN</td><td>NONE</td><td>NOT_MET</td><td>PROBATION</td><td>LOW</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">12</td><td>AFTER_CLOSE</td><td>ADVISOR_APPROVED</td><td>NONE_REQUIRED</td><td>NORMAL</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">13</td><td>OPEN</td><td>NONE</td><td>NOT_MET</td><td>HONOR</td><td>LOW</td><td>YES</td><td>FULL_WL_FULL</td><td><b>PREREQUISITE_NOT_MET</b></td></tr>
+<tr><td class="n">14</td><td>AFTER_CLOSE</td><td>ADVISOR_NO_APPROVAL</td><td>NOT_MET</td><td>NEW</td><td>LOW</td><td>YES</td><td>FULL_WL_FULL</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">15</td><td>BEFORE_OPEN</td><td>FINANCIAL</td><td>NOT_MET</td><td>HONOR</td><td>NEAR_LIMIT</td><td>YES</td><td>SEATS</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">16</td><td>OPEN</td><td>REGISTRAR</td><td>NONE_REQUIRED</td><td>HIGH</td><td>LOW</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>HOLD_ACTIVE</b></td></tr>
+<tr><td class="n">17</td><td>BEFORE_OPEN</td><td>NONE</td><td>NONE_REQUIRED</td><td>NEW</td><td>NEAR_LIMIT</td><td>YES</td><td>SEATS</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">18</td><td>BEFORE_OPEN</td><td>NONE</td><td>MET</td><td>NORMAL</td><td>NEAR_LIMIT</td><td>NO</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">19</td><td>BEFORE_OPEN</td><td>ADVISOR_APPROVED</td><td>NONE_REQUIRED</td><td>PROBATION</td><td>NEAR_LIMIT</td><td>NO</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">20</td><td>AFTER_CLOSE</td><td>REGISTRAR</td><td>NONE_REQUIRED</td><td>NEW</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">21</td><td>AFTER_CLOSE</td><td>ADVISOR_NO_APPROVAL</td><td>MET</td><td>HIGH</td><td>LOW</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">22</td><td>OPEN</td><td>FINANCIAL</td><td>MET</td><td>NORMAL</td><td>LOW</td><td>YES</td><td>SEATS</td><td><b>HOLD_ACTIVE</b></td></tr>
+<tr><td class="n">23</td><td>BEFORE_OPEN</td><td>ADVISOR_NO_APPROVAL</td><td>NONE_REQUIRED</td><td>NORMAL</td><td>LOW</td><td>YES</td><td>SEATS</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">24</td><td>AFTER_CLOSE</td><td>FINANCIAL</td><td>NONE_REQUIRED</td><td>HIGH</td><td>LOW</td><td>YES</td><td>FULL_WL_FULL</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">25</td><td>BEFORE_OPEN</td><td>REGISTRAR</td><td>NONE_REQUIRED</td><td>PROBATION</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_OPEN</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+<tr><td class="n">26</td><td>AFTER_CLOSE</td><td>ADVISOR_APPROVED</td><td>MET</td><td>HONOR</td><td>NEAR_LIMIT</td><td>YES</td><td>FULL_WL_FULL</td><td><b>REGISTRATION_CLOSED</b></td></tr>
+</tbody></table>
+
+<p><b>Why pairwise:</b> interaction failures are usually triggered by one or two factors (Kuhn et al., 2004), so
+26 tests (about 1 % of 2,700) cover all two-factor interactions. <b>Limitations:</b> three-way
+interactions are not guaranteed (INC-12). More important, the oracle outcomes of the array are
+REGISTRATION_CLOSED 19, HOLD_ACTIVE 5, PREREQUISITE_NOT_MET 2. Because the period check has the highest precedence, in 19 of the
+26 rows every other factor is <i>masked</i>: the pair is present in the input but has no effect on the
+result, and no row reaches the later outcomes (TIME_CONFLICT, CREDIT_LIMIT_EXCEEDED, WAITLISTED, ENROLLED). The pairwise
+suite therefore mainly checks the early rules and the fixture; the interaction of the later rules is covered by the
+precedence tables of DT-2 (all 45 pairs). A constrained array with the period fixed to OPEN would remove this masking
+(recommendation 6).</p>
+
+<h2>4.5 Property-based testing</h2>
+<table>
+<caption>Table 4.10 Properties (jqwik 1.10.2)</caption>
+<thead><tr><th>ID</th><th>Property</th><th class="n">Tries</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>PBT-01</td><td>Random register/drop sequences on generated worlds keep INV-1..INV-7 (tag slow)</td><td class="n">200</td><td>passed</td></tr>
+<tr><td>PBT-02</td><td>Register immediately followed by drop does not change any other student's state</td><td class="n">200</td><td>passed</td></tr>
+<tr><td>PBT-03</td><td>Overlap is symmetric: a.overlaps(b) = b.overlaps(a)</td><td class="n">1,000</td><td>passed</td></tr>
+<tr><td>PBT-04</td><td>Every slot overlaps itself and never overlaps a slot on another day</td><td class="n">300</td><td>passed</td></tr>
+<tr><td>PBT-05</td><td>Tuition is monotonic in credits for a fixed scholarship</td><td class="n">500</td><td>passed</td></tr>
+<tr><td>PBT-06</td><td>Tuition ≥ 500.00 when credits &gt; 0, never negative, never above 28,500.00, scale 2</td><td class="n">500</td><td>passed</td></tr>
+<tr><td>PBT-07</td><td>GPA is empty only for an empty transcript, otherwise within [0.00, 4.00]</td><td class="n">500</td><td>passed</td></tr>
+<tr><td>PBT-08</td><td>Permuting the transcript does not change the GPA</td><td class="n">500</td><td><b>failed in the first run → INC-05 (real defect)</b>; passed after the fix</td></tr>
+</tbody></table>
+
+<h2>4.6 Mutation testing</h2>
+<div class="box"><b>Status: configured, not executed.</b> No mutation score is reported in this document,
+because no PIT run completed in the environment where the report was generated.</div>
+<p><b>What was prepared.</b> <code>pom.xml</code> configures PIT 1.30.2 with the JUnit 5 plugin 1.2.3, the
+<i>STRONGER</i> mutator group (conditionals boundary, negate conditionals, math, increments, return values,
+void method calls, remove conditionals, switch mutations), target classes <code>edu.sen4013.crs.*</code> without
+<code>Main</code> and the demo package, HTML and XML output, and the slow-tagged tests excluded so that every
+mutant runs the fast suite. The GitHub Actions job <code>mutation-testing</code> runs the same goal on
+<code>main</code> or on demand and uploads <code>target/pit-reports</code>.</p>
+<p><b>What happened.</b> The goal <code>mvn org.pitest:pitest-maven:mutationCoverage</code> was started several
+times. PIT first failed while writing a temporary JAR (fixed by pointing <code>java.io.tmpdir</code> to a writable
+folder), then in its coverage stage with <code>Operation not permitted</code>: PIT starts separate "minion" JVMs
+and talks to them through a local socket, and the sandbox in which the AI agent ran the build does not allow
+binding a local port. This is a limitation of the execution environment, not of the SUT or of the tests; it is
+logged as INC-13.</p>
+<p><b>How to complete it.</b> Run the goal on a normal developer machine or let the CI job run; then
+<code>java scripts/Summarize.java</code> reads <code>target/pit-reports/mutations.xml</code> and replaces this
+section with the measured tables (score, test strength, per class, surviving mutants). The planned procedure is:
+keep the first report as <code>docs/results/runs/pit-before-mutations.xml</code>, classify each surviving mutant
+as equivalent or as a test gap, add tests for the gaps, and run PIT again to report the before/after scores.</p>
+<p><b>What can be said without PIT.</b> Line and branch coverage are 100.0 % and 99.6 %, but coverage only shows
+that code was executed, not that a fault would be noticed (Inozemtseva &amp; Holmes, 2014). The boundary tests
+check both sides of every relational operator in the rules (e.g. limit and limit + 1 credits, closeAt and closeAt
++ 1 minute), which is exactly what the conditionals-boundary mutator attacks, and almost all assertions compare
+exact values (outcome, reason, position, BigDecimal amounts) rather than "not null". These are reasons to expect a
+high score, <b>not a measurement</b>.</p>
+
+
+<h2>4.7 Regression testing and CI</h2>
+<p>The Git history has the tags <code>v1.0-initial</code> (first full run) and <code>v1.1-after-vv</code> (after all
+fixes). Table 4.11 compares the two runs; the failing test cases of the first run are listed below the table.</p>
+<div class="cap">Table 4.11 First full run compared with the final run (surefire XML of both runs)</div>
+<table><thead><tr><th>Run</th><th>Executions</th><th>Passed</th><th>Failed / error</th></tr></thead><tbody>
+<tr><td>v1.0-initial (first full run)</td><td class="n">306</td><td class="n">295</td><td class="n">11</td></tr>
+<tr><td>v1.1-after-vv (final run)</td><td class="n">335</td><td class="n">335</td><td class="n">0</td></tr>
+</tbody></table>
+
+<p>Failures and errors of the first full run (v1.0-initial):</p>
+<ul>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [10] AFTER_CLOSE,REGISTRAR,MET,HONOR,NEAR_LIMIT,YES,FULL_WL_OPEN</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [11] BEFORE_OPEN,NONE,NOT_MET,PROBATION,LOW,YES,FULL_WL_OPEN</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [13] OPEN,NONE,NOT_MET,HONOR,LOW,YES,FULL_WL_FULL</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [14] AFTER_CLOSE,ADVISOR_NO_APPROVAL,NOT_MET,NEW,LOW,YES,FULL_WL_FULL</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [18] BEFORE_OPEN,NONE,MET,NORMAL,NEAR_LIMIT,NO,FULL_WL_OPEN</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [21] AFTER_CLOSE,ADVISOR_NO_APPROVAL,MET,HIGH,LOW,YES,FULL_WL_OPEN</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [26] AFTER_CLOSE,ADVISOR_APPROVED,MET,HONOR,NEAR_LIMIT,YES,FULL_WL_FULL</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [3] AFTER_CLOSE,FINANCIAL,MET,PROBATION,LOW,NO,FULL_WL_FULL</li>
+<li>FAILED - <code>RegisterPairwiseTest</code> TC-CMB-04: pairwise row gives the oracle outcome [6] BEFORE_OPEN,ADVISOR_APPROVED,MET,HIGH,NEAR_LIMIT,YES,FULL_WL_FULL</li>
+<li>ERROR - <code>BoundedStateExplorationTest</code> TC-MBT-23: all action sequences up to depth 6 keep INV-1..7 (bounded exhaustive exploration)</li>
+<li>ERROR - <code>RandomWalkModelTest</code> TC-MBT-22: 200 seeded random walks x 30 steps agree with the reference model and keep INV-1..7</li>
+</ul>
+
+<p>Note that the v1.0 run had fewer executions because the jqwik property classes were silently not executed (INC-04);
+the final run includes them, the 7 regression tests and the 14 branch-gap tests. Every resolved
+incident has a permanent test tagged <code>regression</code> (TC-REG-INC-01..05). The GitHub Actions workflow
+<code>.github/workflows/ci.yml</code> runs <code>mvn -B clean verify</code> (all tests plus the JaCoCo gate) and the CLI
+demo on every push and pull request with Temurin 17, uploads the JaCoCo and surefire reports, and has a second job
+that runs PIT on pushes to <code>main</code> or on demand.</p>
+
+<h2>4.8 Summary</h2>
+<div class="cap">Table 4.12 Test-case IDs and executions per technique (final run)</div>
+<table><thead><tr><th>Technique</th><th>Group</th><th>Test-case IDs</th><th>Executions</th><th>Passed</th><th>Failed / error</th></tr></thead><tbody>
+<tr><td>Functional - equivalence partitioning</td><td>TC-FUN-EP</td><td class="n">32</td><td class="n">56</td><td class="n">56</td><td class="n">0</td></tr>
+<tr><td>Functional - boundary value analysis</td><td>TC-FUN-BVA</td><td class="n">23</td><td class="n">74</td><td class="n">74</td><td class="n">0</td></tr>
+<tr><td>Functional - decision tables</td><td>TC-FUN-DT</td><td class="n">11</td><td class="n">99</td><td class="n">99</td><td class="n">0</td></tr>
+<tr><td>Validation - acceptance / use-case scenarios</td><td>TC-FUN-UC</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">0</td></tr>
+<tr><td>Structural - MC/DC</td><td>TC-STR-MCDC</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">0</td></tr>
+<tr><td>Structural - data-flow (all-uses)</td><td>TC-STR-DF</td><td class="n">7</td><td class="n">7</td><td class="n">7</td><td class="n">0</td></tr>
+<tr><td>Structural - branch-gap tests (after JaCoCo)</td><td>TC-STR-BR</td><td class="n">14</td><td class="n">14</td><td class="n">14</td><td class="n">0</td></tr>
+<tr><td>Model-based testing (state machine, random walk, bounded exploration)</td><td>TC-MBT</td><td class="n">23</td><td class="n">23</td><td class="n">23</td><td class="n">0</td></tr>
+<tr><td>Combinatorial (pairwise)</td><td>TC-CMB</td><td class="n">4</td><td class="n">29</td><td class="n">29</td><td class="n">0</td></tr>
+<tr><td>Property-based testing (jqwik)</td><td>TC-PBT</td><td class="n">8</td><td class="n">8</td><td class="n">8</td><td class="n">0</td></tr>
+<tr><td>Regression (one per resolved incident)</td><td>TC-REG</td><td class="n">7</td><td class="n">7</td><td class="n">7</td><td class="n">0</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">147</td><td class="n">335</td><td class="n">335</td><td class="n">0</td></tr></tbody></table>
+
+<table>
+<caption>Table 4.13 Defects found per technique</caption>
+<thead><tr><th>Technique</th><th>Incidents found</th></tr></thead>
+<tbody>
+<tr><td>Property-based testing</td><td>INC-05 (SUT defect: GPA depended on input order)</td></tr>
+<tr><td>Combinatorial testing</td><td>INC-02 (fixture defect); INC-12 (masking found when reviewing the oracle column)</td></tr>
+<tr><td>Model-based testing</td><td>INC-01 (harness defect), INC-03 (wrong coverage expectation)</td></tr>
+<tr><td>Test-count review of the first run</td><td>INC-04 (property tests not executed)</td></tr>
+<tr><td>Structural analysis / validation review</td><td>INC-09, INC-10 (open question, infeasible branch)</td></tr>
+<tr><td>Static analysis</td><td>INC-11 (accepted finding)</td></tr>
+<tr><td>Mutation testing (attempted)</td><td>INC-13 (could not run in the generation environment)</td></tr>
+<tr><td>Functional (EP, BVA, DT) and acceptance tests</td><td>no failure – all passed in the first run</td></tr>
+</tbody></table>
+
+<!-- ============================================================ 5 -->
+<h1 id="s5">5 Test Incidents</h1>
+<p>Incidents use IEEE 829-style fields (IEEE, 2008). They are real: no fault was inserted on purpose. The full log is
+<code>docs/incidents.md</code>.</p>
+<h2>5.1 Resolved incidents</h2>
+<table class="small">
+<thead><tr><th>ID</th><th>Test case / requirement</th><th>Expected</th><th>Actual</th><th>Severity</th><th>Root cause</th><th>Fix (commit) / regression test</th></tr></thead>
+<tbody>
+<tr><td>INC-01</td><td>TC-MBT-22, TC-MBT-23 / INV-1..7</td><td>Invariant check passes with an empty waitlist</td><td>IllegalArgumentException from AssertJ (2 errors)</td><td>Minor (harness)</td><td><code>doesNotContainAnyElementsOf</code> rejects an empty list</td><td>78096e4 – <code>noneMatch</code>; TC-REG-INC-01</td></tr>
+<tr><td>INC-02</td><td>TC-CMB-04 (9 rows) / BR-09, BR-12</td><td>Oracle outcome</td><td>Set-up registration of the section occupant rejected (9 failures)</td><td>Minor (fixture)</td><td>Occupants did not have the prerequisite of the target course</td><td>78096e4 – occupants pass PRE; TC-REG-INC-02</td></tr>
+<tr><td>INC-03</td><td>TC-MBT-22 / BR-12</td><td>All outcomes reached</td><td>SUT = model in all 6,000 steps, SECTION_FULL never reached</td><td>Minor (oracle)</td><td>4 students, 4 places: SECTION_FULL unreachable</td><td>78096e4 – assertion corrected; TC-REG-INC-03</td></tr>
+<tr><td>INC-04</td><td>TC-PBT-01..08</td><td>Property tests executed</td><td>0 executed – 5 classes silently skipped</td><td>Major (build config)</td><td>Surefire default includes do not match <code>*Properties</code></td><td>78096e4 – include pattern; TC-REG-INC-04</td></tr>
+<tr><td>INC-05</td><td>TC-PBT-08 / BR-18, BR-07, BR-09</td><td>GPA independent of transcript order</td><td>Same course and attempt twice (AA, BA): GPA 4.00 or 3.50 depending on order</td><td>Major (SUT / spec gap)</td><td>Ties of the attempt number were undefined; the first record silently won</td><td>f1ee1f0 – DV-08 rejects duplicate (course, attempt); TC-REG-INC-05a..c</td></tr>
+</tbody></table>
+<h2>5.2 Unresolved incidents and known limitations</h2>
+<table class="small">
+<thead><tr><th>ID</th><th>Observation</th><th>Severity</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td>INC-06</td><td>No concurrency control: two simultaneous registrations for the last seat could both succeed (INV-1). Not tested; the SUT is single-threaded.</td><td>Major</td><td>Transactional seat locking with persistence; concurrency stress test; TLA+ model of the protocol.</td></tr>
+<tr><td>INC-07</td><td>Promotion re-checks only time conflict and credit limit; a hold added after joining the waitlist is ignored (as specified – validation question).</td><td>Minor</td><td>Confirm with the registrar; possibly add BR-04/BR-05 to BR-17.</td></tr>
+<tr><td>INC-08</td><td>No persistence, no corequisites or OR-prerequisites.</td><td>Minor</td><td>Prerequisite expression tree; database repository with contract tests.</td></tr>
+<tr><td>INC-09</td><td>Latest attempt counts, so CC followed by a retake with DC allows another registration.</td><td>Minor</td><td>Confirm the grade-replacement policy with the registrar.</td></tr>
+<tr><td>INC-10</td><td>Infeasible branch in the promotion loop guard (1 of 266 branches).</td><td>Minor</td><td>Keep as defensive guard or simplify the loop.</td></tr>
+<tr><td>INC-11</td><td>SpotBugs EI_EXPOSE_REP2 (stored injected repositories).</td><td>Minor</td><td>Accepted by design; exclude filter with justification if SpotBugs becomes a CI gate.</td></tr>
+<tr><td>INC-12</td><td>The pairwise array does not guarantee three-way interactions, and 19 of 26 rows are masked by the period rule (Section 4.4).</td><td>Minor</td><td>Second array with period = OPEN; 3-way arrays for period × hold × section state.</td></tr>
+<tr><td>INC-13</td><td>PIT mutation testing is configured (pom.xml, CI job) but could not be executed in the environment where this report was generated: the sandbox denies the local socket that PIT uses to talk to its minion JVMs ("Operation not permitted"). No mutation score is reported.</td><td>Major (V&amp;V gap)</td><td>Run <code>mvn org.pitest:pitest-maven:mutationCoverage</code> on a normal machine or in the CI job, analyse survivors, add tests, re-run.</td></tr>
+</tbody></table>
+
+<!-- ============================================================ 6 -->
+<h1 id="s6">6 Recommendations</h1>
+<p>The recommendations are ordered by priority (risk reduced per unit of effort).</p>
+<ol>
+<li><b>Persistence with transactional seat locking</b> (INC-06). Registration day is a burst of concurrent requests for
+the last seats; add a database with optimistic locking and a concurrency stress test, and specify the
+seat/waitlist protocol in TLA+ and check it with TLC before implementing it.</li>
+<li><b>Complete mutation testing</b> (INC-13): run PIT outside the sandbox, analyse the surviving mutants, add tests and
+report the before/after score; then keep it in CI with a threshold (<code>mutationThreshold</code>) so the adequacy of
+the suite cannot silently decay.</li>
+<li><b>Clarify the open validation questions</b> (INC-07, INC-09) with the registrar and the finance office and turn
+the answers into new business rules and tests.</li>
+<li><b>REST API with contract tests</b> (e.g. REST Assured for the provider, consumer-driven contracts for a front end), so
+the rule precedence and the rejection reasons become a stable, tested interface.</li>
+<li><b>Richer prerequisite logic</b> (OR-prerequisites, corequisites) with new decision tables and MC/DC on the new
+compound conditions (INC-08).</li>
+<li><b>Better combinatorial design:</b> a second covering array with the period fixed to OPEN (and holds mostly NONE) so that
+the later rules are not masked, and three-way arrays for the highest-risk factors with PICT or NIST ACTS (INC-12).</li>
+<li><b>Performance and load testing</b> (JMeter, Gatling or k6) for registration-day load, with response-time
+requirements agreed with stakeholders.</li>
+<li><b>Accessibility and UI testing</b> (e.g. Playwright, automated accessibility checks) if a web interface is added.</li>
+<li><b>AI-assisted test generation with human review.</b> Use AI tools to propose tests, but keep the oracle under human
+control and accept generated tests only if they pass, are stable and raise coverage or mutation score. In this project the tests generated with Claude Code were
+accepted only after they passed in a real run and their failures were analysed (Chapter 5).</li>
+</ol>
+
+<!-- ============================================================ 7 -->
+<h1 id="s7">7 Conclusion</h1>
+<p>CRS was verified with a combination of black-box techniques (equivalence partitioning, boundary value analysis,
+decision tables), white-box techniques (statement/branch coverage, MC/DC, data-flow), model-based testing (state
+machine, random walks against a reference model, bounded exhaustive exploration), pairwise combinatorial testing,
+property-based testing, static analysis, and regression testing in CI; mutation testing was configured but could not be
+executed in the environment used (INC-13). It was validated with stakeholder scenarios and a scripted demo on realistic
+data.</p>
+<div class="box">
+<b>Key numbers of the final run:</b> 335 test executions from 147 test-case IDs, 335 passed and
+0 failed · line coverage 100.0 %, branch coverage 99.6 % (one infeasible branch) ·
+mutation testing configured but <b>not executed</b> in this environment (INC-13) · 55986 action sequences explored exhaustively without an
+invariant violation · 6000 random-walk steps equal to the reference model · 26 pairwise rows instead of 2,700 combinations · 5 resolved incidents (1 real SUT defect, 4 test/build
+defects) and 8 documented open issues (INC-06..13).
+</div>
+<p><b>Lessons learned.</b> (1) The most valuable defect was found by a <i>property</i>, not by an example: nobody wrote
+a test with two identical attempt numbers, but "the order of the transcript must not matter" exposed it at once.
+(2) Test code needs verification too – four of the five incidents were in fixtures, harness, oracle or build
+configuration; a quiet one (INC-04) silently removed eight test cases, and only checking the test count revealed it.
+(3) High coverage was reached easily, but it does not show that the assertions are strong; that is why the
+missing mutation run (INC-13) is the most important gap to close. (4) Validation raised questions (holds during promotion, grade replacement) that no amount of verification
+can answer – they need the stakeholders.</p>
+
+<!-- ============================================================ REFERENCES -->
+<h1 id="refs">References</h1>
+<div style="padding-left: 18pt; text-indent: -18pt; font-size: 10.5pt;">
+<p>Ammann, P., &amp; Offutt, J. (2016). <i>Introduction to software testing</i> (2nd ed.). Cambridge University Press.</p>
+<p>Anthropic. (2026a). <i>Claude</i> [Large language model]. https://claude.ai</p>
+<p>Anthropic. (2026b). <i>Claude Code</i> [AI coding tool]. https://claude.com/claude-code</p>
+<p>AssertJ. (n.d.). <i>AssertJ documentation</i>. Retrieved December 11, 2026, from https://assertj.github.io/doc/</p>
+<p>Chilenski, J. J., &amp; Miller, S. P. (1994). Applicability of modified condition/decision coverage to software testing. <i>Software Engineering Journal, 9</i>(5), 193–200. https://doi.org/10.1049/sej.1994.0025</p>
+<p>Claessen, K., &amp; Hughes, J. (2000). QuickCheck: A lightweight tool for random testing of Haskell programs. In <i>Proceedings of the Fifth ACM SIGPLAN International Conference on Functional Programming</i> (pp. 268–279). ACM. https://doi.org/10.1145/351240.351266</p>
+<p>Coles, H., Laurent, T., Henard, C., Papadakis, M., &amp; Ventresque, A. (2016). PIT: A practical mutation testing tool for Java. In <i>Proceedings of the 25th International Symposium on Software Testing and Analysis</i> (pp. 449–452). ACM. https://doi.org/10.1145/2931037.2948707</p>
+<p>GitHub. (n.d.). <i>GitHub Actions documentation</i>. Retrieved December 11, 2026, from https://docs.github.com/en/actions</p>
+<p>IEEE. (2008). <i>IEEE standard for software and system test documentation</i> (IEEE Std 829-2008). https://doi.org/10.1109/IEEESTD.2008.4578383</p>
+<p>Inozemtseva, L., &amp; Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. In <i>Proceedings of the 36th International Conference on Software Engineering</i> (pp. 435–445). ACM. https://doi.org/10.1145/2568225.2568271</p>
+<p>JaCoCo. (n.d.). <i>JaCoCo Java code coverage library: Documentation</i>. Retrieved December 11, 2026, from https://www.jacoco.org/jacoco/trunk/doc/</p>
+<p>Jia, Y., &amp; Harman, M. (2011). An analysis and survey of the development of mutation testing. <i>IEEE Transactions on Software Engineering, 37</i>(5), 649–678. https://doi.org/10.1109/TSE.2010.62</p>
+<p>jqwik. (n.d.). <i>jqwik user guide</i>. Retrieved December 11, 2026, from https://jqwik.net/docs/current/user-guide.html</p>
+<p>JUnit Team. (n.d.). <i>JUnit user guide</i>. Retrieved December 11, 2026, from https://docs.junit.org/current/user-guide/</p>
+<p>Kuhn, D. R., Wallace, D. R., &amp; Gallo, A. M. (2004). Software fault interactions and implications for software testing. <i>IEEE Transactions on Software Engineering, 30</i>(6), 418–421. https://doi.org/10.1109/TSE.2004.24</p>
+<p>Mathur, A. P. (2013). <i>Foundations of software testing</i> (2nd ed.). Pearson Education India.</p>
+<p>Microsoft. (n.d.). <i>PICT: Pairwise independent combinatorial tool</i> [Computer software]. GitHub. Retrieved December 11, 2026, from https://github.com/microsoft/pict</p>
+<p>Pezzè, M., &amp; Young, M. (2008). <i>Software testing and analysis: Process, principles, and techniques</i>. Wiley.</p>
+<p>PIT. (n.d.). <i>PIT mutation testing: Maven quick start</i>. Retrieved December 11, 2026, from https://pitest.org/quickstart/maven/</p>
+<p>Rapps, S., &amp; Weyuker, E. J. (1985). Selecting software test data using data flow information. <i>IEEE Transactions on Software Engineering, SE-11</i>(4), 367–375. https://doi.org/10.1109/TSE.1985.232226</p>
+<p>SpotBugs. (n.d.). <i>SpotBugs manual</i>. Retrieved December 11, 2026, from https://spotbugs.readthedocs.io/en/latest/</p>
+<p>Utting, M., Pretschner, A., &amp; Legeard, B. (2012). A taxonomy of model-based testing approaches. <i>Software Testing, Verification and Reliability, 22</i>(5), 297–312. https://doi.org/10.1002/stvr.456</p>
+</div>
+
+<!-- ============================================================ APPENDICES -->
+<h1 id="appA">Appendix A – Traceability Matrix</h1>
+<p>Each designed test case (ID), the requirements and rules it verifies, the technique, the test method, and the result
+of the final run (passed executions / executions). Generated from <code>docs/traceability-source.txt</code> and the
+surefire XML (147 rows).</p>
+<table class="appx"><thead><tr><th>TC ID</th><th>Requirement / rule</th><th>Technique</th><th>Test class#method</th><th>Last result</th></tr></thead><tbody>
+<tr><td class="id">TC-CMB-01</td><td>BR-03, BR-05, BR-09, BR-10, BR-11, BR-12</td><td>Combinatorial (pairwise)</td><td><code>PairwiseCoverageTest#allPairsCovered</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-CMB-02</td><td>BR-09, BR-18</td><td>Combinatorial (pairwise)</td><td><code>PairwiseCoverageTest#constraintRespected</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-CMB-03</td><td>BR-01..BR-12</td><td>Combinatorial (pairwise)</td><td><code>PairwiseCoverageTest#sizeAndReproducibility</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-CMB-04</td><td>FR-01, FR-03, BR-03, BR-05, BR-09, BR-10, BR-11, BR-12, BR-19</td><td>Combinatorial (pairwise)</td><td><code>RegisterPairwiseTest#pairwiseRow</code></td><td>PASSED (26/26)</td></tr>
+<tr><td class="id">TC-FUN-UC-01</td><td>FR-01, FR-05, FR-06, BR-19, BR-20</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#honorStudentWithFullScholarship</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-02</td><td>FR-01, BR-11, BR-19, BR-20</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#probationStudentLimit</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-03</td><td>FR-02, FR-03, FR-04, BR-12, BR-17, BR-20</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#dropPromotesWaitlistedStudent</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-04</td><td>FR-01, BR-05</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#holds</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-05</td><td>FR-01, BR-10</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#timeConflictAndAlternativeSection</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-06</td><td>FR-01, FR-05, BR-08, BR-18, BR-20</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#newStudent</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-07</td><td>FR-01, BR-07, BR-09</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#retakesAndPrerequisites</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-08</td><td>FR-01..FR-04, FR-07, BR-01..BR-17</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#demoStory</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-UC-09</td><td>FR-07</td><td>Acceptance scenario</td><td><code>AcceptanceScenarioTest#cliRuns</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-01</td><td>BR-03, DV-06</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#registrationWindow</code></td><td>PASSED (4/4)</td></tr>
+<tr><td class="id">TC-FUN-BVA-02</td><td>BR-15, DV-06</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#dropWindow</code></td><td>PASSED (3/3)</td></tr>
+<tr><td class="id">TC-FUN-BVA-03</td><td>BR-15</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#dropBeforeOpen</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-04</td><td>BR-12, INV-1</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#lastSeat</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-05</td><td>FR-03, BR-12</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#firstWaitlistPlace</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-06</td><td>FR-03, BR-12, INV-2</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#lastWaitlistPlace</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-07</td><td>BR-12</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#waitlistFull</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-08</td><td>BR-12</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#noWaitlist</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-09</td><td>BR-11, BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#creditsAtLimit</code></td><td>PASSED (5/5)</td></tr>
+<tr><td class="id">TC-FUN-BVA-10</td><td>BR-11, BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#creditsOverLimit</code></td><td>PASSED (5/5)</td></tr>
+<tr><td class="id">TC-FUN-BVA-11</td><td>BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#gpaBandsUnit</code></td><td>PASSED (8/8)</td></tr>
+<tr><td class="id">TC-FUN-BVA-12</td><td>BR-18, BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#noGpa</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-13</td><td>BR-18, BR-19, FR-05</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#gpaBandsEndToEnd</code></td><td>PASSED (6/6)</td></tr>
+<tr><td class="id">TC-FUN-BVA-14</td><td>BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#roundingAcrossBand</code></td><td>PASSED (6/6)</td></tr>
+<tr><td class="id">TC-FUN-BVA-15</td><td>BR-18, BR-19</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#roundingEndToEnd</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-16</td><td>BR-10, DV-05</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#overlapBoundaries</code></td><td>PASSED (6/6)</td></tr>
+<tr><td class="id">TC-FUN-BVA-17</td><td>BR-10, INV-5</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#touchingSectionsEndToEnd</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-18</td><td>BR-08</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#minYearBoundary</code></td><td>PASSED (3/3)</td></tr>
+<tr><td class="id">TC-FUN-BVA-19</td><td>BR-20</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#tuitionCredits</code></td><td>PASSED (5/5)</td></tr>
+<tr><td class="id">TC-FUN-BVA-20</td><td>BR-20</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#tuitionScholarship</code></td><td>PASSED (4/4)</td></tr>
+<tr><td class="id">TC-FUN-BVA-21</td><td>BR-20, DV-02</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#tuitionInvalidScholarship</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-BVA-22</td><td>BR-20</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#tuitionNegativeCredits</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-BVA-23</td><td>BR-20, FR-06</td><td>Boundary value analysis</td><td><code>BoundaryValueTest#tuitionOracle</code></td><td>PASSED (7/7)</td></tr>
+<tr><td class="id">TC-FUN-DT-01</td><td>BR-05</td><td>Decision table</td><td><code>DecisionTableTest#holdPolicyTable</code></td><td>PASSED (16/16)</td></tr>
+<tr><td class="id">TC-FUN-DT-02</td><td>BR-05</td><td>Decision table</td><td><code>DecisionTableTest#holdPolicyEndToEnd</code></td><td>PASSED (5/5)</td></tr>
+<tr><td class="id">TC-FUN-DT-03</td><td>BR-05, FR-02</td><td>Decision table</td><td><code>DecisionTableTest#holdsDoNotBlockDrop</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-DT-04</td><td>BR-03..BR-12 (order)</td><td>Decision table</td><td><code>DecisionTableTest#namedPrecedence</code></td><td>PASSED (9/9)</td></tr>
+<tr><td class="id">TC-FUN-DT-05</td><td>BR-03..BR-12 (order)</td><td>Decision table</td><td><code>DecisionTableTest#pairPrecedence</code></td><td>PASSED (45/45)</td></tr>
+<tr><td class="id">TC-FUN-DT-06</td><td>BR-03..BR-12</td><td>Decision table</td><td><code>DecisionTableTest#singleFault</code></td><td>PASSED (10/10)</td></tr>
+<tr><td class="id">TC-FUN-DT-07</td><td>FR-01, BR-12</td><td>Decision table</td><td><code>DecisionTableTest#noFault</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-DT-08</td><td>BR-01, BR-02, BR-03</td><td>Decision table</td><td><code>DecisionTableTest#identityPrecedence</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-DT-09</td><td>BR-15, BR-16</td><td>Decision table</td><td><code>DecisionTableTest#dropPrecedence</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-DT-10</td><td>BR-20</td><td>Decision table</td><td><code>DecisionTableTest#tuitionTable</code></td><td>PASSED (9/9)</td></tr>
+<tr><td class="id">TC-FUN-DT-11</td><td>BR-20, FR-06</td><td>Decision table</td><td><code>DecisionTableTest#tuitionUsesEnrolledCreditsOnly</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-01</td><td>DV-01</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validYear</code></td><td>PASSED (4/4)</td></tr>
+<tr><td class="id">TC-FUN-EP-02</td><td>DV-01</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#yearTooLow</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-03</td><td>DV-01</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#yearTooHigh</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-04</td><td>DV-02</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validScholarship</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-05</td><td>DV-02</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#negativeScholarship</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-06</td><td>DV-02</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#scholarshipAbove100</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-07</td><td>DV-03</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validCredits</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-08</td><td>DV-03</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#zeroCredits</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-09</td><td>DV-03</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#tooManyCredits</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-10</td><td>DV-03</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#invalidMinYear</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-11</td><td>DV-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validCapacity</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-12</td><td>DV-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#invalidCapacity</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-13</td><td>DV-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validWaitlistCapacity</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-14</td><td>DV-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#negativeWaitlistCapacity</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-15</td><td>DV-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#sectionWithoutSlots</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-16</td><td>DV-05</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#validSlot</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-17</td><td>DV-05</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#emptySlot</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-18</td><td>DV-05</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#reversedSlot</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-19</td><td>DV-06</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#periodOpenAfterClose</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-20</td><td>DV-06</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#dropDeadlineBeforeClose</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-21</td><td>DV-07</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#attemptZero</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-22</td><td>BR-09</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#prerequisitePassingClass</code></td><td>PASSED (7/7)</td></tr>
+<tr><td class="id">TC-FUN-EP-23</td><td>BR-09</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#prerequisiteFailingClass</code></td><td>PASSED (2/2)</td></tr>
+<tr><td class="id">TC-FUN-EP-24</td><td>BR-07</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#alreadyPassedClass</code></td><td>PASSED (5/5)</td></tr>
+<tr><td class="id">TC-FUN-EP-25</td><td>BR-07</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#retakeAllowedClass</code></td><td>PASSED (4/4)</td></tr>
+<tr><td class="id">TC-FUN-EP-26</td><td>BR-01</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#unknownStudentRegister</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-27</td><td>BR-02</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#unknownSectionRegister</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-28</td><td>BR-13</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#unknownStudentDrop</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-29</td><td>BR-14</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#unknownSectionDrop</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-30</td><td>BR-04</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#inactiveStudent</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-FUN-EP-31</td><td>BR-05</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#inactiveHoldIgnored</code></td><td>PASSED (3/3)</td></tr>
+<tr><td class="id">TC-FUN-EP-32</td><td>BR-16</td><td>Equivalence partitioning</td><td><code>EquivalencePartitioningTest#dropNotRegistered</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-23</td><td>INV-1..INV-7, BR-12, BR-16, BR-17</td><td>Model-based</td><td><code>BoundedStateExplorationTest#exploreAllSequences</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-22</td><td>INV-1..INV-7, FR-03, FR-04, BR-12, BR-17</td><td>Model-based</td><td><code>RandomWalkModelTest#randomWalks</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-01</td><td>FR-01, BR-12</td><td>Model-based</td><td><code>StateMachineTransitionTest#t1</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-02</td><td>FR-03, BR-12</td><td>Model-based</td><td><code>StateMachineTransitionTest#t2</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-03</td><td>BR-12</td><td>Model-based</td><td><code>StateMachineTransitionTest#t3</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-04</td><td>FR-02, FR-04</td><td>Model-based</td><td><code>StateMachineTransitionTest#t4</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-05</td><td>FR-02</td><td>Model-based</td><td><code>StateMachineTransitionTest#t5</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-06</td><td>FR-04, BR-17</td><td>Model-based</td><td><code>StateMachineTransitionTest#t6</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-07</td><td>BR-17, BR-10</td><td>Model-based</td><td><code>StateMachineTransitionTest#t7Conflict</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-08</td><td>BR-17, BR-11</td><td>Model-based</td><td><code>StateMachineTransitionTest#t7OverLimit</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-09</td><td>FR-01</td><td>Model-based</td><td><code>StateMachineTransitionTest#t8</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-10</td><td>BR-06</td><td>Model-based</td><td><code>StateMachineTransitionTest#t9</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-11</td><td>BR-06</td><td>Model-based</td><td><code>StateMachineTransitionTest#t10</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-12</td><td>BR-16</td><td>Model-based</td><td><code>StateMachineTransitionTest#t11</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-13</td><td>BR-16</td><td>Model-based</td><td><code>StateMachineTransitionTest#t12</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-14</td><td>FR-01</td><td>Model-based</td><td><code>StateMachineTransitionTest#t13</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-15</td><td>FR-01..FR-04</td><td>Model-based</td><td><code>StateMachineTransitionTest#allStates</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-16</td><td>FR-03, FR-04</td><td>Model-based</td><td><code>StateMachineTransitionTest#pairT2T6</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-17</td><td>BR-17</td><td>Model-based</td><td><code>StateMachineTransitionTest#pairT2T7</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-18</td><td>FR-01, FR-02</td><td>Model-based</td><td><code>StateMachineTransitionTest#pairT4T8</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-19</td><td>FR-04, BR-17</td><td>Model-based</td><td><code>StateMachineTransitionTest#pairT6T4</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-20</td><td>BR-16</td><td>Model-based</td><td><code>StateMachineTransitionTest#sneakPathDropRemoved</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-MBT-21</td><td>BR-17, INV-7</td><td>Model-based</td><td><code>StateMachineTransitionTest#promotionSkipsIneligibleHead</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-07</td><td>BR-18</td><td>Property-based</td><td><code>GpaProperties#gpaInRange</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-08</td><td>BR-18</td><td>Property-based</td><td><code>GpaProperties#permutationInvariant</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-01</td><td>INV-1..INV-7</td><td>Property-based</td><td><code>InvariantProperties#invariantsAlwaysHold</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-02</td><td>FR-01, FR-02, BR-17</td><td>Property-based</td><td><code>RegisterDropProperties#registerThenDropIsInvisibleToOthers</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-03</td><td>BR-10, DV-05</td><td>Property-based</td><td><code>TimeSlotProperties#overlapIsSymmetric</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-04</td><td>BR-10, DV-05</td><td>Property-based</td><td><code>TimeSlotProperties#reflexiveAndDaySeparated</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-05</td><td>BR-20</td><td>Property-based</td><td><code>TuitionProperties#monotonic</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-PBT-06</td><td>BR-20</td><td>Property-based</td><td><code>TuitionProperties#bounds</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-01</td><td>INV-1..INV-7 (INC-01)</td><td>Regression</td><td><code>IncidentRegressionTest#inc01EmptyRosters</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-02</td><td>BR-09 (INC-02)</td><td>Regression</td><td><code>IncidentRegressionTest#inc02OccupantNeedsPrerequisite</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-03</td><td>BR-12 (INC-03)</td><td>Regression</td><td><code>IncidentRegressionTest#inc03SectionFullUnreachable</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-04</td><td>test infrastructure (INC-04)</td><td>Regression</td><td><code>IncidentRegressionTest#inc04PropertiesIncluded</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-05a</td><td>DV-08 (INC-05)</td><td>Regression</td><td><code>IncidentRegressionTest#inc05StudentRejectsDuplicateAttempt</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-05b</td><td>BR-18, BR-09 (INC-05)</td><td>Regression</td><td><code>IncidentRegressionTest#inc05CalculatorsRejectDuplicateAttempt</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-REG-INC-05c</td><td>BR-18 (INC-05)</td><td>Regression</td><td><code>IncidentRegressionTest#inc05DistinctAttemptsOrderIndependent</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-01</td><td>FR-05</td><td>Branch coverage gap</td><td><code>BranchGapTest#repositoriesNullId</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-02</td><td>DV-03</td><td>Branch coverage gap</td><td><code>BranchGapTest#courseConstructorBranches</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-03</td><td>DV-01</td><td>Branch coverage gap</td><td><code>BranchGapTest#studentConstructorBranches</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-04</td><td>BR-05</td><td>Branch coverage gap</td><td><code>BranchGapTest#studentCopyMethods</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-05</td><td>DV-04</td><td>Branch coverage gap</td><td><code>BranchGapTest#sectionConstructorBranches</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-06</td><td>BR-10</td><td>Branch coverage gap</td><td><code>BranchGapTest#sectionOverlapsSecondSlot</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-07</td><td>DV-07, FR-05</td><td>Branch coverage gap</td><td><code>BranchGapTest#smallBranches</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-08</td><td>BR-09</td><td>Branch coverage gap</td><td><code>BranchGapTest#latestAttemptPassesPrerequisite</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-09</td><td>BR-09</td><td>Branch coverage gap</td><td><code>BranchGapTest#latestAttemptFailsPrerequisite</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-10</td><td>BR-07</td><td>Branch coverage gap</td><td><code>BranchGapTest#alreadyPassedUsesLatestAttempt</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-11</td><td>FR-01, FR-02</td><td>Branch coverage gap</td><td><code>BranchGapTest#registrationResultValidation</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-12</td><td>FR-05</td><td>Branch coverage gap</td><td><code>BranchGapTest#serviceQueryBranches</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-13</td><td>BR-02 (data integrity)</td><td>Branch coverage gap</td><td><code>BranchGapTest#sectionWithUnknownCourse</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-BR-14</td><td>FR-03, FR-05</td><td>Branch coverage gap</td><td><code>BranchGapTest#enrollmentWaitlistPositionRenumbered</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-01</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#emptyTranscript</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-02</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#singleCourse</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-03</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#severalCourses</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-04</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#retakeReplacesOlderAttempt</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-05</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#retakeListedFirst</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-06</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#unknownCourse</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-DF-07</td><td>BR-18</td><td>Data-flow (all-uses)</td><td><code>GpaDataFlowTest#roundingHalfUp</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-01</td><td>BR-05</td><td>MC/DC</td><td><code>McdcTest#holdBaseline</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-02</td><td>BR-05</td><td>MC/DC</td><td><code>McdcTest#holdFinancial</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-03</td><td>BR-05</td><td>MC/DC</td><td><code>McdcTest#holdRegistrar</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-04</td><td>BR-05</td><td>MC/DC</td><td><code>McdcTest#holdAdvisorWithoutApproval</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-05</td><td>BR-05</td><td>MC/DC</td><td><code>McdcTest#holdAdvisorWithApproval</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-06</td><td>BR-10, DV-05</td><td>MC/DC</td><td><code>McdcTest#overlapAllTrue</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-07</td><td>BR-10, DV-05</td><td>MC/DC</td><td><code>McdcTest#overlapDifferentDay</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-08</td><td>BR-10, DV-05</td><td>MC/DC</td><td><code>McdcTest#overlapStartsAfterOtherEnds</code></td><td>PASSED (1/1)</td></tr>
+<tr><td class="id">TC-STR-MCDC-09</td><td>BR-10, DV-05</td><td>MC/DC</td><td><code>McdcTest#overlapOtherStartsAfterEnd</code></td><td>PASSED (1/1)</td></tr>
+</tbody></table>
+
+
+<h1 id="appB">Appendix B – Full Test Case List</h1>
+<p>All 335 executions of the final run, generated from <code>target/surefire-reports/TEST-*.xml</code>. For
+parameterized tests the actual input values are shown after the display name; the expected values are part of the
+display name or of the parameter list (e.g. "12 cr, 50% -&gt; 14500.00").</p>
+<table class="appx"><thead><tr><th>#</th><th>ID</th><th>Test case (display name and actual parameters)</th><th>Class</th><th>Result</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="id">TC-CMB-01</td><td>every feasible pair of levels of every two factors appears in the CSV</td><td>PairwiseCoverageTest</td><td>PASSED</td></tr>
+<tr><td class="n">2</td><td class="id">TC-CMB-02</td><td>no row contains the infeasible pair (prerequisite MET with a NEW student)</td><td>PairwiseCoverageTest</td><td>PASSED</td></tr>
+<tr><td class="n">3</td><td class="id">TC-CMB-03</td><td>covering array is much smaller than the 2,700 exhaustive combinations and is reproducible</td><td>PairwiseCoverageTest</td><td>PASSED</td></tr>
+<tr><td class="n">4</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [10] AFTER_CLOSE,REGISTRAR,MET,HONOR,NEAR_LIMIT,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">5</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [11] BEFORE_OPEN,NONE,NOT_MET,PROBATION,LOW,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">6</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [12] AFTER_CLOSE,ADVISOR_APPROVED,NONE_REQUIRED,NORMAL,NEAR_LIMIT,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">7</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [13] OPEN,NONE,NOT_MET,HONOR,LOW,YES,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">8</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [14] AFTER_CLOSE,ADVISOR_NO_APPROVAL,NOT_MET,NEW,LOW,YES,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">9</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [15] BEFORE_OPEN,FINANCIAL,NOT_MET,HONOR,NEAR_LIMIT,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">10</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [16] OPEN,REGISTRAR,NONE_REQUIRED,HIGH,LOW,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">11</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [17] BEFORE_OPEN,NONE,NONE_REQUIRED,NEW,NEAR_LIMIT,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">12</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [18] BEFORE_OPEN,NONE,MET,NORMAL,NEAR_LIMIT,NO,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">13</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [19] BEFORE_OPEN,ADVISOR_APPROVED,NONE_REQUIRED,PROBATION,NEAR_LIMIT,NO,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">14</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [1] OPEN,FINANCIAL,NONE_REQUIRED,NEW,NEAR_LIMIT,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">15</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [20] AFTER_CLOSE,REGISTRAR,NONE_REQUIRED,NEW,NEAR_LIMIT,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">16</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [21] AFTER_CLOSE,ADVISOR_NO_APPROVAL,MET,HIGH,LOW,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">17</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [22] OPEN,FINANCIAL,MET,NORMAL,LOW,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">18</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [23] BEFORE_OPEN,ADVISOR_NO_APPROVAL,NONE_REQUIRED,NORMAL,LOW,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">19</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [24] AFTER_CLOSE,FINANCIAL,NONE_REQUIRED,HIGH,LOW,YES,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">20</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [25] BEFORE_OPEN,REGISTRAR,NONE_REQUIRED,PROBATION,NEAR_LIMIT,YES,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">21</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [26] AFTER_CLOSE,ADVISOR_APPROVED,MET,HONOR,NEAR_LIMIT,YES,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">22</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [2] BEFORE_OPEN,REGISTRAR,NOT_MET,NORMAL,LOW,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">23</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [3] AFTER_CLOSE,FINANCIAL,MET,PROBATION,LOW,NO,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">24</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [4] AFTER_CLOSE,NONE,NOT_MET,HIGH,NEAR_LIMIT,NO,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">25</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [5] BEFORE_OPEN,ADVISOR_NO_APPROVAL,NONE_REQUIRED,HONOR,LOW,NO,FULL_WL_OPEN</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">26</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [6] BEFORE_OPEN,ADVISOR_APPROVED,MET,HIGH,NEAR_LIMIT,YES,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">27</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [7] OPEN,ADVISOR_APPROVED,NOT_MET,NEW,LOW,NO,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">28</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [8] OPEN,REGISTRAR,NONE_REQUIRED,NORMAL,NEAR_LIMIT,NO,FULL_WL_FULL</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">29</td><td class="id">TC-CMB-04</td><td>pairwise row gives the oracle outcome [9] OPEN,ADVISOR_NO_APPROVAL,MET,PROBATION,NEAR_LIMIT,YES,SEATS</td><td>RegisterPairwiseTest</td><td>PASSED</td></tr>
+<tr><td class="n">30</td><td class="id">TC-FUN-UC-01</td><td>honor student registers SEN4013 + SEN4999 without conflict and pays only the 500.00 fee</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">31</td><td class="id">TC-FUN-UC-02</td><td>a probation student cannot exceed 15 credits</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">32</td><td class="id">TC-FUN-UC-03</td><td>when the enrolled student drops SEN4013-01, the first waitlisted student is enrolled automatically</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">33</td><td class="id">TC-FUN-UC-04</td><td>a financial hold blocks registration, an approved advisor hold does not</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">34</td><td class="id">TC-FUN-UC-05</td><td>a student cannot take two overlapping sections but can choose another section</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">35</td><td class="id">TC-FUN-UC-06</td><td>a first-year new student gets first-year courses only and a discounted tuition</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">36</td><td class="id">TC-FUN-UC-07</td><td>failed or low-grade courses can be retaken, passed courses and missing prerequisites cannot</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">37</td><td class="id">TC-FUN-UC-08</td><td>the scripted CLI demo story produces the specified outcome for every step</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">38</td><td class="id">TC-FUN-UC-09</td><td>the CLI prints the demo table and the help text (FR-07)</td><td>AcceptanceScenarioTest</td><td>PASSED</td></tr>
+<tr><td class="n">39</td><td class="id">TC-FUN-BVA-01</td><td>registration window bounds are inclusive [1] openAt - 1 min -&gt; REJECTED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">40</td><td class="id">TC-FUN-BVA-01</td><td>registration window bounds are inclusive [2] openAt -&gt; ENROLLED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">41</td><td class="id">TC-FUN-BVA-01</td><td>registration window bounds are inclusive [3] closeAt -&gt; ENROLLED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">42</td><td class="id">TC-FUN-BVA-01</td><td>registration window bounds are inclusive [4] closeAt + 1 min -&gt; REJECTED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">43</td><td class="id">TC-FUN-BVA-02</td><td>drop window ends inclusively at dropDeadline [1] between closeAt and dropDeadline -&gt; DROPPED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">44</td><td class="id">TC-FUN-BVA-02</td><td>drop window ends inclusively at dropDeadline [2] dropDeadline -&gt; DROPPED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">45</td><td class="id">TC-FUN-BVA-02</td><td>drop window ends inclusively at dropDeadline [3] dropDeadline + 1 min -&gt; REJECTED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">46</td><td class="id">TC-FUN-BVA-03</td><td>drop at openAt - 1 min gives DROP_PERIOD_CLOSED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">47</td><td class="id">TC-FUN-BVA-04</td><td>capacity - 1 enrolled -&gt; next student is ENROLLED</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">48</td><td class="id">TC-FUN-BVA-05</td><td>exactly capacity enrolled -&gt; next student is WAITLISTED at position 1</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">49</td><td class="id">TC-FUN-BVA-06</td><td>waitlist at wl - 1 -&gt; next student is WAITLISTED at position wl</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">50</td><td class="id">TC-FUN-BVA-07</td><td>section and waitlist full -&gt; SECTION_FULL</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">51</td><td class="id">TC-FUN-BVA-08</td><td>waitlistCapacity = 0 and section full -&gt; SECTION_FULL</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">52</td><td class="id">TC-FUN-BVA-09</td><td>enrolled + new credits = limit -&gt; ENROLLED (each standing) [1] standing=NEW_STUDENT</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">53</td><td class="id">TC-FUN-BVA-09</td><td>enrolled + new credits = limit -&gt; ENROLLED (each standing) [2] standing=PROBATION</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">54</td><td class="id">TC-FUN-BVA-09</td><td>enrolled + new credits = limit -&gt; ENROLLED (each standing) [3] standing=NORMAL</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">55</td><td class="id">TC-FUN-BVA-09</td><td>enrolled + new credits = limit -&gt; ENROLLED (each standing) [4] standing=HIGH</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">56</td><td class="id">TC-FUN-BVA-09</td><td>enrolled + new credits = limit -&gt; ENROLLED (each standing) [5] standing=HONOR</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">57</td><td class="id">TC-FUN-BVA-10</td><td>enrolled + new credits = limit + 1 -&gt; CREDIT_LIMIT_EXCEEDED (each standing) [1] standing=NEW_STUDENT</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">58</td><td class="id">TC-FUN-BVA-10</td><td>enrolled + new credits = limit + 1 -&gt; CREDIT_LIMIT_EXCEEDED (each standing) [2] standing=PROBATION</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">59</td><td class="id">TC-FUN-BVA-10</td><td>enrolled + new credits = limit + 1 -&gt; CREDIT_LIMIT_EXCEEDED (each standing) [3] standing=NORMAL</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">60</td><td class="id">TC-FUN-BVA-10</td><td>enrolled + new credits = limit + 1 -&gt; CREDIT_LIMIT_EXCEEDED (each standing) [4] standing=HIGH</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">61</td><td class="id">TC-FUN-BVA-10</td><td>enrolled + new credits = limit + 1 -&gt; CREDIT_LIMIT_EXCEEDED (each standing) [5] standing=HONOR</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">62</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [1] GPA 1.99 -&gt; 15</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">63</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [2] GPA 2.00 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">64</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [3] GPA 2.99 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">65</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [4] GPA 3.00 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">66</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [5] GPA 3.49 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">67</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [6] GPA 3.50 -&gt; 27</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">68</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [7] GPA 0.00 -&gt; 15</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">69</td><td class="id">TC-FUN-BVA-11</td><td>CreditLimitPolicy band boundaries [8] GPA 4.00 -&gt; 27</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">70</td><td class="id">TC-FUN-BVA-12</td><td>no GPA (new student) -&gt; limit 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">71</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [1] GPA 1.99 -&gt; 15</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">72</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [2] GPA 2.00 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">73</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [3] GPA 2.99 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">74</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [4] GPA 3.00 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">75</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [5] GPA 3.49 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">76</td><td class="id">TC-FUN-BVA-13</td><td>end-to-end GPA band boundaries through RegistrationService [6] GPA 3.50 -&gt; 27</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">77</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [1] 2.995 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">78</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [2] 2.994 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">79</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [3] 1.995 -&gt; 21</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">80</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [4] 1.994 -&gt; 15</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">81</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [5] 3.495 -&gt; 27</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">82</td><td class="id">TC-FUN-BVA-14</td><td>GPA is rounded HALF_UP to 2 decimals before the band check [6] 3.494 -&gt; 24</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">83</td><td class="id">TC-FUN-BVA-15</td><td>end-to-end GPA 2.995 rounds to 3.00 and gives HIGH (24)</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">84</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [1] touching (end == other.start)</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">85</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [2] 1 minute overlap</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">86</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [3] identical slots</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">87</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [4] same time on different days</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">88</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [5] one slot inside the other</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">89</td><td class="id">TC-FUN-BVA-16</td><td>time slot overlap boundaries [6] touching the other way round</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">90</td><td class="id">TC-FUN-BVA-17</td><td>touching sections can both be ENROLLED; 1 minute overlap gives TIME_CONFLICT</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">91</td><td class="id">TC-FUN-BVA-18</td><td>year = minYear - 1 -&gt; CLASS_STANDING_NOT_MET; year = minYear -&gt; ENROLLED [1] minYear=2</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">92</td><td class="id">TC-FUN-BVA-18</td><td>year = minYear - 1 -&gt; CLASS_STANDING_NOT_MET; year = minYear -&gt; ENROLLED [2] minYear=3</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">93</td><td class="id">TC-FUN-BVA-18</td><td>year = minYear - 1 -&gt; CLASS_STANDING_NOT_MET; year = minYear -&gt; ENROLLED [3] minYear=4</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">94</td><td class="id">TC-FUN-BVA-19</td><td>tuition credit boundaries (0% scholarship) [1] 0 cr -&gt; 0.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">95</td><td class="id">TC-FUN-BVA-19</td><td>tuition credit boundaries (0% scholarship) [2] 1 cr -&gt; 3000.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">96</td><td class="id">TC-FUN-BVA-19</td><td>tuition credit boundaries (0% scholarship) [3] 11 cr -&gt; 28000.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">97</td><td class="id">TC-FUN-BVA-19</td><td>tuition credit boundaries (0% scholarship) [4] 12 cr -&gt; 28500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">98</td><td class="id">TC-FUN-BVA-19</td><td>tuition credit boundaries (0% scholarship) [5] 13 cr -&gt; 28500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">99</td><td class="id">TC-FUN-BVA-20</td><td>tuition scholarship boundaries (12 credits) [1] 0% -&gt; 28500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">100</td><td class="id">TC-FUN-BVA-20</td><td>tuition scholarship boundaries (12 credits) [2] 1% -&gt; 28220.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">101</td><td class="id">TC-FUN-BVA-20</td><td>tuition scholarship boundaries (12 credits) [3] 99% -&gt; 780.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">102</td><td class="id">TC-FUN-BVA-20</td><td>tuition scholarship boundaries (12 credits) [4] 100% -&gt; 500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">103</td><td class="id">TC-FUN-BVA-21</td><td>scholarship -1 and 101 are rejected by the tuition calculator [1] scholarship=-1</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">104</td><td class="id">TC-FUN-BVA-21</td><td>scholarship -1 and 101 are rejected by the tuition calculator [2] scholarship=101</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">105</td><td class="id">TC-FUN-BVA-22</td><td>negative credits are rejected by the tuition calculator</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">106</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [1] 0 cr, 0% -&gt; 0.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">107</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [2] 3 cr, 0% -&gt; 8000.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">108</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [3] 11 cr, 0% -&gt; 28000.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">109</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [4] 12 cr, 0% -&gt; 28500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">110</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [5] 12 cr, 50% -&gt; 14500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">111</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [6] 12 cr, 100% -&gt; 500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">112</td><td class="id">TC-FUN-BVA-23</td><td>tuition oracle values from the specification [7] 18 cr, 25% -&gt; 21500.00</td><td>BoundaryValueTest</td><td>PASSED</td></tr>
+<tr><td class="n">113</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [10] F=false R=true A=true P=false -&gt; blocked=true (R2)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">114</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [11] F=false R=true A=false P=true -&gt; blocked=true (R2)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">115</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [12] F=false R=true A=false P=false -&gt; blocked=true (R2)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">116</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [13] F=false R=false A=true P=false -&gt; blocked=true (R3)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">117</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [14] F=false R=false A=true P=true -&gt; blocked=false (R4)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">118</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [15] F=false R=false A=false P=true -&gt; blocked=false (R5)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">119</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [16] F=false R=false A=false P=false -&gt; blocked=false (R5)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">120</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [1] F=true R=true A=true P=true -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">121</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [2] F=true R=true A=true P=false -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">122</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [3] F=true R=true A=false P=true -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">123</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [4] F=true R=true A=false P=false -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">124</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [5] F=true R=false A=true P=true -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">125</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [6] F=true R=false A=true P=false -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">126</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [7] F=true R=false A=false P=true -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">127</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [8] F=true R=false A=false P=false -&gt; blocked=true (R1)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">128</td><td class="id">TC-FUN-DT-01</td><td>hold policy decision table, all 16 condition combinations (unit) [9] F=false R=true A=true P=true -&gt; blocked=true (R2)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">129</td><td class="id">TC-FUN-DT-02</td><td>each collapsed hold rule R1..R5 through register() [1] F=true R=false A=false P=false -&gt; HOLD_ACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">130</td><td class="id">TC-FUN-DT-02</td><td>each collapsed hold rule R1..R5 through register() [2] F=false R=true A=false P=false -&gt; HOLD_ACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">131</td><td class="id">TC-FUN-DT-02</td><td>each collapsed hold rule R1..R5 through register() [3] F=false R=false A=true P=false -&gt; HOLD_ACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">132</td><td class="id">TC-FUN-DT-02</td><td>each collapsed hold rule R1..R5 through register() [4] F=false R=false A=true P=true -&gt; ENROLLED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">133</td><td class="id">TC-FUN-DT-02</td><td>each collapsed hold rule R1..R5 through register() [5] F=false R=false A=false P=false -&gt; ENROLLED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">134</td><td class="id">TC-FUN-DT-03</td><td>holds never block a drop</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">135</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [1] [CLOSED, HOLD] -&gt; REGISTRATION_CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">136</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [2] [HOLD, PREREQUISITE] -&gt; HOLD_ACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">137</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [3] [TIME_CONFLICT, CREDIT_LIMIT] -&gt; TIME_CONFLICT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">138</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [4] [CREDIT_LIMIT, SECTION_FULL] -&gt; CREDIT_LIMIT_EXCEEDED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">139</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [5] [INACTIVE, HOLD, PREREQUISITE] -&gt; STUDENT_INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">140</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [6] [ALREADY_PASSED, CLASS_STANDING] -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">141</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [7] [CLASS_STANDING, PREREQUISITE] -&gt; CLASS_STANDING_NOT_MET</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">142</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [8] [CLOSED, INACTIVE, HOLD, ALREADY_REGISTERED, ALREADY_PASSED, CLASS_STANDING, PREREQUISITE, TIME_CONFLICT, CREDIT_LIMIT, SECTION_FULL] -&gt; REGISTRATION_CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">143</td><td class="id">TC-FUN-DT-04</td><td>named multi-fault precedence rows [9] [INACTIVE, HOLD, ALREADY_REGISTERED, ALREADY_PASSED, CLASS_STANDING, PREREQUISITE, TIME_CONFLICT, CREDIT_LIMIT, SECTION_FULL] -&gt; STUDENT_INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">144</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [10] INACTIVE + HOLD -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">145</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [11] INACTIVE + ALREADY_REGISTERED -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">146</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [12] INACTIVE + ALREADY_PASSED -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">147</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [13] INACTIVE + CLASS_STANDING -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">148</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [14] INACTIVE + PREREQUISITE -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">149</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [15] INACTIVE + TIME_CONFLICT -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">150</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [16] INACTIVE + CREDIT_LIMIT -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">151</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [17] INACTIVE + SECTION_FULL -&gt; INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">152</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [18] HOLD + ALREADY_REGISTERED -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">153</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [19] HOLD + ALREADY_PASSED -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">154</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [1] CLOSED + INACTIVE -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">155</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [20] HOLD + CLASS_STANDING -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">156</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [21] HOLD + PREREQUISITE -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">157</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [22] HOLD + TIME_CONFLICT -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">158</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [23] HOLD + CREDIT_LIMIT -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">159</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [24] HOLD + SECTION_FULL -&gt; HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">160</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [25] ALREADY_REGISTERED + ALREADY_PASSED -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">161</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [26] ALREADY_REGISTERED + CLASS_STANDING -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">162</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [27] ALREADY_REGISTERED + PREREQUISITE -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">163</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [28] ALREADY_REGISTERED + TIME_CONFLICT -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">164</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [29] ALREADY_REGISTERED + CREDIT_LIMIT -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">165</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [2] CLOSED + HOLD -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">166</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [30] ALREADY_REGISTERED + SECTION_FULL -&gt; ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">167</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [31] ALREADY_PASSED + CLASS_STANDING -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">168</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [32] ALREADY_PASSED + PREREQUISITE -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">169</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [33] ALREADY_PASSED + TIME_CONFLICT -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">170</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [34] ALREADY_PASSED + CREDIT_LIMIT -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">171</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [35] ALREADY_PASSED + SECTION_FULL -&gt; ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">172</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [36] CLASS_STANDING + PREREQUISITE -&gt; CLASS_STANDING</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">173</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [37] CLASS_STANDING + TIME_CONFLICT -&gt; CLASS_STANDING</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">174</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [38] CLASS_STANDING + CREDIT_LIMIT -&gt; CLASS_STANDING</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">175</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [39] CLASS_STANDING + SECTION_FULL -&gt; CLASS_STANDING</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">176</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [3] CLOSED + ALREADY_REGISTERED -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">177</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [40] PREREQUISITE + TIME_CONFLICT -&gt; PREREQUISITE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">178</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [41] PREREQUISITE + CREDIT_LIMIT -&gt; PREREQUISITE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">179</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [42] PREREQUISITE + SECTION_FULL -&gt; PREREQUISITE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">180</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [43] TIME_CONFLICT + CREDIT_LIMIT -&gt; TIME_CONFLICT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">181</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [44] TIME_CONFLICT + SECTION_FULL -&gt; TIME_CONFLICT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">182</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [45] CREDIT_LIMIT + SECTION_FULL -&gt; CREDIT_LIMIT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">183</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [4] CLOSED + ALREADY_PASSED -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">184</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [5] CLOSED + CLASS_STANDING -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">185</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [6] CLOSED + PREREQUISITE -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">186</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [7] CLOSED + TIME_CONFLICT -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">187</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [8] CLOSED + CREDIT_LIMIT -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">188</td><td class="id">TC-FUN-DT-05</td><td>every pair of failing rules returns the earlier rule (45 pairs) [9] CLOSED + SECTION_FULL -&gt; CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">189</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [10] SECTION_FULL</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">190</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [1] CLOSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">191</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [2] INACTIVE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">192</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [3] HOLD</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">193</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [4] ALREADY_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">194</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [5] ALREADY_PASSED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">195</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [6] CLASS_STANDING</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">196</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [7] PREREQUISITE</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">197</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [8] TIME_CONFLICT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">198</td><td class="id">TC-FUN-DT-06</td><td>each fault alone gives its own reason (fixture sanity check) [9] CREDIT_LIMIT</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">199</td><td class="id">TC-FUN-DT-07</td><td>no fault -&gt; ENROLLED (fixture sanity check)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">200</td><td class="id">TC-FUN-DT-08</td><td>unknown student wins over unknown section; unknown section wins over closed period</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">201</td><td class="id">TC-FUN-DT-09</td><td>drop precedence - closed drop period wins over NOT_REGISTERED</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">202</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [1] 0 cr, 0% -&gt; 0.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">203</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [2] 0 cr, 40% -&gt; 0.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">204</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [3] 0 cr, 100% -&gt; 0.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">205</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [4] 6 cr, 0% -&gt; 15500.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">206</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [5] 6 cr, 40% -&gt; 9500.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">207</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [6] 6 cr, 100% -&gt; 500.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">208</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [7] 15 cr, 0% -&gt; 28500.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">209</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [8] 15 cr, 40% -&gt; 17300.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">210</td><td class="id">TC-FUN-DT-10</td><td>tuition decision table credits x scholarship [9] 15 cr, 100% -&gt; 500.00</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">211</td><td class="id">TC-FUN-DT-11</td><td>tuitionOf uses ENROLLED credits only (waitlisted credits are not billed)</td><td>DecisionTableTest</td><td>PASSED</td></tr>
+<tr><td class="n">212</td><td class="id">TC-FUN-EP-01</td><td>student year in valid class 1..4 is accepted [1] year=1</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">213</td><td class="id">TC-FUN-EP-01</td><td>student year in valid class 1..4 is accepted [2] year=2</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">214</td><td class="id">TC-FUN-EP-01</td><td>student year in valid class 1..4 is accepted [3] year=3</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">215</td><td class="id">TC-FUN-EP-01</td><td>student year in valid class 1..4 is accepted [4] year=4</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">216</td><td class="id">TC-FUN-EP-02</td><td>student year in invalid class &lt;= 0 is rejected [1] year=0</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">217</td><td class="id">TC-FUN-EP-02</td><td>student year in invalid class &lt;= 0 is rejected [2] year=-3</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">218</td><td class="id">TC-FUN-EP-03</td><td>student year in invalid class &gt;= 5 is rejected [1] year=5</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">219</td><td class="id">TC-FUN-EP-03</td><td>student year in invalid class &gt;= 5 is rejected [2] year=9</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">220</td><td class="id">TC-FUN-EP-04</td><td>scholarship in valid class 0..100 is accepted</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">221</td><td class="id">TC-FUN-EP-05</td><td>scholarship in invalid class &lt; 0 is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">222</td><td class="id">TC-FUN-EP-06</td><td>scholarship in invalid class &gt; 100 is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">223</td><td class="id">TC-FUN-EP-07</td><td>course credits in valid class 1..8 are accepted</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">224</td><td class="id">TC-FUN-EP-08</td><td>course credits 0 are rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">225</td><td class="id">TC-FUN-EP-09</td><td>course credits &gt; 8 are rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">226</td><td class="id">TC-FUN-EP-10</td><td>course minYear outside 1..4 is rejected [1] minYear=0</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">227</td><td class="id">TC-FUN-EP-10</td><td>course minYear outside 1..4 is rejected [2] minYear=5</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">228</td><td class="id">TC-FUN-EP-11</td><td>section capacity &gt;= 1 is accepted</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">229</td><td class="id">TC-FUN-EP-12</td><td>section capacity 0 or negative is rejected [1] capacity=0</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">230</td><td class="id">TC-FUN-EP-12</td><td>section capacity 0 or negative is rejected [2] capacity=-2</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">231</td><td class="id">TC-FUN-EP-13</td><td>waitlist capacity 0 or &gt; 0 is accepted [1] wl=0</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">232</td><td class="id">TC-FUN-EP-13</td><td>waitlist capacity 0 or &gt; 0 is accepted [2] wl=3</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">233</td><td class="id">TC-FUN-EP-14</td><td>negative waitlist capacity is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">234</td><td class="id">TC-FUN-EP-15</td><td>a section without time slots is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">235</td><td class="id">TC-FUN-EP-16</td><td>time slot with start &lt; end is accepted</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">236</td><td class="id">TC-FUN-EP-17</td><td>time slot with start == end is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">237</td><td class="id">TC-FUN-EP-18</td><td>time slot with start &gt; end is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">238</td><td class="id">TC-FUN-EP-19</td><td>registration period with openAt &gt;= closeAt is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">239</td><td class="id">TC-FUN-EP-20</td><td>registration period with dropDeadline &lt; closeAt is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">240</td><td class="id">TC-FUN-EP-21</td><td>completed course with attempt &lt; 1 is rejected</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">241</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [1] grade=AA</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">242</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [2] grade=BA</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">243</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [3] grade=BB</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">244</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [4] grade=CB</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">245</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [5] grade=CC</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">246</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [6] grade=DC</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">247</td><td class="id">TC-FUN-EP-22</td><td>prerequisite grade in passing class AA..DD allows registration [7] grade=DD</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">248</td><td class="id">TC-FUN-EP-23</td><td>prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET [1] grade=FD</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">249</td><td class="id">TC-FUN-EP-23</td><td>prerequisite grade in failing class FD/FF gives PREREQUISITE_NOT_MET [2] grade=FF</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">250</td><td class="id">TC-FUN-EP-24</td><td>earlier grade CC or better gives ALREADY_PASSED [1] grade=AA</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">251</td><td class="id">TC-FUN-EP-24</td><td>earlier grade CC or better gives ALREADY_PASSED [2] grade=BA</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">252</td><td class="id">TC-FUN-EP-24</td><td>earlier grade CC or better gives ALREADY_PASSED [3] grade=BB</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">253</td><td class="id">TC-FUN-EP-24</td><td>earlier grade CC or better gives ALREADY_PASSED [4] grade=CB</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">254</td><td class="id">TC-FUN-EP-24</td><td>earlier grade CC or better gives ALREADY_PASSED [5] grade=CC</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">255</td><td class="id">TC-FUN-EP-25</td><td>earlier grade DC..FF allows a retake [1] grade=DC</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">256</td><td class="id">TC-FUN-EP-25</td><td>earlier grade DC..FF allows a retake [2] grade=DD</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">257</td><td class="id">TC-FUN-EP-25</td><td>earlier grade DC..FF allows a retake [3] grade=FD</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">258</td><td class="id">TC-FUN-EP-25</td><td>earlier grade DC..FF allows a retake [4] grade=FF</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">259</td><td class="id">TC-FUN-EP-26</td><td>register with unknown student id gives UNKNOWN_STUDENT</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">260</td><td class="id">TC-FUN-EP-27</td><td>register with unknown section id gives UNKNOWN_SECTION</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">261</td><td class="id">TC-FUN-EP-28</td><td>drop with unknown student id gives UNKNOWN_STUDENT</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">262</td><td class="id">TC-FUN-EP-29</td><td>drop with unknown section id gives UNKNOWN_SECTION</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">263</td><td class="id">TC-FUN-EP-30</td><td>inactive student gives STUDENT_INACTIVE</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">264</td><td class="id">TC-FUN-EP-31</td><td>an inactive hold of any type is ignored [1] type=FINANCIAL</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">265</td><td class="id">TC-FUN-EP-31</td><td>an inactive hold of any type is ignored [2] type=REGISTRAR</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">266</td><td class="id">TC-FUN-EP-31</td><td>an inactive hold of any type is ignored [3] type=ADVISOR</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">267</td><td class="id">TC-FUN-EP-32</td><td>drop of a section the student never registered for gives NOT_REGISTERED</td><td>EquivalencePartitioningTest</td><td>PASSED</td></tr>
+<tr><td class="n">268</td><td class="id">TC-MBT-23</td><td>all action sequences up to depth 6 keep INV-1..7 (bounded exhaustive exploration)</td><td>BoundedStateExplorationTest</td><td>PASSED</td></tr>
+<tr><td class="n">269</td><td class="id">TC-MBT-22</td><td>200 seeded random walks x 30 steps agree with the reference model and keep INV-1..7</td><td>RandomWalkModelTest</td><td>PASSED</td></tr>
+<tr><td class="n">270</td><td class="id">TC-MBT-01</td><td>T1 NONE -register [seat free]-&gt; ENROLLED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">271</td><td class="id">TC-MBT-02</td><td>T2 NONE -register [full, waitlist space]-&gt; WAITLISTED(1)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">272</td><td class="id">TC-MBT-03</td><td>T3 NONE -register [full, waitlist full]-&gt; NONE / SECTION_FULL</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">273</td><td class="id">TC-MBT-04</td><td>T4 ENROLLED -drop-&gt; DROPPED (and the waitlist head is promoted)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">274</td><td class="id">TC-MBT-05</td><td>T5 WAITLISTED -drop-&gt; DROPPED (no promotion)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">275</td><td class="id">TC-MBT-06</td><td>T6 WAITLISTED -seat freed [eligible]-&gt; ENROLLED (promoted)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">276</td><td class="id">TC-MBT-07</td><td>T7 WAITLISTED -seat freed [time conflict]-&gt; REMOVED_FROM_WAITLIST</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">277</td><td class="id">TC-MBT-08</td><td>T7 WAITLISTED -seat freed [over credit limit]-&gt; REMOVED_FROM_WAITLIST</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">278</td><td class="id">TC-MBT-09</td><td>T8 DROPPED -register [seat free]-&gt; ENROLLED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">279</td><td class="id">TC-MBT-10</td><td>T9 ENROLLED -register-&gt; ENROLLED / ALREADY_REGISTERED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">280</td><td class="id">TC-MBT-11</td><td>T10 WAITLISTED -register-&gt; WAITLISTED / ALREADY_REGISTERED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">281</td><td class="id">TC-MBT-12</td><td>T11 NONE -drop-&gt; NONE / NOT_REGISTERED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">282</td><td class="id">TC-MBT-13</td><td>T12 DROPPED -drop-&gt; DROPPED / NOT_REGISTERED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">283</td><td class="id">TC-MBT-14</td><td>T13 REMOVED_FROM_WAITLIST -register [seat free]-&gt; ENROLLED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">284</td><td class="id">TC-MBT-15</td><td>all-states - one path visits NONE, WAITLISTED, REMOVED_FROM_WAITLIST, ENROLLED, DROPPED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">285</td><td class="id">TC-MBT-16</td><td>transition pair T2 -&gt; T6 (waitlisted, then promoted)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">286</td><td class="id">TC-MBT-17</td><td>transition pair T2 -&gt; T7 (waitlisted, then skipped)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">287</td><td class="id">TC-MBT-18</td><td>transition pair T4 -&gt; T8 (drop, then register again)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">288</td><td class="id">TC-MBT-19</td><td>transition pair T6 -&gt; T4 (promoted, then drop promotes the next one)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">289</td><td class="id">TC-MBT-20</td><td>sneak path - drop in REMOVED_FROM_WAITLIST gives NOT_REGISTERED</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">290</td><td class="id">TC-MBT-21</td><td>promotion skips an ineligible head and promotes the next eligible candidate (FIFO)</td><td>StateMachineTransitionTest</td><td>PASSED</td></tr>
+<tr><td class="n">291</td><td class="id">TC-PBT-07</td><td>GPA is empty only for an empty transcript and otherwise within [0.00, 4.00]</td><td>GpaProperties</td><td>PASSED</td></tr>
+<tr><td class="n">292</td><td class="id">TC-PBT-08</td><td>permuting the transcript does not change the GPA</td><td>GpaProperties</td><td>PASSED</td></tr>
+<tr><td class="n">293</td><td class="id">TC-PBT-01</td><td>random register/drop sequences on generated worlds always keep INV-1..INV-7</td><td>InvariantProperties</td><td>PASSED</td></tr>
+<tr><td class="n">294</td><td class="id">TC-PBT-02</td><td>register then drop (inside the window) does not change other students' state</td><td>RegisterDropProperties</td><td>PASSED</td></tr>
+<tr><td class="n">295</td><td class="id">TC-PBT-03</td><td>overlap is symmetric - a.overlaps(b) == b.overlaps(a)</td><td>TimeSlotProperties</td><td>PASSED</td></tr>
+<tr><td class="n">296</td><td class="id">TC-PBT-04</td><td>every slot overlaps itself; a slot never overlaps a slot on another day</td><td>TimeSlotProperties</td><td>PASSED</td></tr>
+<tr><td class="n">297</td><td class="id">TC-PBT-05</td><td>tuition is monotonic in credits for a fixed scholarship</td><td>TuitionProperties</td><td>PASSED</td></tr>
+<tr><td class="n">298</td><td class="id">TC-PBT-06</td><td>tuition is &gt;= 500.00 when credits &gt; 0, never negative, never above 28,500.00</td><td>TuitionProperties</td><td>PASSED</td></tr>
+<tr><td class="n">299</td><td class="id">TC-REG-INC-01</td><td>invariant checker accepts a world with empty rosters and waitlists</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">300</td><td class="id">TC-REG-INC-02</td><td>a section occupant needs the prerequisite to be a valid fixture</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">301</td><td class="id">TC-REG-INC-03</td><td>with 4 students and 2 + 2 places SECTION_FULL cannot occur</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">302</td><td class="id">TC-REG-INC-04</td><td>surefire includes *Properties so the jqwik property classes are executed</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">303</td><td class="id">TC-REG-INC-05a</td><td>a student with two records of the same course and attempt is rejected</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">304</td><td class="id">TC-REG-INC-05b</td><td>GPA and prerequisite checks reject duplicate attempts instead of depending on order</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">305</td><td class="id">TC-REG-INC-05c</td><td>distinct attempts are still accepted and the highest attempt counts in any order</td><td>IncidentRegressionTest</td><td>PASSED</td></tr>
+<tr><td class="n">306</td><td class="id">TC-STR-BR-01</td><td>repositories - findById(null) branch returns empty; catalog findAll</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">307</td><td class="id">TC-STR-BR-02</td><td>Course constructor - null/blank code, null title and null prerequisites branches</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">308</td><td class="id">TC-STR-BR-03</td><td>Student constructor - null/blank id and null name/holds/transcript branches</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">309</td><td class="id">TC-STR-BR-04</td><td>Student copy methods withHolds / withAdvisorApproval / withActive</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">310</td><td class="id">TC-STR-BR-05</td><td>Section constructor - null/blank id and course, null slots, null instructor branches</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">311</td><td class="id">TC-STR-BR-06</td><td>Section.overlaps - nested loop, overlap found only on the second slot</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">312</td><td class="id">TC-STR-BR-07</td><td>CompletedCourse null/blank code; TimeSlot and Enrollment toString branches</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">313</td><td class="id">TC-STR-BR-08</td><td>PrerequisiteChecker.latestAttempts - retake passes a prerequisite that was failed before</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">314</td><td class="id">TC-STR-BR-09</td><td>PrerequisiteChecker.latestAttempts - a later failed attempt cancels an earlier pass</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">315</td><td class="id">TC-STR-BR-10</td><td>ALREADY_PASSED uses the latest attempt (CC then DC -&gt; retake allowed; DC then CC -&gt; passed)</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">316</td><td class="id">TC-STR-BR-11</td><td>RegistrationResult invariants - inconsistent outcome/reason/position combinations are rejected</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">317</td><td class="id">TC-STR-BR-12</td><td>RegistrationService queries - unknown ids, no history, not on the waitlist</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">318</td><td class="id">TC-STR-BR-13</td><td>RegistrationService.courseOf - a section whose course is missing is a data error</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">319</td><td class="id">TC-STR-BR-14</td><td>Enrollment.waitlistPosition - renumbered after a drop ahead; empty when ENROLLED</td><td>BranchGapTest</td><td>PASSED</td></tr>
+<tr><td class="n">320</td><td class="id">TC-STR-DF-01</td><td>empty transcript - def(latest) reaches use in isEmpty() -&gt; GPA empty</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">321</td><td class="id">TC-STR-DF-02</td><td>single course - previous == null, totals defined once and used in result</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">322</td><td class="id">TC-STR-DF-03</td><td>several courses - loop-carried defs of totalPoints/totalCredits (oracle 2.35)</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">323</td><td class="id">TC-STR-DF-04</td><td>retake after original - previous != null and newer attempt replaces it (oracle 2.95)</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">324</td><td class="id">TC-STR-DF-05</td><td>retake listed before the original - older attempt must not overwrite (oracle 2.95)</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">325</td><td class="id">TC-STR-DF-06</td><td>course missing from the catalog - exception before totals are used</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">326</td><td class="id">TC-STR-DF-07</td><td>use(result) - division is rounded HALF_UP to 2 decimals (2.025 -&gt; 2.03)</td><td>GpaDataFlowTest</td><td>PASSED</td></tr>
+<tr><td class="n">327</td><td class="id">TC-STR-MCDC-01</td><td>hold T1 baseline F=0 R=0 A=0 P=0 -&gt; not blocked</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">328</td><td class="id">TC-STR-MCDC-02</td><td>hold T2 F=1 R=0 A=0 P=0 -&gt; blocked (F flips the outcome vs T1)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">329</td><td class="id">TC-STR-MCDC-03</td><td>hold T3 F=0 R=1 A=0 P=0 -&gt; blocked (R flips the outcome vs T1)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">330</td><td class="id">TC-STR-MCDC-04</td><td>hold T4 F=0 R=0 A=1 P=0 -&gt; blocked (A flips the outcome vs T1)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">331</td><td class="id">TC-STR-MCDC-05</td><td>hold T5 F=0 R=0 A=1 P=1 -&gt; not blocked (P flips the outcome vs T4)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">332</td><td class="id">TC-STR-MCDC-06</td><td>overlap O1 sameDay=T s1&lt;e2=T s2&lt;e1=T -&gt; overlap</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">333</td><td class="id">TC-STR-MCDC-07</td><td>overlap O2 sameDay=F s1&lt;e2=T s2&lt;e1=T -&gt; no overlap (sameDay independent)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">334</td><td class="id">TC-STR-MCDC-08</td><td>overlap O3 sameDay=T s1&lt;e2=F s2&lt;e1=T -&gt; no overlap (s1&lt;e2 independent)</td><td>McdcTest</td><td>PASSED</td></tr>
+<tr><td class="n">335</td><td class="id">TC-STR-MCDC-09</td><td>overlap O4 sameDay=T s1&lt;e2=T s2&lt;e1=F -&gt; no overlap (s2&lt;e1 independent)</td><td>McdcTest</td><td>PASSED</td></tr>
+</tbody></table>
+
+
+<h1 id="appC">Appendix C – CLI Demo Output</h1>
+<p>Output of <code>java -jar target/crs.jar demo</code> (clock fixed at 11 December 2026 10:00, Europe/Istanbul). All names are fictional.</p>
+<pre class="demo">CRS demo - clock fixed at 2026-12-11T10:00 (Europe/Istanbul)
+Registration 2026-12-07T09:00 .. 2026-12-18T17:00, drop deadline 2026-12-25T17:00
+
+Step Action   Student         Section      Outcome    Reason                 WL  Promoted  Note
+----------------------------------------------------------------------------------------------------------------------------------
+1    register Ayşe Demir      SEN4013-01   ENROLLED   -                      -   -         honor student takes the last seat
+2    register Ayşe Demir      SEN4999-01   ENROLLED   -                      -   -         second course, no conflict
+3    register Mert Şahin      SEN4013-01   WAITLISTED -                      1   -         advisor hold overridden by approval; section full
+4    register Selin Aydın     SEN4013-01   REJECTED   SECTION_FULL           -   -         section and waitlist are full
+5    register Elif Kaya       SEN4013-01   REJECTED   HOLD_ACTIVE            -   -         financial hold
+6    register Mert Şahin      SEN4013-01   REJECTED   ALREADY_REGISTERED     -   -         already on the waitlist
+7    register Ayşe Demir      SEN3005-01   REJECTED   ALREADY_PASSED         -   -         course already passed with BB
+8    register Can Yılmaz      SEN2001-01   ENROLLED   -                      -   -         probation student, prerequisite DD passes
+9    register Can Yılmaz      MATH2001-01  REJECTED   TIME_CONFLICT          -   -         Monday 10:00 overlaps SEN2001-01
+10   register Can Yılmaz      MATH2001-02  ENROLLED   -                      -   -         other section, no conflict
+11   register Burak Çelik     SEN2001-01   ENROLLED   -                      -   -         takes the second seat
+12   register Burak Çelik     MATH2001-02  REJECTED   PREREQUISITE_NOT_MET   -   -         MATH1001 grade FD &lt; DD
+13   register Zeynep Arslan   SEN2001-01   REJECTED   CLASS_STANDING_NOT_MET -   -         year 1 &lt; minYear 2
+14   register Zeynep Arslan   SEN1001-01   ENROLLED   -                      -   -         new student
+15   register Deniz Koç       SEN1001-01   REJECTED   STUDENT_INACTIVE       -   -         inactive student
+16   register Can Yılmaz      PHYS1001-01  ENROLLED   -                      -   -         retake of an FF course
+17   register Can Yılmaz      MATH1001-01  ENROLLED   -                      -   -         retake of a DC course (13 cr)
+18   register Can Yılmaz      SEN1001-01   REJECTED   CREDIT_LIMIT_EXCEEDED  -   -         13 + 4 = 17 &gt; 15 (probation)
+19   drop     Ayşe Demir      SEN4013-01   DROPPED    -                      -   Mert      frees the seat -&gt; automatic promotion
+20   drop     Elif Kaya       SEN4013-01   REJECTED   NOT_REGISTERED         -   -         never registered
+
+Final state per student
+Student         Standing     GPA    Scholarship Limit  Credits       Tuition  Active entries
+----------------------------------------------------------------------------------------------------------------------------------
+Ayşe Demir      HONOR        3.70   100%        27     2              500.00  [S1001@SEN4999-01:ENROLLED]
+Can Yılmaz      PROBATION    0.85   0%          15     13           28500.00  [S1002@SEN2001-01:ENROLLED, S1002@MATH2001-02:ENROLLED, S1002@PHYS1001-01:ENROLLED, S1002@MATH1001-01:ENROLLED]
+Elif Kaya       HIGH         3.32   0%          24     0                0.00  []
+Mert Şahin      NORMAL       2.65   50%         21     3             4250.00  [S1004@SEN4013-01:ENROLLED]
+Zeynep Arslan   NEW_STUDENT  -      25%         21     4             8000.00  [S1005@SEN1001-01:ENROLLED]
+Deniz Koç       NORMAL       2.00   0%          21     0                0.00  []
+Burak Çelik     NORMAL       2.60   0%          21     4            10500.00  [S1007@SEN2001-01:ENROLLED]
+Selin Aydın     NORMAL       2.71   0%          21     0                0.00  []</pre>
+
+<!-- ============================================================ APPENDIX D (copied from docs/ai-declaration/AI_Declaration.html) -->
+<section class="aid-page" id="appD">
+<h1 class="appx">Appendix D – Student AI Declaration Form</h1>
+<div class="aid">
+<div class="head">
+  <div class="u">BAHÇEŞEHİR UNIVERSITY</div>
+  <div class="c">SEN4013 Software Verification and Validation · Project Assignment · Fall 2026-2027</div>
+  <div class="c">Project: Verification and Validation of a University Course Registration System</div>
+</div>
+<h2 class="form">STUDENT AI DECLARATION FORM</h2>
+<div class="sub">Submitted together with the Project Report (Part 3); also covers the Tools Review (Part 1) and the Presentation (Part 4)</div>
+<table>
+<tr><td class="k">AI Tool(s) used</td><td>
+<ul>
+<li><b>Claude</b> (Anthropic, claude.ai) – conversational AI assistant</li>
+<li><b>Claude Code</b> (Anthropic) – AI coding agent used inside Visual Studio Code</li>
+</ul></td></tr>
+<tr><td class="k">Purpose of use</td><td>
+<ul>
+<li><b>Claude:</b> planning the features of the system under test and the verification &amp; validation approach; writing the project specification given to the coding agent; drafting the Part 1 review of automated tools, summarising tool documentation and checking the publication details of references; improving the English language.</li>
+<li><b>Claude Code:</b> generating the source code of the course registration system and the test code from the written specification; running the build, tests, coverage (JaCoCo) and mutation (PIT) analyses on my computer; drafting the project report, presentation slides and speech script from the real test results.</li>
+<li>All test results in the report come from real executions of the test suite. I reviewed the test design, the results and their analysis, and I can explain them.</li>
+</ul></td></tr>
+<tr><td class="k">Review and responsibility</td><td>I declare that I have reviewed the content generated by artificial intelligence, made the necessary revisions, and am responsible for the accuracy and academic integrity of the submitted work.</td></tr>
+<tr><td class="k">Student's full name</td><td>Ömer Akşit (Student ID: 2104201)</td></tr>
+<tr><td class="k">Date and signature</td><td>11.12.2026 &nbsp;&nbsp;&nbsp; <span class="sig">Ömer Akşit</span></td></tr>
+</table>
+<p class="note">AI tools cited in APA 7 style: Anthropic. (2026). <i>Claude</i> [Large language model]. https://claude.ai · Anthropic. (2026). <i>Claude Code</i> [AI coding tool]. https://claude.com/claude-code</p>
+</div>
+</section>
+
+</body>
+</html>

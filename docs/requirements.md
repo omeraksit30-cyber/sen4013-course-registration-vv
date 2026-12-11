@@ -69,6 +69,7 @@ Every test case in `docs/traceability-matrix.md` points to one or more IDs below
 | DV-05 | TimeSlot start strictly before end; touching slots do not overlap |
 | DV-06 | RegistrationPeriod: openAt < closeAt, dropDeadline ≥ closeAt; all bounds inclusive |
 | DV-07 | CompletedCourse attempt ≥ 1 |
+| DV-08 | A transcript must not contain two records of the same course with the same attempt number (added after INC-05; checked by `Student`, `GpaCalculator` and `PrerequisiteChecker`) |
 
 ## 6. System invariants (must hold after every operation)
 
