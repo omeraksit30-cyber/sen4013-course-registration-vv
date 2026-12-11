@@ -15,7 +15,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Proves that register_pairwise.csv is a valid 2-way covering array for the 7 register factors (spec §8.6). */
+/** Proves that register_pairwise.csv is a valid 2-way covering array of the valid levels of the 7 register factors (spec §8.6, INC-12). */
 class PairwiseCoverageTest {
     private static List<String[]> rows;
     private static String csvText;
@@ -51,7 +51,7 @@ class PairwiseCoverageTest {
         Set<String> missing = new HashSet<>(required);
         missing.removeAll(covered);
         assertThat(missing).as("uncovered pairs").isEmpty();
-        assertThat(required).hasSize(221);      // ((sum of levels)^2 - sum of squares) / 2 = (23^2 - 85) / 2 = 222, minus 1 forbidden pair
+        assertThat(required).hasSize(118);      // ((sum of levels)^2 - sum of squares) / 2 = (17^2 - 51) / 2 = 119, minus 1 forbidden pair
     }
 
     @Test
@@ -63,10 +63,11 @@ class PairwiseCoverageTest {
     }
 
     @Test
-    @DisplayName("TC-CMB-03: covering array is much smaller than the 2,700 exhaustive combinations and is reproducible")
+    @DisplayName("TC-CMB-03: covering array is much smaller than the 240 valid combinations and is reproducible")
     void sizeAndReproducibility() {
-        assertThat(RegisterFactors.EXHAUSTIVE).isEqualTo(2700);
-        assertThat(rows.size()).isBetween(25, 40);   // lower bound 25 = 5 x 5 (hold x gpaBand)
+        assertThat(RegisterFactors.EXHAUSTIVE).isEqualTo(240);
+        assertThat(RegisterFactors.EXHAUSTIVE_ALL_LEVELS).isEqualTo(2700);
+        assertThat(rows.size()).isBetween(15, 25);   // lower bound 15 = 5 x 3 (gpaBand x sectionState)
         String regenerated = PairwiseGenerator.toCsv(RegisterFactors.FACTORS,
                 PairwiseGenerator.generate(RegisterFactors.FACTORS, RegisterFactors.FORBIDDEN, PairwiseGenerator.SEED));
         assertThat(csvText).isEqualTo(regenerated);

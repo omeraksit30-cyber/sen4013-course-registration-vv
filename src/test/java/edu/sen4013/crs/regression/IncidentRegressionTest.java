@@ -16,7 +16,9 @@ import edu.sen4013.crs.service.GpaCalculator;
 import edu.sen4013.crs.service.Outcome;
 import edu.sen4013.crs.service.PrerequisiteChecker;
 import edu.sen4013.crs.service.RejectionReason;
+import edu.sen4013.crs.support.ExpectedOutcomeOracle;
 import edu.sen4013.crs.support.InvariantChecker;
+import edu.sen4013.crs.support.RegisterFactors;
 import edu.sen4013.crs.support.TestWorld;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -101,5 +103,40 @@ class IncidentRegressionTest {
         List<CompletedCourse> backward = List.of(new CompletedCourse("C0", BA, 2), new CompletedCourse("C0", AA, 1));
         assertThat(calc.calculate(forward, catalog)).contains(new BigDecimal("3.50"));
         assertThat(calc.calculate(backward, catalog)).contains(new BigDecimal("3.50"));
+    }
+
+    @Test
+    @DisplayName("TC-REG-INC-12: no input masking - the covering array uses only valid levels, every invalid level has "
+            + "its own single-fault test, and no row is stopped by BR-03/BR-05/BR-09")
+    void inc12NoInputMasking() throws IOException {
+        List<String> lines;
+        try (var in = IncidentRegressionTest.class.getResourceAsStream("/combinatorial/register_pairwise.csv")) {
+            lines = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines()
+                    .filter(l -> !l.isBlank()).skip(1).toList();
+        }
+        var factors = RegisterFactors.FACTORS;
+        java.util.Set<String> invalid = new java.util.HashSet<>();
+        for (String[] v : RegisterFactors.INVALID_VALUES) {
+            invalid.add(v[0] + "=" + v[1]);
+        }
+        assertThat(lines).isNotEmpty();
+        for (String line : lines) {
+            String[] row = line.split(",");
+            for (int f = 0; f < factors.size(); f++) {
+                assertThat(factors.get(f).levels()).as("row %s, factor %s", line, factors.get(f).name()).contains(row[f]);
+                assertThat(invalid).as("row %s", line).doesNotContain(factors.get(f).name() + "=" + row[f]);
+            }
+            assertThat(ExpectedOutcomeOracle.expected(row[0], row[1], row[2], row[3], row[4], row[5], row[6]))
+                    .as("row %s is masked by an early rule", line)
+                    .isNotIn("REGISTRATION_CLOSED", "HOLD_ACTIVE", "PREREQUISITE_NOT_MET");
+        }
+        // nothing was lost: every level of the full model is either a valid level or an invalid single-fault value
+        for (var full : RegisterFactors.ALL_LEVELS) {
+            var valid = factors.stream().filter(f -> f.name().equals(full.name())).findFirst().orElseThrow().levels();
+            for (String level : full.levels()) {
+                assertThat(valid.contains(level) ^ invalid.contains(full.name() + "=" + level))
+                        .as("%s=%s must be exactly one of valid / invalid", full.name(), level).isTrue();
+            }
+        }
     }
 }
